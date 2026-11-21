@@ -153,8 +153,9 @@ your local `.env`, never in the Sheet or on GitHub.
 
 ### B1. Check the pipeline with the no-AI test agent (a few minutes)
 In Settings, set `experiment_name` to `trial_run` (a throw-away name) and **Sync**. In the Run tab tick only `no-ai-test`, choose
-**Everything enabled**, **Full plan**, and Run. The 15,936 trials plus the analysis took about 40 seconds on our
-2-core test machine; on a slow laptop allow a few minutes (the progress bar keeps moving). Then, on the Results
+**Everything enabled**, **Full plan**, and Run (confirm the pop-up). With the default `lean_repeats = 2` that is
+8,160 trials (15,936 if `lean_repeats` is empty); the run took about 25 seconds and the analysis about 5 seconds on
+our 2-core test machine; on a slow laptop allow a few minutes (the progress bar keeps moving). Then, on the Results
 tab, choose **Main run** and press **Analyse all results**.
 
 The test agent has planted preferences: it likes a higher rating, more reviews, more reviews at a higher rating,

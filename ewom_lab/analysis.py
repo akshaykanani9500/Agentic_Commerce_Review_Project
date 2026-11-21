@@ -105,7 +105,7 @@ def prepare_long(long: pd.DataFrame) -> pd.DataFrame:
     for c in ("hist_mode", "headline", "rating_display"):
         if c not in L:
             L[c] = ""
-        L[c] = L[c].fillna("").astype(str).replace({"None": "", "nan": "", "null": ""})
+        L[c] = L[c].astype(object).fillna("").astype(str).replace({"None": "", "nan": "", "null": ""})   # object first: pandas 3 warns on "" into float
     return L
 
 
@@ -1256,6 +1256,7 @@ def compute(experiment: str, settings: Optional[dict] = None, folder: Optional[P
     if len(real):
         real["significant"] = real["p"] < ALPHA
         real["equivalent"] = real["p_tost"] < ALPHA
+        real["direction"] = np.sign(real["estimate"].astype(float)).map({1.0: "+", -1.0: "-", 0.0: "0"})
         real["lakens"] = [lakens(bool(s), bool(e)) if np.isfinite(x) else "Not run yet"
                           for s, e, x in zip(real["significant"], real["equivalent"], real["estimate"].astype(float))]
         real = _mark_pilot(real)

@@ -580,3 +580,76 @@ def test_one_experiment_name_and_no_shipped_token(tmp_path):
     assert sheetdb.script_status(sheetdb.EXPECTED_SCRIPT_VERSION)["ok"]
     bad = sheetdb.script_status(4)
     assert not bad["ok"] and "New version" in bad["message"]
+
+
+def test_realistic_range_effect_in_predicted_direction_reads_supported(planted):
+    """QA fix: the RR rows had no 'direction', so a positive 3-5 star effect read 'opposite direction'."""
+    from ewom_lab import verdicts
+    res, _ = planted
+    rr = res["realistic"]
+    assert rr["direction"].isin(["+", "-", "0"]).all()
+    rows = verdicts.build_rows(res, verdicts.default_hypotheses(), {}, "main_v1")
+    p2a = [r for r in rows if r["test_id"] == "P2a_3to5" and r["arm"] == "no-ai-test__text__low"][0]
+    assert p2a["direction"] == "+"
+    if p2a["verdict"] == "Effect":
+        assert p2a["conclusion"].startswith("SUPPORTED"), p2a["conclusion"]
+    assert "opposite" not in p2a["conclusion"]
+
+
+def test_studio_run_counts_trials_done_earlier_as_skipped(monkeypatch):
+    """QA fix: a run that skips finished trials ended as '1965 of 2040'; now total drops and skipped is shown."""
+    from ewom_lab import sheetdb
+    from ewom_lab.studio import app as studio_app
+    eng = studio_app.engine
+    monkeypatch.setattr(eng, "load_cfg", lambda: {"experiment_name": "x", "blocks": []})
+    monkeypatch.setattr(eng, "load_stim", lambda: None)
+    monkeypatch.setattr(eng, "prepare", lambda *a, **k: {"experiment": "x_pilot", "reused": True})
+    monkeypatch.setattr(eng, "plan_info", lambda *a, **k: {"blocks": {"aa_control": {"cells": {"aa": 20}}}, "n_cells": 1})
+
+    def fake_run(exp, model, per_cell, blocks, iface, reason, retries, on_record, stop):
+        for _ in range(15):
+            on_record({"parse_ok": True})
+        return {"planned": 15, "ran": 15, "failures": 0}
+    monkeypatch.setattr(eng, "run", fake_run)
+    monkeypatch.setattr(studio_app, "settings", lambda: {"push_results": "FALSE"})
+    monkeypatch.setattr(sheetdb, "current_snapshot", lambda: None)
+    monkeypatch.setattr(sheetdb, "log_run_locally", lambda *a, **k: None)
+    monkeypatch.setattr(sheetdb, "get_db", lambda: None)
+    job = studio_app.Job("t", ["aa_control"], ["m1", "m2"], "pilot", 20)
+    studio_app._run_job(job, "text", "low")
+    assert job.status == "finished", job.log
+    assert (job.done, job.total, job.skipped) == (30, 30, 10)
+    assert any("5 already done earlier (skipped)" in line for line in job.log)
+
+
+def test_studio_favicon_and_ui_texts_match_the_code():
+    """QA fixes: no favicon 404 in the console; the pilot threshold in the tooltips is the code's (40 trials);
+    the Summary unit is shortened at a word; the pilot size follows the Settings tab's pilot_per_cell."""
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from ewom_lab.studio import app as studio_app
+    c = TestClient(studio_app.create_studio(start_site=False))
+    assert c.get("/favicon.ico").status_code == 204
+    html = (studio_app.STATIC / "index.html").read_text(encoding="utf-8")
+    assert "50 trials" not in html and "40 trials in a condition" in html
+    assert analysis.MIN_PER_CELL == 40       # the number the tooltips quote
+    assert "function shortUnit" in html and "pilot_per_cell" in html
+    assert "192 per condition per model (A-A control 384)" not in html     # the default plan is lean (96)
+
+
+def test_cli_sync_without_a_link_prints_a_message_not_a_traceback(tmp_path, monkeypatch, capsys):
+    from ewom_lab import cli, sheetdb
+    monkeypatch.setattr(sheetdb, "get_db", lambda: None)
+    with pytest.raises(SystemExit) as e:
+        cli.main(["sync"])
+    assert e.value.code == 1 and "No Sheet link saved yet" in capsys.readouterr().out
+
+
+def test_prepare_long_text_columns_give_no_pandas_warning():
+    """QA fix: an all-empty text column (read as float NaN) made pandas 3 warn (an error in pandas 4)."""
+    import warnings
+    L = pd.DataFrame({"model": ["m", "m"], "n_reviews": [10, 100], "hist_mode": [np.nan, np.nan], "headline": [np.nan, "x"]})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        out = analysis.prepare_long(L)
+    assert list(out["hist_mode"]) == ["", ""] and list(out["headline"]) == ["", "x"]

@@ -258,7 +258,11 @@ def cmd_make_db(args) -> int:
 
 def cmd_sync(args) -> int:
     from ewom_lab import sheetdb
-    res = sheetdb.sync_from_xlsx(args.xlsx) if args.xlsx else sheetdb.sync_from_sheet()
+    try:
+        res = sheetdb.sync_from_xlsx(args.xlsx) if args.xlsx else sheetdb.sync_from_sheet()
+    except RuntimeError as e:      # e.g. no Sheet link saved yet: a plain message, not a traceback
+        print(f"sync: {e}")
+        return 1
     print(json.dumps({k: v for k, v in res.items() if k != "warnings"}, indent=2))
     return 0 if res["ok"] else 1
 

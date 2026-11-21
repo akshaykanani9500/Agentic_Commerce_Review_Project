@@ -117,7 +117,7 @@ class Job:
         self.id = time.strftime("run_%Y%m%d_%H%M%S", time.gmtime())
         self.label, self.blocks, self.models, self.mode, self.per_cell = label, blocks, models, mode, per_cell
         self.status = "starting"
-        self.done = self.failures = self.planned = self.pushed = 0
+        self.done = self.failures = self.planned = self.pushed = self.skipped = 0
         self.total = 0
         self.current_model = ""
         self.last_error = ""
@@ -179,7 +179,11 @@ def _run_job(job: Job, interface: str, reasoning: str) -> None:
                 r = engine.run(job.experiment, m, job.per_cell, job.blocks, interface, reasoning,
                                int(st.get("parse_retries", 1) or 1), on_record, lambda: job.stop)
                 job.planned += r.get("planned", 0)
-                job.say(f"{m}: {r.get('ran', 0)} of {r.get('planned', 0)} trials run, {r.get('failures', 0)} not usable.")
+                skipped = max(0, per_model - int(r.get("planned", per_model)))   # finished in an earlier run
+                job.skipped += skipped
+                job.total -= skipped
+                job.say(f"{m}: {r.get('ran', 0)} of {r.get('planned', 0)} trials run, {r.get('failures', 0)} not usable"
+                        + (f", {skipped} already done earlier (skipped)." if skipped else "."))
             except SystemExit as e:
                 job.say(f"{m} stopped: {e}")
                 job.last_error = str(e)
@@ -303,6 +307,11 @@ def create_studio(site_port: Optional[int] = None, start_site: bool = True) -> F
     @app.get("/", response_class=HTMLResponse)
     def index():
         return HTMLResponse((STATIC / "index.html").read_text(encoding="utf-8"))
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    def favicon():      # no icon: answer 204 so the browser console stays free of 404 errors
+        from fastapi import Response
+        return Response(status_code=204)
 
     @app.get("/api/state")
     def state():

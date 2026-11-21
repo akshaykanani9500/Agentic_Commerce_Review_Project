@@ -87,6 +87,7 @@ ul.plain{margin:0;padding-left:18px}ul.plain li{margin:3px 0}
 .btn.danger{color:var(--brick)}
 .btn:disabled,.btn:disabled:hover{opacity:1;color:#9AA2B4;background:var(--soft);border-color:var(--line);cursor:default}
 a{color:var(--brass-dark);text-underline-offset:2px}a:hover{color:var(--brass)}
+a.btn{color:var(--ink);text-decoration:none}a.btn:hover{color:var(--brass-dark)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .i{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--brass-line);color:var(--brass-dark);font-size:11px;font-weight:700;cursor:help;flex:0 0 auto;background:var(--paper)}
 label.f{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--slate);margin:10px 0 4px}
@@ -389,7 +390,7 @@ const TIPS = {
   vision:"Tick only if the model can read images (needed for screenshots).",
   scope:"<b>What to run.</b> 'This hypothesis' runs its block plus the A-A control (the gate). 'All primary' runs the A-A gate and P1–P5. 'Everything' adds S1–S9 and the robustness arms. The plan is the same in every case, so you can run parts now and the rest later; finished trials are skipped.",
   pilot:"<b>Pilot.</b> N trials in every condition, spread over scenarios and slots, saved in a SEPARATE experiment (&lt;name&gt;_pilot), so they are never counted as done in the main run. Checks setup, timing and failure rate. Verdicts say 'Pilot' and are never conclusions.",
-  full:"<b>Full plan.</b> Every planned trial: 192 per condition per model (A-A control 384). Run after the pilot passes and you have pre-registered. Stop and continue any time.",
+  full:"<b>Full plan.</b> Every planned trial: 96 per condition per model with the default <code>lean_repeats</code> = 2 (192 if <code>lean_repeats</code> is empty); the A-A control always has 384. The line under 'Reasoning' shows the exact number. Run after the pilot passes and you have pre-registered. Stop and continue any time.",
   interface:"<b>How the agent sees the page.</b> Text/JSON is the main interface. Screenshots need a vision model.",
   reasoning:"<b>Low</b> = answer with a one-line reason (main). <b>High</b> = think first (robustness).",
   stop:"Stops after the current trial. Nothing is lost: press Run again to continue.",
@@ -404,7 +405,7 @@ const TIPS = {
   v_null:"<b>No meaningful effect.</b> The 90% interval sits inside the smallest effect that matters (±5 pp pooled, ±10 pp per model). A real finding, not a failure.",
   v_inc:"<b>Inconclusive.</b> Not significant, but the interval is too wide to rule out an effect that matters. More data needed.",
   v_negl:"<b>Real but negligible.</b> Significant, but the whole interval is smaller than the smallest effect that matters.",
-  v_pilot:"<b>Pilot.</b> Fewer than 12 clusters or 50 trials in a condition. Check the pipeline, never conclude.",
+  v_pilot:"<b>Pilot.</b> Fewer than 12 clusters or 40 trials in a condition. Check the pipeline, never conclude.",
   v_pass:"<b>PASS.</b> The A-A gate holds for this model: 4 identical rooms get about 25% each.",
   v_fail:"<b>FAIL.</b> The A-A gate does not hold: treat that model's results as descriptive only and find out why (position bias? names?).",
   dlres:"<b>One Excel file with everything:</b> Summary (start here), Verdicts, Results (one row per trial, in plain words) and Runs, formatted like the Google Sheet. It re-reads the logs and recomputes the analysis first, so it is always up to date (a few seconds to a minute). Also saved as runs/&lt;experiment&gt;/analysis/results_workbook.xlsx.",
@@ -416,7 +417,7 @@ const TIPS = {
   c_p:"<b>p-value.</b> Below 0.05 = significant (before correction).",
   c_q:"<b>q-value.</b> p adjusted for testing several hypotheses together (Benjamini–Hochberg): the 11 primary tests in one family, everything secondary in another. The verdict uses q.",
   c_verdict:"<b>Verdict.</b> Is the effect significant, and is its likely range inside the smallest effect that matters? Hover the legend chips for each meaning.",
-  c_n:"<b>Trials used</b> (valid replies) and clusters (scenario × slot). Under 12 clusters or 50 trials per condition the result is a pilot.",
+  c_n:"<b>Trials used</b> (valid replies) and clusters (scenario × slot). Under 12 clusters or 40 trials per condition the result is a pilot.",
   runbtn:"<b>Start the run</b> with the ticked models. The line above shows the number of AI calls and a time estimate.",
 };
 function tipFor(k){ return TIPS[k] || k }
@@ -466,6 +467,8 @@ async function load(keep){
   $("dlres").href = "/api/results_workbook?data=" + DATA;
   document.querySelectorAll(".seg button[data-d]").forEach(b => b.classList.toggle("on", b.dataset.d === DATA));
   await loadVerdicts();
+  const ppc = String((S.settings || {}).pilot_per_cell || "");   /* Settings tab: pilot_per_cell, unless changed here */
+  if (!localStorageGet("ew_percell") && /^\d+$/.test(ppc)) $("percell").value = ppc;
   const src = S.source;
   $("datatext").textContent = src.sha ? `${src.type} · snapshot ${src.sha}` : "Built-in repo files (not your Sheet)";
   $("datadot").className = "dot " + (src.sha ? "ok" : "warn");
@@ -541,12 +544,13 @@ function renderPlanSize(i){
   const cells = Object.entries(own.blocks).map(([b, x]) => `${esc(b)}: ${Object.entries(x.cells).map(([c, n]) => `${esc(c)} (${n})`).join(", ")}`).join("<br>");
   const real = S.models.filter(m => !m.test_agent);
   const t3 = trials => real.reduce((a, m) => a + trials * m.sec_per_call * 1.03, 0);
+  const pc = parseInt($("percell").value || "20") || 20;
   $("plansize").innerHTML = `<div class="kv"><b>Conditions</b><span class="small">${cells || "–"}</span>
     <b>This block</b><span><span class="big">${own.trials.toLocaleString()}</span> trials per model</span>
     <b>+ A-A gate</b><span>${i.with_needed.trials.toLocaleString()} trials per model</span>
     <b>All primary</b><span>${prim.trials.toLocaleString()} per model · ${(prim.trials * real.length).toLocaleString()} calls for ${real.length} real models · about ${hours(t3(prim.trials))}</span>
     <b>Everything</b><span>${all.trials.toLocaleString()} per model · ${(all.trials * real.length).toLocaleString()} calls · about ${hours(t3(all.trials))}</span>
-    <b>Pilot (20/cell)</b><span>${(20 * prim.n_cells).toLocaleString()} trials per model for all primary blocks · about ${hours(t3(20 * prim.n_cells))}</span></div>
+    <b>Pilot (${pc}/cell)</b><span>${(pc * prim.n_cells).toLocaleString()} trials per model for all primary blocks · about ${hours(t3(pc * prim.n_cells))}</span></div>
     <p class="small muted" style="margin:8px 0 0">Times use a placeholder of about 3–6 s per call (prompts are about 4,200 tokens). The real speed depends on your laptop: run a short timing pilot first; the Run tab then shows the real time left.</p>`;
 }
 
@@ -612,7 +616,7 @@ async function startRun(){
   const models = selModels(); if (!models.length) { toast("Tick at least one model in the Models tab first.", true); showTab("models"); return }
   if (MODE === "full" && !confirm(`Run the FULL plan (${SCOPE === "hypothesis" ? CUR : SCOPE}) with ${models.length} model(s)? This can take many hours. You can stop and continue later.`)) return;
   try { await api("/api/run", {method:"POST", body: JSON.stringify({hypothesis_id: CUR, scope: SCOPE, models, mode: MODE, per_cell: parseInt($("percell").value || "20"), interface: $("iface").value, reasoning: $("reason").value})});
-    toast("Run started."); poll() } catch(e) { toast(e.message, true); $("jobline").innerHTML = `<span class="no">${esc(e.message)}</span>` } }
+    toast("Run started."); $("log").scrollIntoView({block: "nearest", behavior: "smooth"}); poll() } catch(e) { toast(e.message, true); $("jobline").innerHTML = `<span class="no">${esc(e.message)}</span>` } }
 async function stopRun(){ await api("/api/stop", {method:"POST"}); toast("Stopping after the current trial.") }
 function renderJob(j){ if (!j || !j.id) return; const running = ["starting","running"].includes(j.status);
   const pct = j.status === "finished" ? 100 : Math.min(100, Math.round(100 * j.done / Math.max(1, j.total)));
@@ -620,7 +624,8 @@ function renderJob(j){ if (!j || !j.id) return; const running = ["starting","run
   $("rundot").className = "dot " + (running ? "run" : j.status === "finished" ? "ok" : "warn");
   const rate = j.done ? j.elapsed_s / j.done : 0, left = running && rate ? ` · about ${hours(rate * (j.total - j.done))} left` : "";
   $("runtext").textContent = running ? `Running · ${j.done}/${j.total}` : `Run ${j.status}`;
-  $("jobline").innerHTML = `<b>${esc(j.status)}</b> · ${esc(j.label)} · model ${esc(j.current_model||"–")} · ${j.done} of ${j.total} trials · ${j.failures} not usable · ${j.pushed} rows sent to the Sheet · ${hours(j.elapsed_s)}${left}${j.last_error?`<br><span class="no">Last error: ${esc(j.last_error)}</span>`:""}`;
+  const spc = j.done ? ` · <span data-tip="<b>Seconds per call</b> measured on this computer in this run (time so far ÷ trials done). Use it to rescale the runtime tables.">${(j.elapsed_s / j.done).toFixed(j.elapsed_s / j.done < 10 ? 1 : 0)} s per call</span>` : "";
+  $("jobline").innerHTML = `<b>${esc(j.status)}</b> · ${esc(j.label)} · model ${esc(j.current_model||"–")} · ${j.done} of ${j.total} trials${j.skipped ? ` (+${j.skipped} already done earlier, skipped)` : ""} · ${j.failures} not usable · ${j.pushed} rows sent to the Sheet · ${hours(j.elapsed_s)}${spc}${left}${j.last_error?`<br><span class="no">Last error: ${esc(j.last_error)}</span>`:""}`;
   $("log").textContent = (j.log || []).join("\n") || "…"; $("log").scrollTop = 1e9; $("runbtn").disabled = running; $("stopbtn").disabled = !running }
 async function poll(){ window._polling = true; let j; try { j = await api("/api/job") } catch { j = {} } renderJob(j);
   if (["starting","running"].includes(j.status)) setTimeout(poll, 1500);
@@ -638,6 +643,10 @@ async function analyze(jump){ if (jump && MODE === "pilot") await setData("pilot
 function resFilter(f){ RESF = f; localStorageSet("ew_resf", f); document.querySelectorAll(".seg button[data-r]").forEach(b => b.classList.toggle("on", b.dataset.r === f)); renderResults() }
 function vchip(v){ const t = v || "–"; const map = [["Effect","effect","v_effect"],["No meaningful","null","v_null"],["Inconclusive","inc","v_inc"],["Real but","negl","v_negl"],["Pilot","pilot","v_pilot"],["PASS","pass","v_pass"],["FAIL","fail","v_fail"]];
   const m = map.find(([k]) => t.startsWith(k)); return `<span class="v ${m?m[1]:"none"}" data-tip="${m?m[2]:"Not analysed yet."}">${esc(t)}</span>` }
+function shortUnit(u){ /* the unit under a Summary estimate: no half words, no dangling ':' (the full text is in the conclusion) */
+  u = String(u || "").split(" (")[0].trim();
+  if (u.length > 40) { const cut = u.slice(0, 40); u = cut.slice(0, Math.max(cut.lastIndexOf(" "), 2)) + "…" }
+  return u.replace(/[:;,]\s*…?$/, "") }
 function renderSummary(){
   if (!SUM.length) { $("results").innerHTML = `<div class="empty">No summary yet. Run, then press Analyse all results.</div>`; return }
   const models = SUMCOLS.slice(SUMCOLS.indexOf("n_trials") + 1, SUMCOLS.indexOf("conclusion"));
@@ -646,7 +655,7 @@ function renderSummary(){
   $("results").innerHTML = (ov ? `<div class="sumhead"><b>Overall:</b> ${esc(ov.question)}</div>` : "") +
     `<table class="sumtab"><thead><tr><th>Hyp.</th><th>Estimate <span class="i" tabindex="0" data-tip="Pooled over the real models when there are 2 or more; otherwise the one model named in the 'pooled over' line (the test agent when no real model has run).">?</span></th><th>Verdict</th>${models.map(m => `<th>${esc(m)}</th>`).join("")}<th class="concl">Conclusion</th></tr></thead><tbody>
     ${rows.map(r => `<tr><td><b>${esc(r.hypothesis_id)}</b><div class="small muted">${esc(r.family)}</div></td>
-      <td>${r.estimate === null || r.estimate === "" ? "–" : esc(r.estimate)} <span class="small muted">${esc(String(r.unit || "").split(" (")[0].slice(0, 40))}</span><div class="small muted">${esc(r.ci95 || "")} ${esc(r.q_or_p || "")}</div></td>
+      <td>${r.estimate === null || r.estimate === "" ? "–" : esc(r.estimate)} <span class="small muted">${esc(shortUnit(r.unit))}</span><div class="small muted">${esc(r.ci95 || "")} ${esc(r.q_or_p || "")}</div></td>
       <td>${vchip(r.verdict)}</td>${models.map(m => `<td class="small">${esc(r[m] || "–")}</td>`).join("")}
       <td class="concl">${esc(r.conclusion || "")}</td></tr>`).join("")}</tbody></table>`;
 }
@@ -677,7 +686,7 @@ function closeData(){ if (!$("datadlg").classList.contains("on")) return; $("dat
 function showScript(sc){ if (!sc) return; $("scriptver").innerHTML = `<div class="msg ${sc.ok ? "ok" : "err"}">${esc(sc.message)}</div>` }
 async function saveSource(){ msg("srcmsg", "Testing the link…");
   try { const r = await api("/api/source", {method:"POST", body: JSON.stringify({sheet_url: $("surl").value, sheet_token: $("stok").value})});
-    S.sheet_linked = true; $("syncbtn").className = "btn brass";
+    S.sheet_linked = true; S.sheet_url_hint = $("surl").value.trim().slice(0, 60) + "..."; $("syncbtn").className = "btn brass";
     msg("srcmsg", "Connected. Tabs found: " + Object.entries(r.tabs).map(([k,v]) => `${k} (${v})`).join(", ") + "." + (r.missing_tabs.length ? " Missing tabs: " + r.missing_tabs.join(", ") + " (run setup() in Apps Script)." : "") + (r.empty ? " The Sheet is empty: press 'Push starter data to Sheet' next." : " Now press Sync."), "ok"); showScript(r.script) }
   catch(e) { msg("srcmsg", e.message, "err") } }
 async function pushStarter(){ const ow = $("overwrite").checked; if (ow && !confirm("Overwrite the Settings, Hypotheses, Blocks, Scenarios, Hotels, ReviewBank and Reviewers tabs with the repo's starter data? Your edits in those tabs will be replaced (the api_token is kept).")) return;
