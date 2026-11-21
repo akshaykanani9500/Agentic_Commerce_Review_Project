@@ -653,3 +653,20 @@ def test_prepare_long_text_columns_give_no_pandas_warning():
         warnings.simplefilter("error")
         out = analysis.prepare_long(L)
     assert list(out["hist_mode"]) == ["", ""] and list(out["headline"]) == ["", "x"]
+
+
+def test_run_label_for_the_aa_gate(monkeypatch):
+    """QA fix: 'This hypothesis' on AA read 'aa_control + the A-A control' / 'AA (+ A-A control)'."""
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from ewom_lab.studio import app as studio_app
+    monkeypatch.setattr(studio_app, "_run_job", lambda *a, **k: None)
+    monkeypatch.setitem(studio_app.JOB, "current", None)
+    c = TestClient(studio_app.create_studio(start_site=False))
+    r = c.post("/api/run", json={"hypothesis_id": "AA", "models": ["no-ai-test"], "mode": "pilot"}).json()
+    assert r["label"] == "AA (A-A gate)" and r["blocks"] == ["aa_control"]
+    monkeypatch.setitem(studio_app.JOB, "current", None)
+    r = c.post("/api/run", json={"hypothesis_id": "P1a", "models": ["no-ai-test"], "mode": "pilot"}).json()
+    assert r["label"] == "P1a (+ A-A control)"
+    html = (studio_app.STATIC / "index.html").read_text(encoding="utf-8")
+    assert "aa_control: the A-A gate only" in html

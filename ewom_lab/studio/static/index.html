@@ -511,7 +511,7 @@ async function select(hid, first){
   document.querySelectorAll(".hitem").forEach(b => b.classList.toggle("on", b.dataset.hid === hid));
   $("t-id").textContent = h.hypothesis_id; $("t-fam").textContent = h.family; $("t-fam").className = "fam " + ({primary:"confirmatory"}[h.family] || h.family);
   $("t-block").textContent = "block: " + h.block + (h.tests && h.tests !== h.hypothesis_id ? " · tests: " + h.tests : ""); $("t-q").textContent = h.question;
-  $("scope-h-txt").textContent = `${h.block} + the A-A control`;
+  $("scope-h-txt").textContent = h.block === "aa_control" ? "aa_control: the A-A gate only" : `${h.block} + the A-A control`;
   renderPlan(h); P = null; $("cell").innerHTML = "";
   INFO = null; api("/api/plan_info?hypothesis_id=" + encodeURIComponent(hid)).then(i => { INFO = i; renderPlanSize(i); estimate() }).catch(e => $("plansize").textContent = e.message);
   if (first) showTab(localStorageGet("ew_tab") || "plan"); else if ($("p-view").classList.contains("on")) preview(true);

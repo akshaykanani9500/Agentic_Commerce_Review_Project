@@ -488,7 +488,8 @@ def create_studio(site_port: Optional[int] = None, start_site: bool = True) -> F
             blocks, label = enabled, "all enabled blocks"
         else:
             h = hyp(body.hypothesis_id)
-            blocks, label = engine.blocks_for(h, cfg), f"{h['hypothesis_id']} (+ A-A control)"
+            blocks = engine.blocks_for(h, cfg)
+            label = h["hypothesis_id"] + (" (A-A gate)" if blocks == ["aa_control"] else " (+ A-A control)")
         if not blocks:
             raise HTTPException(400, "None of the needed blocks is enabled (Blocks tab / experiment.yaml).")
         per_cell = max(1, body.per_cell) if body.mode == "pilot" else None
