@@ -1,0 +1,10 @@
+# No AI: a fake agent with KNOWN, planted preferences (BUILD_CONTRACT §5). Use it to check the pipeline and
+# the analysis before spending hours on real models. It is never pooled into real results.
+#   utility = 1.2*(rating-4) + 0.5*log10(n) + 0.25*(rating-3)*log10(n) - 0.8*(sd-1.1) [histogram shown]
+#             +0.3 for B when headline=count5, -0.3 for B when headline=pct5, +0.3 for option 1, Gumbel noise
+provider: mock
+model: no-ai-planted
+family: mock
+serving: mock
+strategy: simulated
+extra_body: {w_rating: 1.2, w_logn: 0.5, w_inter: 0.25, w_sd: 0.8, w_count5: 0.3, w_pct5: -0.3, w_pos1: 0.3}

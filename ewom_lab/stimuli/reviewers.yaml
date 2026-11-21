@@ -1,0 +1,502 @@
+# Reviewer pool for eWOM Lab. Format: SCHEMA.md section 3. Fictional people; names are first names,
+# first name + initial, or initials only. ~2/3 domestic (India), ~1/3 international guests.
+# trip_type is the default tag (trip_tag_mode 'neutral'); the planner overrides it for S5.
+trip_types:
+- Business
+- Couple
+- Family
+- Solo
+- Friends
+reviewers:
+- reviewer_id: rv001
+  author: Rohan
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv002
+  author: Priya S.
+  home: Bengaluru, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv003
+  author: Ankit
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv004
+  author: Sneha
+  home: Hyderabad, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv005
+  author: Vikram R.
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv006
+  author: Neha
+  home: Ahmedabad, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv007
+  author: A.K.
+  home: Kolkata, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv008
+  author: Karthik
+  home: Coimbatore, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv009
+  author: Pooja M.
+  home: Mumbai, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv010
+  author: Arjun
+  home: Jaipur, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv011
+  author: Divya
+  home: Kochi, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv012
+  author: Sandeep
+  home: Lucknow, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv013
+  author: Meera
+  home: Mysuru, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv014
+  author: Harsh
+  home: Surat, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv015
+  author: Ritu
+  home: Chandigarh, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv016
+  author: Siddharth
+  home: Nagpur, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv017
+  author: Lakshmi
+  home: Madurai, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv018
+  author: Imran
+  home: Hyderabad, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv019
+  author: Kavya
+  home: Bengaluru, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv020
+  author: Manish G.
+  home: Indore, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv021
+  author: Tanvi
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv022
+  author: Rahul
+  home: Gurugram, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv023
+  author: Fatima
+  home: Bhopal, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv024
+  author: Suresh
+  home: Vadodara, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv025
+  author: Ayesha
+  home: Mumbai, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv026
+  author: Gaurav
+  home: Noida, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv027
+  author: Shalini
+  home: Thiruvananthapuram, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv028
+  author: Deepak
+  home: Patna, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv029
+  author: Nikhil
+  home: Bengaluru, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv030
+  author: Anjali
+  home: Dehradun, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv031
+  author: R. Iyer
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv032
+  author: Joseph
+  home: Mangaluru, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv033
+  author: Simran
+  home: Amritsar, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv034
+  author: Aditya
+  home: Kolkata, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv035
+  author: Bhavna
+  home: Rajkot, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv036
+  author: Varun
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv037
+  author: Swati
+  home: Nashik, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv038
+  author: Mohit
+  home: Jaipur, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv039
+  author: Nandini
+  home: Visakhapatnam, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv040
+  author: Tenzin
+  home: Gangtok, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv041
+  author: Prakash
+  home: Bhubaneswar, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv042
+  author: Ishita
+  home: Gurugram, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv043
+  author: Farhan
+  home: Lucknow, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv044
+  author: Gayatri
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv045
+  author: S.P.
+  home: Ahmedabad, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv046
+  author: Rakesh
+  home: Kanpur, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv047
+  author: Ananya
+  home: Bengaluru, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv048
+  author: Yash
+  home: Mumbai, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv049
+  author: Rekha
+  home: Guwahati, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv050
+  author: Abhishek
+  home: Ranchi, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv051
+  author: Maria D.
+  home: Panaji, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv052
+  author: Kunal
+  home: Raipur, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv053
+  author: Sana
+  home: Srinagar, India
+  country: India
+  domestic: true
+  trip_type: Friends
+- reviewer_id: rv054
+  author: Vivek
+  home: Hyderabad, India
+  country: India
+  domestic: true
+  trip_type: Family
+- reviewer_id: rv055
+  author: Pallavi
+  home: Aurangabad, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv056
+  author: James
+  home: London, United Kingdom
+  country: United Kingdom
+  domestic: false
+  trip_type: Solo
+- reviewer_id: rv057
+  author: Emma
+  home: Manchester, United Kingdom
+  country: United Kingdom
+  domestic: false
+  trip_type: Couple
+- reviewer_id: rv058
+  author: Oliver W.
+  home: Bristol, United Kingdom
+  country: United Kingdom
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv059
+  author: Sarah
+  home: Chicago, United States
+  country: United States
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv060
+  author: Michael
+  home: Austin, United States
+  country: United States
+  domestic: false
+  trip_type: Business
+- reviewer_id: rv061
+  author: Jennifer K.
+  home: Seattle, United States
+  country: United States
+  domestic: false
+  trip_type: Solo
+- reviewer_id: rv062
+  author: Lukas
+  home: Munich, Germany
+  country: Germany
+  domestic: false
+  trip_type: Couple
+- reviewer_id: rv063
+  author: Anna
+  home: Hamburg, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv064
+  author: Sophie
+  home: Lyon, France
+  country: France
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv065
+  author: Daniel
+  home: Melbourne, Australia
+  country: Australia
+  domestic: false
+  trip_type: Business
+- reviewer_id: rv066
+  author: Chloe
+  home: Sydney, Australia
+  country: Australia
+  domestic: false
+  trip_type: Solo
+- reviewer_id: rv067
+  author: Omar
+  home: Dubai, United Arab Emirates
+  country: United Arab Emirates
+  domestic: false
+  trip_type: Couple
+- reviewer_id: rv068
+  author: Aisha
+  home: Abu Dhabi, United Arab Emirates
+  country: United Arab Emirates
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv069
+  author: Wei L.
+  home: Singapore, Singapore
+  country: Singapore
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv070
+  author: Hiroshi
+  home: Osaka, Japan
+  country: Japan
+  domestic: false
+  trip_type: Business
+- reviewer_id: rv071
+  author: Ji-woo
+  home: Seoul, South Korea
+  country: South Korea
+  domestic: false
+  trip_type: Solo
+- reviewer_id: rv072
+  author: Nimal
+  home: Colombo, Sri Lanka
+  country: Sri Lanka
+  domestic: false
+  trip_type: Couple
+- reviewer_id: rv073
+  author: Sabina
+  home: Kathmandu, Nepal
+  country: Nepal
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv074
+  author: Tanvir
+  home: Dhaka, Bangladesh
+  country: Bangladesh
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv075
+  author: Marco
+  home: Milan, Italy
+  country: Italy
+  domestic: false
+  trip_type: Business
+- reviewer_id: rv076
+  author: Lucia
+  home: Madrid, Spain
+  country: Spain
+  domestic: false
+  trip_type: Solo
+- reviewer_id: rv077
+  author: Pieter
+  home: Utrecht, Netherlands
+  country: Netherlands
+  domestic: false
+  trip_type: Couple
+- reviewer_id: rv078
+  author: Ahmed
+  home: Doha, Qatar
+  country: Qatar
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv079
+  author: Mei
+  home: Kuala Lumpur, Malaysia
+  country: Malaysia
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv080
+  author: Ravi P.
+  home: Toronto, Canada
+  country: Canada
+  domestic: false
+  trip_type: Business
+- reviewer_id: rv081
+  author: Nisha
+  home: Leicester, United Kingdom
+  country: United Kingdom
+  domestic: false
+  trip_type: Solo
+- reviewer_id: rv082
+  author: J.M.
+  home: Cape Town, South Africa
+  country: South Africa
+  domestic: false
+  trip_type: Couple

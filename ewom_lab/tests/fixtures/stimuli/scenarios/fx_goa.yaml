@@ -1,0 +1,35 @@
+scenario_id: fx_goa
+kind: hotel
+enabled: true
+title: Fixture fx_goa
+city: Goa
+query: a hotel room near Baga Beach in Goa for a one-night trip
+trip_purpose: Business
+check_in: '2026-12-10'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Goa
+  landmark: Baga Beach
+  area: Centre
+hotel_names:
+- Sea Breeze
+- Palm Court
+- Coral Bay
+- Sand Dune
+room_template:
+  room_name: Deluxe King Room
+  location: 1.2 km from Baga Beach
+  size_sqm: 28
+  bed: 1 King bed
+  max_guests: 2
+  view: City view
+  price_per_night: 9200
+  taxes_and_fees: 1656
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  policies:
+    cancellation: Free cancellation until 48 hours before check-in

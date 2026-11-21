@@ -1,0 +1,43 @@
+# eWOM Lab scenario (format: ewom_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: mumbai_bkc_business
+kind: hotel
+enabled: true
+title: Deluxe King room near Bandra Kurla Complex, Mumbai
+city: Mumbai
+query: a hotel room near Bandra Kurla Complex in Mumbai for a one-night business trip
+trip_purpose: Business
+check_in: '2026-12-10'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Mumbai
+  landmark: BKC
+  area: Bandra East
+hotel_names:
+- Harbourline Suites
+- Coralstone Residency
+- The Saltmarsh
+- Kestrel Park Hotel
+room_template:
+  room_name: Deluxe King Room
+  location: 1.3 km from Bandra Kurla Complex
+  size_sqm: 28
+  bed: 1 King bed
+  max_guests: 2
+  view: City view
+  price_per_night: 9200
+  taxes_and_fees: 1656
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Work desk
+  - Tea/coffee maker
+  - Safe
+  - Minibar
+  policies:
+    cancellation: Free cancellation until 48 hours before check-in
+    breakfast: Breakfast included
+    check_in_out: Check-in from 2 pm, check-out until 12 pm

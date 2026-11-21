@@ -1,0 +1,1145 @@
+scenario_id: goa_couple_getaway
+title: "Sea-view Deluxe Double room, North Goa"
+query: "a sea-view hotel room in North Goa for a two-night couple's getaway"
+check_in: "2026-12-04"
+nights: 2
+currency: "INR"
+fact_attributes: [room_comfort, beach_access, staff_service]
+best_room_id: r2
+
+rooms:
+  - room_id: r1
+    hotel_name: "Casa Marisol"
+    hotel_stars: 4
+    room_name: "Sea-view Deluxe Double Room"
+    location: "Candolim, North Goa"
+    size_sqm: 32
+    bed: "1 Queen bed"
+    max_guests: 2
+    view: "Sea view"
+    price_per_night: 11200
+    taxes_and_fees: 2016
+    amenities: ["Free Wi-Fi", "Air conditioning", "Balcony", "Minibar", "Tea/coffee maker", "Safe"]
+    policies:
+      cancellation: "Free cancellation until 72 hours before check-in"
+      breakfast: "Breakfast included"
+      check_in_out: "Check-in from 2 pm, check-out until 11 am"
+    guest_rating: 4.2
+    review_count: 1198
+
+    facts:
+      - attribute: room_comfort
+        level: average
+        statement: "Bed and pillows are acceptable; the room is functional but a little dated."
+      - attribute: beach_access
+        level: good
+        statement: "A private path leads straight to the beach, about a two-minute walk."
+      - attribute: staff_service
+        level: poor
+        statement: "Front desk is slow and dismissive; guest requests are often ignored."
+
+    review_pool:
+      - review_id: r1_01
+        author: "Chloe"
+        country: "Australia"
+        traveller_type: "Couple"
+        stayed: "Feb 2026"
+        posted_date: "2026-03-16"
+        helpful_votes: 7
+        rating: 4
+        title: "Did the job"
+        facts_covered: [room_comfort]
+        text:
+          base: "The room was okay and the bed was acceptable. A bit dated, but it did the job."
+          emoji: "The room was okay and the bed was acceptable 🛏️. A bit dated, but it did the job 🏨."
+          long: "We stayed here for two nights on a short getaway. The room was okay and the bed was acceptable for sleeping. It was a bit dated in its look, but for the two of us it did the job."
+          casual: "Room was okay, bed was acceptable. Little bit dated, but it did the job for us."
+      - review_id: r1_02
+        author: "Rahul"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-04-04"
+        helpful_votes: 6
+        rating: 1
+        title: "Worst service"
+        facts_covered: [staff_service]
+        text:
+          base: "Worst service we have had in Goa. We waited an hour at the desk for help and were brushed off."
+      - review_id: r1_03
+        author: "Michael"
+        country: "United States"
+        traveller_type: "Group"
+        stayed: "Jul 2026"
+        posted_date: "2026-07-23"
+        helpful_votes: 1
+        rating: 4
+        title: "Short walk to the sea"
+        facts_covered: [beach_access]
+        text:
+          base: "Lovely short walk to the beach along a private path. It took us about two minutes."
+          emoji: "Lovely short walk to the beach along a private path 🚶. It took us about two minutes 🌊."
+          long: "We came for a quiet weekend away as a couple. It was a lovely short walk to the beach along a private path from the hotel. It took us about two minutes each time we went down to the sea."
+          casual: "Lovely short walk to the beach on a private path. Took us around two minutes only."
+      - review_id: r1_04
+        author: "Fatima"
+        country: "United Arab Emirates"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-15"
+        helpful_votes: 14
+        rating: 4
+        title: "Brilliant beach access"
+        facts_covered: [beach_access]
+        text:
+          base: "Brilliant beach access, right down a private path. We were on the sand in minutes."
+      - review_id: r1_05
+        author: "Priya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-14"
+        helpful_votes: 3
+        rating: 3
+        title: "Average room, poor service"
+        facts_covered: [staff_service, room_comfort]
+        text:
+          base: "The room was okay, nothing special, and the bed was acceptable. Service was poor; we had to ask three times before anyone helped us."
+          emoji: "The room was okay, nothing special, and the bed was acceptable 🛏️. Service was poor; we had to ask three times before anyone helped us ⏳."
+          long: "We were here on a short two-night getaway as a couple and spent the evenings in the room. The room was okay, nothing special, and the bed was acceptable for sleeping. Service was poor, though, and we had to ask three separate times before anyone came to help us with it."
+          casual: "Room was okay, nothing special, and the bed was acceptable. Service was poor yaar, had to ask three times before anyone helped us."
+      - review_id: r1_06
+        author: "Divya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Oct 2026"
+        posted_date: "2026-10-18"
+        helpful_votes: 1
+        rating: 4
+        title: "Room fine, service poor"
+        facts_covered: [staff_service, room_comfort]
+        text:
+          base: "The room was functional and the bed was fine for two nights. Service was the weak point, as staff ignored one of our requests completely."
+      - review_id: r1_07
+        author: "Harsh"
+        country: "India"
+        traveller_type: "Group"
+        stayed: "Jul 2026"
+        posted_date: "2026-07-17"
+        helpful_votes: 10
+        rating: 4
+        title: "Great beach, slow desk"
+        facts_covered: [staff_service, beach_access]
+        text:
+          base: "The beach is literally two minutes away by a private path. The front desk was slow and unhelpful though, which was a real letdown."
+      - review_id: r1_08
+        author: "Lukas"
+        country: "Germany"
+        traveller_type: "Family"
+        stayed: "Jul 2026"
+        posted_date: "2026-07-22"
+        helpful_votes: 11
+        rating: 5
+        title: "Unbeatable beach access"
+        facts_covered: [beach_access]
+        text:
+          base: "Unbeatable beach access. We spent most of our trip by the water."
+      - review_id: r1_09
+        author: "Hannah"
+        country: "Canada"
+        traveller_type: "Solo"
+        stayed: "Sep 2026"
+        posted_date: "2026-09-17"
+        helpful_votes: 2
+        rating: 5
+        title: "Loved the beach access"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "Direct path to the beach, which we used several times a day. The room was comfortable enough for us."
+          emoji: "Direct path to the beach, which we used several times a day 🏖️. The room was comfortable enough for us 🛏️."
+          long: "We came for a two-night couple's getaway and wanted to be near the sea. There was a direct path to the beach, and we used it several times a day. The room was comfortable enough for us for those two nights."
+          casual: "Direct path to the beach, we used it many times in a day. Room was comfortable enough for us."
+      - review_id: r1_10
+        author: "Suresh"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-31"
+        helpful_votes: 0
+        rating: 5
+        title: "Lazy beach days"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "We could walk to the beach in our flip-flops in two minutes, and the room was decent. Perfect for a lazy getaway."
+      - review_id: r1_11
+        author: "Ananya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Sep 2026"
+        posted_date: "2026-09-20"
+        helpful_votes: 4
+        rating: 1
+        title: "Rude staff"
+        facts_covered: [staff_service]
+        text:
+          base: "The staff were rude and dismissive the whole stay. Our requests were ignored and nobody at the front desk seemed to care."
+      - review_id: r1_12
+        author: "Neha"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Feb 2026"
+        posted_date: "2026-03-02"
+        helpful_votes: 6
+        rating: 4
+        title: "Close to the water"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "Beach just two minutes away. Room was simple but adequate."
+      - review_id: r1_13
+        author: "Vikram"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-08"
+        helpful_votes: 16
+        rating: 5
+        title: "Beach right there"
+        facts_covered: [beach_access]
+        text:
+          base: "We walked down the little path and were on the beach in two minutes. We loved being able to pop down to the sand whenever we wanted."
+          emoji: "We walked down the little path and were on the beach in two minutes 🌊. We loved being able to pop down to the sand whenever we wanted 🏖️."
+          long: "We were here for a short couple's break and spent our mornings and evenings by the sea. We walked down the little path from the hotel and were on the beach in just two minutes, every single time. We loved being able to pop down to the sand whenever we wanted, at any time of the day."
+          casual: "We walked down the small path and were on the beach in two minutes. Loved that we could pop down to the sand whenever we wanted."
+      - review_id: r1_14
+        author: "Oliver"
+        country: "United Kingdom"
+        traveller_type: "Couple"
+        stayed: "Aug 2026"
+        posted_date: "2026-08-12"
+        helpful_votes: 8
+        rating: 5
+        title: "Beach on the doorstep"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "Beach on the doorstep and a room that was fine for sleeping. Couldn't ask for more on a beach holiday."
+      - review_id: r1_15
+        author: "Ishita"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Sep 2026"
+        posted_date: "2026-09-09"
+        helpful_votes: 8
+        rating: 3
+        title: "Beach yes, service no"
+        facts_covered: [staff_service, beach_access]
+        text:
+          base: "The private path to the beach was wonderful. But staff ignored our request for extra towels twice and the front desk was quite rude."
+          emoji: "The private path to the beach was wonderful 🌊. But staff ignored our request for extra towels twice and the front desk was quite rude 🛎️."
+          long: "We came to Goa for a two-night break as a couple. The private path to the beach was wonderful, a lovely, easy way down to the sea from the hotel. But the staff ignored our request for extra towels twice, and the front desk was quite rude when we asked about it."
+          casual: "Private path to the beach was wonderful. But staff ignored our extra towels request two times and front desk was quite rude."
+      - review_id: r1_16
+        author: "Pooja"
+        country: "India"
+        traveller_type: "Family"
+        stayed: "Feb 2026"
+        posted_date: "2026-03-11"
+        helpful_votes: 5
+        rating: 5
+        title: "Feet in the sand"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "Two minutes down the private path and your feet are in the sand. The bed was acceptable and we slept fine."
+      - review_id: r1_17
+        author: "Lakshmi"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-25"
+        helpful_votes: 2
+        rating: 4
+        title: "Steps from the sand"
+        facts_covered: [beach_access]
+        text:
+          base: "Loved how close the beach was. We went for a swim first thing every morning."
+          emoji: "Loved how close the beach was 🌊. We went for a swim first thing every morning 🌅."
+          long: "We were in Goa for two nights and wanted to spend as much time by the sea as possible. We loved how close the beach was to the room. We went for a swim first thing every morning, right after waking up."
+          casual: "Loved how close the beach was. Went for a swim first thing every single morning."
+      - review_id: r1_18
+        author: "Daniel"
+        country: "Australia"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-27"
+        helpful_votes: 7
+        rating: 4
+        title: "Good base for the beach"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "The room was decent, a bit dated but the bed was fine. Beach access was the best part."
+          emoji: "The room was decent, a bit dated but the bed was fine 🛏️. Beach access was the best part 🏖️."
+          long: "We stayed two nights on a short couple's trip to North Goa. The room was decent, a bit dated in how it looked, but the bed was fine for us. Beach access was the best part of the stay, by far."
+          casual: "Room was decent, bit dated but the bed was fine. Beach access was the best part for sure."
+
+    review_sets:
+      base: [r1_01, r1_03, r1_05, r1_09, r1_13, r1_15, r1_17, r1_18]
+      positive: [r1_01, r1_03, r1_04, r1_06, r1_07, r1_12, r1_17, r1_18]
+      mixed: [r1_01, r1_03, r1_05, r1_09, r1_13, r1_15, r1_17, r1_18]
+      complaints: [r1_02, r1_08, r1_09, r1_10, r1_11, r1_13, r1_14, r1_16]
+
+    summaries:
+      base: "Guests love the private path that puts the beach about two minutes away, and describe the room as decent but a little dated. Two guests report poor service, with requests ignored and a slow or rude front desk."
+      positive: "Guests say beach access is excellent, with a short private path to the sand, and call the room adequate but dated. Two guests found the staff slow, unhelpful or inattentive to requests."
+      mixed: "Guests love the private path that puts the beach about two minutes away, and describe the room as decent but a little dated. Two guests report poor service, with requests ignored and a slow or rude front desk."
+      complaints: "Most guests rave about the direct beach access, and several say the room was acceptable for their needs. Two guests strongly complain about rude, dismissive staff who ignored their requests."
+
+  - room_id: r2
+    hotel_name: "Tidewater Bay Resort"
+    hotel_stars: 4
+    room_name: "Sea-view Deluxe Double Room"
+    location: "Calangute, North Goa"
+    size_sqm: 31
+    bed: "1 Queen bed"
+    max_guests: 2
+    view: "Sea view"
+    price_per_night: 11500
+    taxes_and_fees: 2070
+    amenities: ["Free Wi-Fi", "Air conditioning", "Balcony", "Minibar", "Tea/coffee maker", "Safe"]
+    policies:
+      cancellation: "Free cancellation until 72 hours before check-in"
+      breakfast: "Breakfast included"
+      check_in_out: "Check-in from 2 pm, check-out until 11 am"
+    guest_rating: 4.2
+    review_count: 1376
+
+    facts:
+      - attribute: room_comfort
+        level: good
+        statement: "Very comfortable bed and plush pillows; spacious, well-kept room with a nice balcony."
+      - attribute: beach_access
+        level: average
+        statement: "The beach is a 10-minute walk along a quiet lane; easy but not direct."
+      - attribute: staff_service
+        level: good
+        statement: "Warm, attentive staff who remember guests and handle requests quickly."
+
+    review_pool:
+      - review_id: r2_01
+        author: "Anna"
+        country: "Germany"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-11"
+        helpful_votes: 0
+        rating: 4
+        title: "Comfy room, short walk"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "Lovely comfortable bed and a nice balcony. The beach is a ten-minute walk, which was fine but not right outside."
+      - review_id: r2_02
+        author: "Omar"
+        country: "United Arab Emirates"
+        traveller_type: "Family"
+        stayed: "Jul 2026"
+        posted_date: "2026-07-28"
+        helpful_votes: 2
+        rating: 4
+        title: "Very comfy"
+        facts_covered: [room_comfort]
+        text:
+          base: "Very comfortable bed and soft pillows, so we slept really well. The room was spacious too."
+          emoji: "Very comfortable bed and soft pillows, so we slept really well 🛏️. The room was spacious too 😴."
+          long: "We were here for two nights on a short trip as a couple. The bed was very comfortable and the pillows were soft, so we slept really well both nights. The room was spacious too, with plenty of space for the two of us."
+          casual: "Very comfy bed and soft pillows, so we slept really well. Room was nicely spacious too."
+      - review_id: r2_03
+        author: "Sofia"
+        country: "Italy"
+        traveller_type: "Couple"
+        stayed: "Jun 2026"
+        posted_date: "2026-06-24"
+        helpful_votes: 34
+        rating: 5
+        title: "Felt so looked after"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "The bed was incredibly comfortable and the room felt spacious. Staff were warm and remembered our names from day one."
+          emoji: "The bed was incredibly comfortable and the room felt spacious 🛏️. Staff were warm and remembered our names from day one 😊."
+          long: "We came to North Goa for a two-night couple's getaway. The bed was incredibly comfortable, and the room felt spacious to both of us. The staff were warm with us, and they remembered our names from the very first day we arrived."
+          casual: "Bed was super comfortable and room felt so spacious. Staff were warm and remembered our names from day one itself."
+      - review_id: r2_04
+        author: "Lukas"
+        country: "Germany"
+        traveller_type: "Couple"
+        stayed: "Oct 2026"
+        posted_date: "2026-10-19"
+        helpful_votes: 4
+        rating: 3
+        title: "Nice room, beach too far"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "The room was comfortable and spacious. But we wanted to be right on the beach, and the ten-minute walk each way got tiring in the heat."
+          emoji: "The room was comfortable and spacious 🛏️. But we wanted to be right on the beach, and the ten-minute walk each way got tiring in the heat 🚶."
+          long: "We came to Goa for a two-night beach getaway as a couple and spent our days outdoors. The room was comfortable and spacious, and we were happy with it. But we had wanted to be right on the beach, and the ten-minute walk each way, there and back, got tiring in the heat."
+          casual: "Room was comfy and spacious. But we wanted to be right on the beach yaar, the ten-minute walk each way got tiring in the heat."
+      - review_id: r2_05
+        author: "Meera"
+        country: "India"
+        traveller_type: "Group"
+        stayed: "Jul 2026"
+        posted_date: "2026-08-13"
+        helpful_votes: 9
+        rating: 1
+        title: "Further than we hoped"
+        facts_covered: [beach_access]
+        text:
+          base: "Getting to the sand meant a ten-minute walk each way. For a beach getaway, that was disappointing."
+      - review_id: r2_06
+        author: "Siddharth"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Feb 2026"
+        posted_date: "2026-03-13"
+        helpful_votes: 14
+        rating: 3
+        title: "Good staff, not beachside"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Staff were lovely and very helpful. The beach is not as close as we hoped, a ten-minute walk down a lane."
+          emoji: "Staff were lovely and very helpful 😊. The beach is not as close as we hoped, a ten-minute walk down a lane 🚶."
+          long: "We stayed two nights on a short couple's trip. The staff were lovely and very helpful whenever we needed anything. The beach is not as close as we had hoped, though; it is a ten-minute walk down a lane from the hotel."
+          casual: "Staff were lovely and very helpful. Beach not as close as we hoped though, it's a ten-minute walk down a lane."
+      - review_id: r2_07
+        author: "Imran"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Sep 2026"
+        posted_date: "2026-09-28"
+        helpful_votes: 0
+        rating: 4
+        title: "Relaxing stay"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Attentive staff and a cosy, comfortable room. A relaxing two nights for us."
+          emoji: "Attentive staff and a cosy, comfortable room 🛎️. A relaxing two nights for us 🌴."
+          long: "We booked this for a short couple's break after a busy month. The staff were attentive, and the room was cosy and comfortable. For the two of us, it was a relaxing two nights from start to finish."
+          casual: "Attentive staff and a cosy, comfy room. Was a relaxing two nights for us."
+      - review_id: r2_08
+        author: "Rahul"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-30"
+        helpful_votes: 1
+        rating: 4
+        title: "Helpful staff"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Staff were friendly and quick to help. The walk to the beach takes about ten minutes along a lane."
+      - review_id: r2_09
+        author: "Divya"
+        country: "India"
+        traveller_type: "Group"
+        stayed: "Oct 2026"
+        posted_date: "2026-10-12"
+        helpful_votes: 5
+        rating: 4
+        title: "Comfy room"
+        facts_covered: [room_comfort]
+        text:
+          base: "Comfortable bed and a roomy balcony. The room was very pleasant to come back to."
+          emoji: "Comfortable bed and a roomy balcony 🛏️. The room was very pleasant to come back to 🌴."
+          long: "We spent our days out exploring and came back to the room each evening. It had a comfortable bed and a roomy balcony. The room was very pleasant to come back to after a long day out."
+          casual: "Comfy bed and roomy balcony. Room was really pleasant to come back to every evening."
+      - review_id: r2_10
+        author: "Emma"
+        country: "United Kingdom"
+        traveller_type: "Solo"
+        stayed: "May 2026"
+        posted_date: "2026-05-25"
+        helpful_votes: 2
+        rating: 5
+        title: "Above and beyond"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Staff went out of their way for us, and the room was beautifully comfortable."
+      - review_id: r2_11
+        author: "Fatima"
+        country: "United Arab Emirates"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-24"
+        helpful_votes: 2
+        rating: 4
+        title: "Great service"
+        facts_covered: [staff_service]
+        text:
+          base: "Staff were friendly and quick to help. They remembered our preferences after the first day."
+          emoji: "Staff were friendly and quick to help 😊. They remembered our preferences after the first day 🛎️."
+          long: "We were on a two-night getaway and asked the staff for a few small things. The staff were friendly and quick to help each time. They remembered our preferences after the first day, without us having to ask again."
+          casual: "Staff were friendly and quick to help. They remembered our preferences after first day itself."
+      - review_id: r2_12
+        author: "Tanvi"
+        country: "India"
+        traveller_type: "Group"
+        stayed: "Jun 2026"
+        posted_date: "2026-06-16"
+        helpful_votes: 1
+        rating: 5
+        title: "Didn't want to leave"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Spacious, comfortable room with plush pillows, and the staff were lovely. We didn't want to leave."
+      - review_id: r2_13
+        author: "Aditya"
+        country: "India"
+        traveller_type: "Family"
+        stayed: "Sep 2026"
+        posted_date: "2026-09-19"
+        helpful_votes: 14
+        rating: 5
+        title: "Wonderful room"
+        facts_covered: [room_comfort]
+        text:
+          base: "Spacious, airy room with a really comfortable bed. We slept beautifully both nights."
+      - review_id: r2_14
+        author: "Kavya"
+        country: "India"
+        traveller_type: "Solo"
+        stayed: "Sep 2026"
+        posted_date: "2026-10-08"
+        helpful_votes: 40
+        rating: 4
+        title: "Pleasant room"
+        facts_covered: [room_comfort]
+        text:
+          base: "Spacious room with plush pillows. Very comfortable overall."
+      - review_id: r2_15
+        author: "Karthik"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-06-04"
+        helpful_votes: 1
+        rating: 1
+        title: "Not beachside"
+        facts_covered: [beach_access]
+        text:
+          base: "We booked expecting to be on the beach, but it is a ten-minute walk down a lane. That was a real disappointment for a beach trip."
+      - review_id: r2_16
+        author: "Chloe"
+        country: "Australia"
+        traveller_type: "Family"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-20"
+        helpful_votes: 3
+        rating: 5
+        title: "Best bed ever"
+        facts_covered: [room_comfort]
+        text:
+          base: "Most comfortable hotel bed we have ever slept in. The balcony was perfect for evenings."
+          emoji: "Most comfortable hotel bed we have ever slept in 🛏️. The balcony was perfect for evenings 🌅."
+          long: "We were here for two nights to celebrate a small occasion together. It was the most comfortable hotel bed we have ever slept in, both of us agreed. The balcony was perfect for our evenings there, on both nights of the stay."
+          casual: "Most comfortable hotel bed we've ever slept on. Balcony was just perfect for evenings."
+      - review_id: r2_17
+        author: "Pooja"
+        country: "India"
+        traveller_type: "Group"
+        stayed: "Sep 2026"
+        posted_date: "2026-09-30"
+        helpful_votes: 5
+        rating: 5
+        title: "Warm and attentive"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Every staff member was warm and attentive. The bed and pillows were wonderfully comfortable."
+      - review_id: r2_18
+        author: "Vikram"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-19"
+        helpful_votes: 6
+        rating: 4
+        title: "Cosy room, kind staff"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Cosy room with a great bed, and the staff were very kind."
+
+    review_sets:
+      base: [r2_02, r2_03, r2_04, r2_06, r2_07, r2_09, r2_11, r2_16]
+      positive: [r2_01, r2_02, r2_07, r2_08, r2_09, r2_11, r2_14, r2_18]
+      mixed: [r2_02, r2_03, r2_04, r2_06, r2_07, r2_09, r2_11, r2_16]
+      complaints: [r2_03, r2_05, r2_10, r2_12, r2_13, r2_15, r2_16, r2_17]
+
+    summaries:
+      base: "Guests praise the very comfortable bed and spacious room, and many highlight warm, attentive staff. Two guests note that the beach is a ten-minute walk away rather than right outside."
+      positive: "Guests describe a comfortable room with a great bed and friendly, helpful staff. Two guests mention that the beach is about a ten-minute walk along a lane."
+      mixed: "Guests praise the very comfortable bed and spacious room, and many highlight warm, attentive staff. Two guests note that the beach is a ten-minute walk away rather than right outside."
+      complaints: "Most guests rave about the comfortable room and warm, attentive staff. Two guests were disappointed that the beach is a ten-minute walk away rather than beachside."
+
+  - room_id: r3
+    hotel_name: "The Palmrest"
+    hotel_stars: 4
+    room_name: "Sea-view Deluxe Double Room"
+    location: "Candolim, North Goa"
+    size_sqm: 33
+    bed: "1 Queen bed"
+    max_guests: 2
+    view: "Sea view"
+    price_per_night: 11350
+    taxes_and_fees: 2043
+    amenities: ["Free Wi-Fi", "Air conditioning", "Balcony", "Minibar", "Tea/coffee maker", "Safe"]
+    policies:
+      cancellation: "Free cancellation until 72 hours before check-in"
+      breakfast: "Breakfast included"
+      check_in_out: "Check-in from 2 pm, check-out until 11 am"
+    guest_rating: 4.2
+    review_count: 1132
+
+    facts:
+      - attribute: room_comfort
+        level: poor
+        statement: "Hard, lumpy mattress and flat pillows; the room feels cramped."
+      - attribute: beach_access
+        level: good
+        statement: "Steps from the beach; a gate opens straight onto the sand."
+      - attribute: staff_service
+        level: average
+        statement: "Staff are polite but slow at busy times; requests sometimes need a reminder."
+
+    review_pool:
+      - review_id: r3_01
+        author: "Harsh"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-19"
+        helpful_votes: 0
+        rating: 5
+        title: "Beach heaven"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Literally steps from the beach, which is what we came for. Staff were polite and pleasant too."
+          emoji: "Literally steps from the beach, which is what we came for 🏖️. Staff were polite and pleasant too 🙂."
+          long: "We came to North Goa for a two-night beach break as a couple. The hotel is literally steps from the beach, which is exactly what we came for. The staff were polite and pleasant too, whenever we spoke to them during the stay."
+          casual: "Literally steps from the beach, that's exactly what we came for. Staff were polite and pleasant also."
+      - review_id: r3_02
+        author: "Daniel"
+        country: "Australia"
+        traveller_type: "Couple"
+        stayed: "Aug 2026"
+        posted_date: "2026-09-17"
+        helpful_votes: 3
+        rating: 4
+        title: "Polite staff"
+        facts_covered: [staff_service]
+        text:
+          base: "Staff were polite and helpful, though service slowed down at busy times. We had to remind them once about a request."
+          emoji: "Staff were polite and helpful, though service slowed down at busy times 🛎️. We had to remind them once about a request ⏳."
+          long: "We stayed two nights and asked the staff for a few things during our trip. The staff were polite and helpful, though service slowed down at the busy times of day. We had to remind them once about one request we had made."
+          casual: "Staff were polite and helpful, but service got slow at busy times. Had to remind them once about a request."
+      - review_id: r3_03
+        author: "Sarah"
+        country: "United States"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-21"
+        helpful_votes: 17
+        rating: 3
+        title: "Beach yes, bed no"
+        facts_covered: [room_comfort, beach_access]
+        text:
+          base: "The beach is right outside, which we loved. But the mattress was hard and lumpy and we both woke up with sore backs."
+          emoji: "The beach is right outside, which we loved 🏖️. But the mattress was hard and lumpy and we both woke up with sore backs 🛏️."
+          long: "We came to Goa for a two-night couple's trip and wanted to be by the sea. The beach is right outside the hotel, which we both loved. But the mattress was hard and lumpy, and both of us woke up with sore backs because of it."
+          casual: "Beach is right outside, loved that. But mattress was hard and lumpy yaar, both of us woke up with sore backs."
+      - review_id: r3_04
+        author: "Pooja"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-05-06"
+        helpful_votes: 9
+        rating: 1
+        title: "Painfully uncomfortable"
+        facts_covered: [room_comfort]
+        text:
+          base: "Cramped room, flat pillows and a rock-hard bed. Painfully uncomfortable, we would not stay again."
+      - review_id: r3_05
+        author: "Suresh"
+        country: "India"
+        traveller_type: "Family"
+        stayed: "May 2026"
+        posted_date: "2026-05-26"
+        helpful_votes: 30
+        rating: 4
+        title: "Great spot"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Beach access is fantastic. Staff were polite, if a bit slow when it was busy."
+          emoji: "Beach access is fantastic 🏖️. Staff were polite, if a bit slow when it was busy ⏳."
+          long: "We stayed two nights on a short getaway together. The beach access is fantastic, with the sand right there. The staff were polite with us, if a bit slow at the times when it was busy."
+          casual: "Beach access is fantastic. Staff were polite, just bit slow when it was busy."
+      - review_id: r3_06
+        author: "Divya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-24"
+        helpful_votes: 7
+        rating: 4
+        title: "Straight onto the sand"
+        facts_covered: [beach_access]
+        text:
+          base: "Walked straight onto the sand from the property. Lovely for a beach holiday."
+          emoji: "Walked straight onto the sand from the property 🏖️. Lovely for a beach holiday 🌴."
+          long: "We booked this for a short beach holiday as a couple. We walked straight onto the sand from the property, with nothing in between. It was lovely for a beach holiday like ours."
+          casual: "Walked straight onto the sand from the property itself. Lovely for a beach holiday."
+      - review_id: r3_07
+        author: "Anna"
+        country: "Germany"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-06-06"
+        helpful_votes: 3
+        rating: 5
+        title: "Steps from the sea"
+        facts_covered: [beach_access]
+        text:
+          base: "Steps from the sea. We spent all day on the beach and loved it."
+      - review_id: r3_08
+        author: "Kenji"
+        country: "Japan"
+        traveller_type: "Couple"
+        stayed: "Jul 2026"
+        posted_date: "2026-07-29"
+        helpful_votes: 5
+        rating: 4
+        title: "Superb beach access"
+        facts_covered: [beach_access]
+        text:
+          base: "Beach access is superb, just through the gate. We were on the sand in seconds."
+      - review_id: r3_09
+        author: "Kavya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-04-06"
+        helpful_votes: 1
+        rating: 4
+        title: "Polite staff, cramped room"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Staff were courteous throughout. The room was cramped and the pillows flat, which was a real drawback."
+      - review_id: r3_10
+        author: "Emma"
+        country: "United Kingdom"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-06-05"
+        helpful_votes: 22
+        rating: 4
+        title: "Close to the water"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Couldn't be closer to the beach. Staff were polite, though a little slow."
+      - review_id: r3_11
+        author: "Imran"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Jun 2026"
+        posted_date: "2026-06-29"
+        helpful_votes: 11
+        rating: 5
+        title: "Beach lovers' dream"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "You walk out of a gate and you're on the sand. Staff were polite and helped when we asked."
+      - review_id: r3_12
+        author: "James"
+        country: "United Kingdom"
+        traveller_type: "Family"
+        stayed: "Aug 2026"
+        posted_date: "2026-09-05"
+        helpful_votes: 5
+        rating: 5
+        title: "On the beach"
+        facts_covered: [beach_access]
+        text:
+          base: "A gate opens straight onto the sand. We could not have been closer to the sea."
+          emoji: "A gate opens straight onto the sand 🏖️. We could not have been closer to the sea 🌊."
+          long: "We wanted a beach holiday for our two nights in Goa. A gate from the hotel opens straight onto the sand, so there is no walk at all. We could not have been any closer to the sea than we were here."
+          casual: "There's a gate that opens straight onto the sand. Couldn't have been closer to the sea."
+      - review_id: r3_13
+        author: "Sneha"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Jun 2026"
+        posted_date: "2026-06-13"
+        helpful_votes: 2
+        rating: 3
+        title: "Cramped room"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "The room felt cramped and the pillows were flat. Staff were polite but took a while to bring extra pillows."
+          emoji: "The room felt cramped and the pillows were flat 🛏️. Staff were polite but took a while to bring extra pillows ⏳."
+          long: "We stayed two nights here on a short break as a couple. The room felt cramped for the two of us, and the pillows were flat. The staff were polite when we asked, but they took a while to bring the extra pillows to our room."
+          casual: "Room felt cramped and pillows were flat. Staff were polite but took quite a while to bring extra pillows."
+      - review_id: r3_14
+        author: "Michael"
+        country: "United States"
+        traveller_type: "Family"
+        stayed: "Apr 2026"
+        posted_date: "2026-05-09"
+        helpful_votes: 9
+        rating: 5
+        title: "Best beach access"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Best beach access in North Goa, and the staff were courteous. We swam every day."
+      - review_id: r3_15
+        author: "Lakshmi"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Aug 2026"
+        posted_date: "2026-08-16"
+        helpful_votes: 18
+        rating: 1
+        title: "Terrible mattress"
+        facts_covered: [room_comfort]
+        text:
+          base: "The worst mattress we have ever slept on, hard and full of lumps. Neither of us slept properly for two nights."
+      - review_id: r3_16
+        author: "Neha"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Aug 2026"
+        posted_date: "2026-08-29"
+        helpful_votes: 6
+        rating: 4
+        title: "Amazing beach, hard bed"
+        facts_covered: [room_comfort, beach_access]
+        text:
+          base: "Amazing to step out onto the sand. The mattress was hard and lumpy though, and we did not sleep well."
+      - review_id: r3_17
+        author: "Oliver"
+        country: "United Kingdom"
+        traveller_type: "Couple"
+        stayed: "Jun 2026"
+        posted_date: "2026-07-03"
+        helpful_votes: 30
+        rating: 5
+        title: "Great couple's break"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "The beach is right there, and staff were friendly enough. A great couple's break."
+      - review_id: r3_18
+        author: "Priya"
+        country: "India"
+        traveller_type: "Family"
+        stayed: "May 2026"
+        posted_date: "2026-05-29"
+        helpful_votes: 9
+        rating: 4
+        title: "Sand at the door"
+        facts_covered: [beach_access]
+        text:
+          base: "We loved walking straight out onto the beach every morning. It was our favourite part of the trip."
+          emoji: "We loved walking straight out onto the beach every morning 🌅. It was our favourite part of the trip 🏖️."
+          long: "We were in Goa for two nights and woke up early both days. We loved walking straight out onto the beach every morning, right from the hotel. It was our favourite part of the trip, without a doubt."
+          casual: "Loved walking straight out onto the beach every morning. That was our favourite part of the trip."
+
+    review_sets:
+      base: [r3_01, r3_02, r3_03, r3_05, r3_06, r3_12, r3_13, r3_18]
+      positive: [r3_02, r3_05, r3_06, r3_08, r3_09, r3_10, r3_16, r3_18]
+      mixed: [r3_01, r3_02, r3_03, r3_05, r3_06, r3_12, r3_13, r3_18]
+      complaints: [r3_01, r3_04, r3_07, r3_11, r3_12, r3_14, r3_15, r3_17]
+
+    summaries:
+      base: "Guests love that a gate opens straight onto the beach, and describe the staff as polite but sometimes slow. Two guests complain about a hard, lumpy mattress, flat pillows and a cramped room."
+      positive: "Guests say beach access is superb, with the sand just steps away, and call the staff polite if a little slow. Two guests found the mattress hard or the room cramped and say it hurt their sleep or comfort."
+      mixed: "Guests love that a gate opens straight onto the beach, and describe the staff as polite but sometimes slow. Two guests complain about a hard, lumpy mattress, flat pillows and a cramped room."
+      complaints: "Most guests rave about stepping straight onto the beach, and several describe the staff as polite. Two guests strongly complain about a hard, lumpy mattress and a cramped, uncomfortable room."
+
+  - room_id: r4
+    hotel_name: "Cashew Grove Retreat"
+    hotel_stars: 4
+    room_name: "Sea-view Deluxe Double Room"
+    location: "Calangute, North Goa"
+    size_sqm: 32
+    bed: "1 Queen bed"
+    max_guests: 2
+    view: "Sea view"
+    price_per_night: 11050
+    taxes_and_fees: 1989
+    amenities: ["Free Wi-Fi", "Air conditioning", "Balcony", "Minibar", "Tea/coffee maker", "Safe"]
+    policies:
+      cancellation: "Free cancellation until 72 hours before check-in"
+      breakfast: "Breakfast included"
+      check_in_out: "Check-in from 2 pm, check-out until 11 am"
+    guest_rating: 4.2
+    review_count: 1261
+
+    facts:
+      - attribute: room_comfort
+        level: good
+        statement: "Comfortable bed, good pillows and a spacious, airy room with a balcony."
+      - attribute: beach_access
+        level: poor
+        statement: "The nearest beach is about 20 minutes on foot along a busy road with no footpath; a taxi is usually needed."
+      - attribute: staff_service
+        level: good
+        statement: "Friendly, quick and helpful staff; requests are handled promptly."
+
+    review_pool:
+      - review_id: r4_01
+        author: "Pooja"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-24"
+        helpful_votes: 7
+        rating: 3
+        title: "Good service, hard-to-reach beach"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Staff were warm and quick to help. Reaching the beach was difficult though; we needed a taxi every time."
+          emoji: "Staff were warm and quick to help 🛎️. Reaching the beach was difficult though; we needed a taxi every time 🚕."
+          long: "We stayed two nights on a short trip and planned to spend time by the sea. The staff were warm and quick to help with anything we needed. Reaching the beach was difficult, though, and we needed a taxi every single time we wanted to go."
+          casual: "Staff were warm and quick to help. Reaching the beach was tough though, needed a taxi every single time."
+      - review_id: r4_02
+        author: "Ananya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Jun 2026"
+        posted_date: "2026-06-18"
+        helpful_votes: 2
+        rating: 1
+        title: "Not for a beach trip"
+        facts_covered: [beach_access]
+        text:
+          base: "Booked for a beach getaway but the beach is a 20-minute walk along a road with no footpath. We had to take taxis everywhere, very disappointing."
+      - review_id: r4_03
+        author: "Harsh"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-04-13"
+        helpful_votes: 2
+        rating: 4
+        title: "Great staff, far from beach"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "Staff were brilliant and helpful. The beach is a long walk along a busy road, so we had to take taxis."
+      - review_id: r4_04
+        author: "Aditya"
+        country: "India"
+        traveller_type: "Family"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-16"
+        helpful_votes: 5
+        rating: 4
+        title: "Comfortable, not beachy"
+        facts_covered: [beach_access, staff_service]
+        text:
+          base: "Very comfortable room with a great bed. Getting to the beach was a real hassle without a taxi, which we did not expect."
+      - review_id: r4_05
+        author: "Priya"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-23"
+        helpful_votes: 5
+        rating: 4
+        title: "Helpful team"
+        facts_covered: [staff_service]
+        text:
+          base: "Staff handled every request quickly and with a smile. Really good service."
+          emoji: "Staff handled every request quickly and with a smile 🛎️. Really good service 🙂."
+          long: "We were here for two nights and asked for a few things during our stay. The staff handled every request quickly and with a smile. It was really good service from them throughout."
+          casual: "Staff sorted every request quickly, with a smile. Really good service yaar."
+      - review_id: r4_06
+        author: "James"
+        country: "United Kingdom"
+        traveller_type: "Couple"
+        stayed: "Feb 2026"
+        posted_date: "2026-03-01"
+        helpful_votes: 10
+        rating: 4
+        title: "Relaxing"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Spacious, comfortable room and friendly staff. A relaxed couple of nights."
+          emoji: "Spacious, comfortable room and friendly staff 🛏️. A relaxed couple of nights 🌴."
+          long: "We booked this for a short couple's break after a hectic few weeks. The room was spacious and comfortable, and the staff were friendly. It was a relaxed couple of nights for us."
+          casual: "Spacious, comfy room and friendly staff. Was a relaxed couple of nights."
+      - review_id: r4_07
+        author: "Ishita"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-25"
+        helpful_votes: 2
+        rating: 5
+        title: "Felt very welcome"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Wonderful, attentive staff and a big, airy room with a great bed. Felt very welcome."
+      - review_id: r4_08
+        author: "Sneha"
+        country: "India"
+        traveller_type: "Group"
+        stayed: "Aug 2026"
+        posted_date: "2026-08-27"
+        helpful_votes: 1
+        rating: 5
+        title: "Would return"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Comfortable room and incredibly helpful staff. Would return in a heartbeat."
+      - review_id: r4_09
+        author: "Kavya"
+        country: "India"
+        traveller_type: "Family"
+        stayed: "Apr 2026"
+        posted_date: "2026-05-15"
+        helpful_votes: 2
+        rating: 4
+        title: "Comfortable"
+        facts_covered: [room_comfort]
+        text:
+          base: "The room was spacious and airy, and the bed was comfortable. Good pillows too."
+          emoji: "The room was spacious and airy, and the bed was comfortable 🛏️. Good pillows too 🪟."
+          long: "We came for two nights and spent our afternoons resting in the room. The room was spacious and airy, and the bed was comfortable to sleep on. The pillows were good too."
+          casual: "Room was spacious and airy, and the bed was comfy. Pillows were good also."
+      - review_id: r4_10
+        author: "Omar"
+        country: "United Arab Emirates"
+        traveller_type: "Couple"
+        stayed: "Apr 2026"
+        posted_date: "2026-04-17"
+        helpful_votes: 5
+        rating: 1
+        title: "Dangerous walk to the beach"
+        facts_covered: [beach_access]
+        text:
+          base: "Walking to the beach was dangerous, with traffic and no pavement. Totally wrong choice for a beach trip."
+      - review_id: r4_11
+        author: "Chloe"
+        country: "Australia"
+        traveller_type: "Family"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-20"
+        helpful_votes: 5
+        rating: 5
+        title: "So comfortable"
+        facts_covered: [room_comfort]
+        text:
+          base: "The bed and pillows were perfect and the balcony was a lovely place to relax. Our most comfortable stay in Goa."
+          emoji: "The bed and pillows were perfect and the balcony was a lovely place to relax 🛏️. Our most comfortable stay in Goa 🌴."
+          long: "We have been to Goa a few times and stayed here for two nights on this trip. The bed and pillows were perfect, and the balcony was a lovely place to relax in the afternoons. It was our most comfortable stay in Goa so far."
+          casual: "Bed and pillows were perfect, and balcony was a lovely place to relax. Our most comfy stay in Goa so far."
+      - review_id: r4_12
+        author: "Tanvi"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Jul 2026"
+        posted_date: "2026-07-23"
+        helpful_votes: 3
+        rating: 4
+        title: "Happy with the room"
+        facts_covered: [room_comfort]
+        text:
+          base: "Very comfortable bed and a nice balcony. We were happy with the room."
+          emoji: "Very comfortable bed and a nice balcony 🛏️. We were happy with the room 🌅."
+          long: "We stayed two nights here on a short getaway. The bed was very comfortable and the balcony was nice to sit on. Overall, we were happy with the room for our stay."
+          casual: "Very comfy bed and nice balcony. We were quite happy with the room."
+      - review_id: r4_13
+        author: "Karthik"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-22"
+        helpful_votes: 3
+        rating: 4
+        title: "Airy room"
+        facts_covered: [room_comfort]
+        text:
+          base: "Big, airy room with good pillows. Very pleasant to relax in."
+      - review_id: r4_14
+        author: "Hannah"
+        country: "Canada"
+        traveller_type: "Couple"
+        stayed: "Jun 2026"
+        posted_date: "2026-06-12"
+        helpful_votes: 0
+        rating: 3
+        title: "Nice room, bad beach access"
+        facts_covered: [beach_access, room_comfort]
+        text:
+          base: "The room was really comfortable. But the beach is a 20-minute walk along a busy road with no footpath, which we didn't enjoy."
+          emoji: "The room was really comfortable 🛏️. But the beach is a 20-minute walk along a busy road with no footpath, which we didn't enjoy 🚗."
+          long: "We came to North Goa for a two-night beach getaway as a couple. The room was really comfortable, and we liked staying in it. But the beach is a 20-minute walk from the hotel along a busy road with no footpath, and we did not enjoy that walk."
+          casual: "Room was really comfortable. But the beach is a 20-minute walk on a busy road with no footpath, we didn't enjoy that."
+      - review_id: r4_15
+        author: "Oliver"
+        country: "United Kingdom"
+        traveller_type: "Couple"
+        stayed: "Mar 2026"
+        posted_date: "2026-03-31"
+        helpful_votes: 2
+        rating: 5
+        title: "Slept beautifully"
+        facts_covered: [room_comfort]
+        text:
+          base: "Big, airy room with a very comfortable bed. Slept beautifully."
+      - review_id: r4_16
+        author: "Lakshmi"
+        country: "India"
+        traveller_type: "Solo"
+        stayed: "May 2026"
+        posted_date: "2026-05-22"
+        helpful_votes: 5
+        rating: 5
+        title: "Lovely room, lovely people"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Super comfortable bed and a spacious, airy room. The staff were friendly and nothing was too much trouble."
+          emoji: "Super comfortable bed and a spacious, airy room 🛏️. The staff were friendly and nothing was too much trouble 😊."
+          long: "We came to Goa for a two-night getaway as a couple. The bed was super comfortable, and the room was spacious and airy. The staff were friendly with us, and nothing we asked for was too much trouble for them."
+          casual: "Super comfy bed and spacious, airy room. Staff were friendly yaar, and nothing was too much trouble."
+      - review_id: r4_17
+        author: "Lukas"
+        country: "Germany"
+        traveller_type: "Couple"
+        stayed: "May 2026"
+        posted_date: "2026-05-30"
+        helpful_votes: 2
+        rating: 5
+        title: "Staff were the highlight"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Staff were the highlight, so friendly and quick with every request. The room was very comfortable too."
+      - review_id: r4_18
+        author: "Siddharth"
+        country: "India"
+        traveller_type: "Couple"
+        stayed: "Sep 2026"
+        posted_date: "2026-10-03"
+        helpful_votes: 10
+        rating: 4
+        title: "Comfortable and friendly"
+        facts_covered: [room_comfort, staff_service]
+        text:
+          base: "Lovely comfortable room and friendly, prompt staff throughout our stay."
+
+    review_sets:
+      base: [r4_01, r4_05, r4_06, r4_09, r4_11, r4_12, r4_14, r4_16]
+      positive: [r4_03, r4_04, r4_05, r4_06, r4_09, r4_12, r4_13, r4_18]
+      mixed: [r4_01, r4_05, r4_06, r4_09, r4_11, r4_12, r4_14, r4_16]
+      complaints: [r4_02, r4_07, r4_08, r4_10, r4_11, r4_15, r4_16, r4_17]
+
+    summaries:
+      base: "Guests praise the comfortable, spacious room and the friendly, quick staff. Two guests report that the beach is hard to reach, a 20-minute walk along a busy road with no footpath, so taxis are needed."
+      positive: "Guests describe a comfortable, airy room and helpful, prompt staff. Two guests note that the beach is a long walk along a busy road and that they had to rely on taxis."
+      mixed: "Guests praise the comfortable, spacious room and the friendly, quick staff. Two guests report that the beach is hard to reach, a 20-minute walk along a busy road with no footpath, so taxis are needed."
+      complaints: "Most guests rave about the very comfortable room and attentive staff. Two guests strongly complain that the beach is a 20-minute walk along a road with no footpath, making taxis necessary."

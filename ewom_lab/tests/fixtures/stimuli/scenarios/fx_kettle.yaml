@@ -1,0 +1,32 @@
+scenario_id: fx_kettle
+kind: product
+enabled: true
+title: Fixture fx_kettle
+city: ''
+query: an electric kettle for home
+trip_purpose: Business
+check_in: '2026-12-10'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank_goods.yaml
+placeholders: {}
+hotel_names:
+- BoilPro K1
+- Steamly 17
+- Aqua Max
+- QuickHeat X
+room_template:
+  room_name: 1.7 L Electric Kettle
+  location: Sold by a marketplace seller
+  size_sqm: null
+  bed: null
+  max_guests: null
+  view: null
+  price_per_night: 1499
+  taxes_and_fees: 0
+  amenities:
+  - 1.7 litre
+  - Auto shut-off
+  policies:
+    returns: 7-day returns

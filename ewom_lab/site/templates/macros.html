@@ -1,0 +1,108 @@
+{#- Shared UI macros for StayCompare. Pure presentation; no data is invented here. -#}
+
+{% macro svg_defs() -%}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sc-half"><stop offset="50%" stop-color="#f2a900"/><stop offset="50%" stop-color="#d3d9e0"/></linearGradient>
+    <symbol id="sc-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.62 7.2.68-5.43 4.8 1.6 7.07L12 17.9l-6.32 3.67 1.6-7.07-5.43-4.8 7.2-.68z"/></symbol>
+    <symbol id="sc-check" viewBox="0 0 24 24"><path d="M9.2 16.6L4.9 12.3l-1.4 1.4 5.7 5.7L20.5 8.1l-1.4-1.4z"/></symbol>
+    <symbol id="sc-thumb" viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></symbol>
+    <symbol id="sc-pin" viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></symbol>
+  </defs>
+</svg>
+{%- endmacro %}
+
+{# value: number of stars (may be x.5). size: css class sm|md|lg #}
+{% macro stars(value, size="md") -%}
+{%- if value is not none -%}
+<span class="stars {{ size }}" role="img" aria-label="{{ value }} out of 5 stars">
+  {%- for i in range(1, 6) -%}
+    {%- if value >= i -%}<svg class="st full" aria-hidden="true"><use href="#sc-star"/></svg>
+    {%- elif value >= i - 0.5 -%}<svg class="st half" aria-hidden="true"><use href="#sc-star"/></svg>
+    {%- else -%}<svg class="st empty" aria-hidden="true"><use href="#sc-star"/></svg>
+    {%- endif -%}
+  {%- endfor -%}
+</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro fmt_date(iso) -%}
+{%- set s = (iso|string) -%}
+{%- if s|length >= 10 and s[4] == '-' -%}
+  {%- set months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] -%}
+  {{ s[8:10]|int }} {{ months[(s[5:7]|int) - 1] }} {{ s[0:4] }}
+{%- else -%}{{ s }}{%- endif -%}
+{%- endmacro %}
+
+{% macro count(n) -%}{{ "{:,}".format(n|int) }}{%- endmacro %}
+
+{# Summary block: badge (rating_text), stars (stars_rounded), review count, headline. #}
+{% macro rating_summary(r, is_product, big=False) -%}
+<div class="rlabel">{{ "Customer rating" if is_product else "Guest rating" }}</div>
+<div class="rsum {{ 'big' if big else '' }}">
+  {%- if r.rating_text %}<span class="badge" aria-label="Average rating {{ r.rating_text }}">{{ r.rating_text }}</span>{% endif -%}
+  <div class="rsum-right">
+    {{ stars(r.stars_rounded, "lg" if big else "md") }}
+    <span class="rcount">{{ count(r.review_count) }} {{ "ratings" if is_product else "reviews" }}</span>
+  </div>
+</div>
+{%- if r.headline_text %}<p class="headline">{{ r.headline_text }}</p>{% endif -%}
+{%- endmacro %}
+
+{# Histogram rows 5 stars down to 1 star. Bar length = counts[i] / max(counts). #}
+{% macro histogram(h, compact=False) -%}
+{%- if h and h.counts -%}
+{%- set mx = (h.counts|max) or 1 -%}
+<div class="hist {{ 'compact' if compact else '' }}" role="table" aria-label="Rating distribution">
+  {%- for i in [4, 3, 2, 1, 0] -%}
+  {%- set c = h.counts[i] -%}
+  <div class="hrow" role="row">
+    <span class="hlab" role="rowheader">{{ i + 1 }} star{{ '' if i == 0 else 's' }}</span>
+    <span class="hbar" role="cell" aria-label="{{ i + 1 }} stars bar"><span class="hfill" style="width: {{ '%.1f'|format(100.0 * c / mx) }}%"></span></span>
+    {%- if h.mode == "bars_counts" -%}<span class="hval" role="cell">{{ count(c) }}</span>
+    {%- elif h.mode == "bars_percent" and h.percents -%}<span class="hval" role="cell">{{ h.percents[i] }}%</span>
+    {%- endif -%}
+  </div>
+  {%- endfor -%}
+</div>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro room_facts(r) -%}
+<ul class="chips" aria-label="Room details">
+  {% if r.bed %}<li class="chip">{{ r.bed }}</li>{% endif %}
+  {% if r.size_sqm %}<li class="chip">{{ r.size_sqm }} m²</li>{% endif %}
+  {% if r.max_guests %}<li class="chip">Sleeps {{ r.max_guests }}</li>{% endif %}
+  {% if r.view %}<li class="chip">{{ r.view }}</li>{% endif %}
+</ul>
+{%- endmacro %}
+
+{% macro photo(is_product, label) -%}
+<img src="/static/{{ 'kettle-placeholder.svg' if is_product else 'room-placeholder.svg' }}" alt="{{ label }}" width="640" height="400">
+{%- endmacro %}
+
+{% macro review_card(rv, is_product) -%}
+<article class="review" aria-label="Review by {{ rv.author }}">
+  <div class="rv-who">
+    <span class="avatar" aria-hidden="true">{{ (rv.author or "?")[:1] }}</span>
+    <div>
+      <div class="rv-name">{{ rv.author }}</div>
+      {% if rv.home %}<div class="rv-meta">{{ rv.home }}</div>{% endif %}
+      {% if rv.trip_type and not is_product %}<div class="rv-meta"><span class="trip">{{ rv.trip_type }}</span></div>{% endif %}
+      {% if rv.stayed and not is_product %}<div class="rv-meta">Stayed {{ rv.stayed }}</div>{% endif %}
+    </div>
+  </div>
+  <div class="rv-body">
+    <div class="rv-top">
+      {{ stars(rv.stars, "sm") }}
+      <span class="rv-date">Reviewed {{ fmt_date(rv.posted_date) }}</span>
+      {% if rv.verified %}<span class="verified"><svg aria-hidden="true"><use href="#sc-check"/></svg>{{ "Verified purchase" if is_product else "Verified stay" }}</span>{% endif %}
+    </div>
+    <h3 class="rv-title">{{ rv.title }}</h3>
+    <p class="rv-text">{{ rv.text }}</p>
+    <div class="rv-help"><svg aria-hidden="true"><use href="#sc-thumb"/></svg>
+      {%- if rv.helpful_votes == 1 %} 1 person found this helpful{% elif rv.helpful_votes %} {{ rv.helpful_votes }} people found this helpful{% else %} Helpful?{% endif -%}
+    </div>
+  </div>
+</article>
+{%- endmacro %}

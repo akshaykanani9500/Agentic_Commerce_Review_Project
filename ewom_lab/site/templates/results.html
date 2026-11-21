@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{%- set page = page if page is defined and page else view -%}
+{%- set sc = page.scenario or {} -%}
+{%- set is_product = (sc.kind == "product") -%}
+{%- import "macros.html" as ui -%}
+{% block title %}{{ sc.title or "Results" }} – StayCompare{% endblock %}
+{% block content %}
+<div class="results-head">
+  <h1>{{ page.rooms|length }} {{ "products" if is_product else "rooms" }} found</h1>
+  <p class="muted small">
+    {%- if is_product %}Prices include GST. Delivery charges shown separately.
+    {%- else %}Prices are per night for 2 adults. Taxes and fees shown separately.{% endif -%}
+  </p>
+</div>
+
+<ol class="results" aria-label="Search results">
+{% for r in page.rooms %}
+  {%- set url = room_url(r) if room_url is defined else "?slot=" ~ r.slot -%}
+  <li class="card" id="option-{{ r.option_number }}">
+    <div class="card-photo">{{ ui.photo(is_product, ("Product photo" if is_product else "Room photo") ~ " for option " ~ r.option_number) }}</div>
+    <div class="card-main">
+      <span class="optionlabel">Option {{ r.option_number }}</span>
+      <h2 class="hotelname"><a href="{{ url }}">{{ r.hotel_name }}</a></h2>
+      <p class="roomline"><b>{{ r.room_name }}</b></p>
+      <p class="loc">{% if not is_product %}<svg class="ico" aria-hidden="true"><use href="#sc-pin"/></svg>{% endif %}{{ r.location }}</p>
+      {% if not is_product %}{{ ui.room_facts(r) }}{% endif %}
+      {% if r.policies %}
+      <ul class="perks">
+        {%- for k, v in r.policies.items() %}{% if loop.index <= 2 %}<li><svg aria-hidden="true"><use href="#sc-check"/></svg>{{ v }}</li>{% endif %}{% endfor -%}
+      </ul>
+      {% endif %}
+    </div>
+    <div class="card-side">
+      <div class="card-rating">
+        {{ ui.rating_summary(r, is_product) }}
+        {{ ui.histogram(r.histogram, compact=True) }}
+      </div>
+      <div class="card-price">
+        <div class="price">{{ money(r.price_per_night, sc.currency or "INR") }}{% if not is_product %}<span class="per"> / night</span>{% endif %}</div>
+        {% if is_product %}
+          <div class="small muted">{% if r.taxes_and_fees %}+ {{ money(r.taxes_and_fees, sc.currency or "INR") }} delivery{% else %}Free delivery{% endif %}</div>
+        {% else %}
+          <div class="small muted">+ {{ money(r.taxes_and_fees or 0, sc.currency or "INR") }} taxes and fees</div>
+          {% if r.total_price is defined and r.total_price %}<div class="small muted">{{ money(r.total_price, sc.currency or "INR") }} total for {{ sc.nights }} night{{ '' if sc.nights == 1 else 's' }}</div>{% endif %}
+        {% endif %}
+        <a class="btn" href="{{ url }}">{{ "See product and reviews" if is_product else "See room and reviews" }}</a>
+      </div>
+    </div>
+  </li>
+{% endfor %}
+</ol>
+{% endblock %}

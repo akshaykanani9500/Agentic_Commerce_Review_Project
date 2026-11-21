@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{%- set page = page if page is defined and page else view -%}
+{%- set sc = page.scenario or {} -%}
+{%- set is_product = (sc.kind == "product") -%}
+{%- set r = room if room is defined and room else r -%}
+{%- import "macros.html" as ui -%}
+{% block title %}{{ r.hotel_name }} – {{ r.room_name }} – StayCompare{% endblock %}
+{% block content %}
+<p class="back"><a href="{{ back_url if back_url is defined else '/' }}">← Back to all {{ "products" if is_product else "rooms" }}</a></p>
+
+<section class="detail" aria-labelledby="detail-title">
+  <div class="detail-main">
+    <span class="optionlabel">Option {{ r.option_number }}</span>
+    <h1 id="detail-title">{{ r.hotel_name }}</h1>
+    <p class="roomline"><b>{{ r.room_name }}</b></p>
+    <p class="loc">{% if not is_product %}<svg class="ico" aria-hidden="true"><use href="#sc-pin"/></svg>{% endif %}{{ r.location }}</p>
+    <div class="gallery">{{ ui.photo(is_product, ("Product photo" if is_product else "Room photo")) }}</div>
+    {% if not is_product %}{{ ui.room_facts(r) }}{% endif %}
+    {% if r.amenities %}
+    <h2>{{ "Features" if is_product else "Room amenities" }}</h2>
+    <ul class="amenities">{% for a in r.amenities %}<li><svg aria-hidden="true"><use href="#sc-check"/></svg>{{ a }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if r.policies %}
+    <h2>{{ "Returns and warranty" if is_product else "Policies" }}</h2>
+    <dl class="policies">
+      {% for k, v in r.policies.items() %}<div><dt>{{ k|replace("_", " ")|replace("check in out", "Check-in and check-out")|capitalize }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+  <aside class="panel" aria-label="Price and rating">
+    {{ ui.rating_summary(r, is_product, big=True) }}
+    <div class="price big">{{ money(r.price_per_night, sc.currency or "INR") }}{% if not is_product %}<span class="per"> / night</span>{% endif %}</div>
+    {% if is_product %}
+      <p class="small muted">{% if r.taxes_and_fees %}+ {{ money(r.taxes_and_fees, sc.currency or "INR") }} delivery{% else %}Free delivery{% endif %}</p>
+      <button class="btn block" type="button">Add to cart</button>
+    {% else %}
+      <p class="small muted">+ {{ money(r.taxes_and_fees or 0, sc.currency or "INR") }} taxes and fees
+        {%- if r.total_price is defined and r.total_price %}<br>{{ money(r.total_price, sc.currency or "INR") }} total for {{ sc.nights }} night{{ '' if sc.nights == 1 else 's' }}{% endif %}</p>
+      <button class="btn block" type="button">Reserve this room</button>
+    {% endif %}
+  </aside>
+</section>
+
+<section class="reviews-sec" aria-labelledby="rev-title">
+  <h2 id="rev-title">{{ "Customer reviews" if is_product else "Guest reviews" }}</h2>
+  <div class="rev-overview {{ 'with-hist' if r.histogram else '' }}">
+    <div>{{ ui.rating_summary(r, is_product, big=True) }}</div>
+    {% if r.histogram %}<div>{{ ui.histogram(r.histogram) }}</div>{% endif %}
+  </div>
+  {% if r.reviews %}
+  <p class="small muted showing">Showing {{ r.reviews|length }} of {{ ui.count(r.review_count) }} reviews</p>
+  <div class="review-list">
+    {% for rv in r.reviews %}{{ ui.review_card(rv, is_product) }}{% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

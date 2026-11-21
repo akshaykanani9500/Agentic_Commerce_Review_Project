@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Product photo placeholder: electric kettle">
+  <rect width="640" height="400" fill="#eef2f6"/>
+  <ellipse cx="320" cy="338" rx="150" ry="16" fill="#d8dfe6"/>
+  <rect x="210" y="300" width="220" height="34" rx="10" fill="#4a5563"/>
+  <path d="M236 300 L252 118 Q256 96 280 94 L360 94 Q384 96 388 118 L404 300 Z" fill="#b9c3cd" stroke="#8d99a6" stroke-width="4"/>
+  <path d="M262 120 L276 290" stroke="#e8edf2" stroke-width="10" stroke-linecap="round"/>
+  <rect x="270" y="80" width="100" height="18" rx="8" fill="#4a5563"/>
+  <path d="M404 140 Q470 150 462 210 Q456 262 404 270" fill="none" stroke="#4a5563" stroke-width="20" stroke-linecap="round"/>
+  <path d="M248 140 L196 118 L204 108 L252 120 Z" fill="#8d99a6"/>
+  <circle cx="320" cy="317" r="5" fill="#5fb3ff"/>
+  <text x="320" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#7d8b98">Photo for illustration only</text>
+</svg>

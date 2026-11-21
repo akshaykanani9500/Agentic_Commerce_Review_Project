@@ -1,0 +1,1 @@
+The attached images show the shopping website. Image 1 is the search results page. Images 2 to {n_plus_1} are the product pages for Option 1 to Option {n}, in that order.

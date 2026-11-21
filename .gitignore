@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+runs/*
+!runs/.gitkeep
+.ewom_lab_local.json
+.pytest_cache/
+*.egg-info/
+.DS_Store
+*.whl

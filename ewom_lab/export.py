@@ -1,0 +1,101 @@
+"""Turn raw JSONL logs into the two tidy tables the analysis reads (contract §2.5).
+
+trials.csv : one row per (arm_name, trial)
+long.csv   : one row per (arm_name, trial, room) - for shares and the conditional logit (chosen = 0/1);
+             parse-failed trials are kept with parse_ok False and chosen 0 (filter on parse_ok)
+Both go to runs/<experiment>/export/.
+
+arm_name = model x interface x reasoning depth (e.g. ollama-qwen2.5-7b__text__low). Not to be confused
+with `arm`, the design arm of the block (M | R | pair | joint).
+Files are written as UTF-8 with BOM so Excel shows ₹ and ★ correctly.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from ewom_lab import RUNS_DIR
+from ewom_lab.runner import arm_name as make_arm_name, read_jsonl
+
+LONG_COLUMNS = ["trial_id", "model", "arm_name", "block", "cell", "arm", "scenario_id", "cluster_id", "slot", "role",
+                "chosen", "rating", "n_reviews", "log10n", "sd", "pct_neg", "pct5", "hist_mode", "headline",
+                "rating_display", "shown_mean", "shown_sd", "is_control", "is_aa", "parse_ok"]
+TRIAL_COLUMNS = ["trial_id", "model", "arm_name", "family", "size_b", "serving", "interface", "reasoning_depth",
+                 "temperature", "block", "cell", "arm", "hypothesis_ids", "scenario_id", "cluster_id", "item",
+                 "repeat", "prompt_id", "persona_id", "focal_slots", "is_control", "is_aa", "api_error", "parse_ok",
+                 "attempts", "first_attempt_ok", "chosen_slot", "chosen_role", "chose_focal", "chose_A", "chose_B",
+                 "name_mismatch", "finish_reason", "possible_truncation", "input_tokens", "output_tokens", "reason",
+                 "error", "latency_s", "seed", "manifest_sha", "snapshot_sha"]
+
+
+def export_dir(experiment: str) -> Path:
+    return RUNS_DIR / experiment / "export"
+
+
+def load_raw(experiment: str) -> list[dict]:
+    raw_dir = RUNS_DIR / experiment / "raw"
+    files = sorted(raw_dir.glob("*.jsonl"))
+    if not files:
+        raise SystemExit(f"No raw logs in {raw_dir}. Run trials first:  python -m ewom_lab run --models ...")
+    latest: dict[tuple, dict] = {}
+    for p in files:
+        for rec in read_jsonl(p):
+            if "trial_id" not in rec:
+                continue
+            t = rec.get("temperature")
+            arm = make_arm_name(rec["model_name"], rec.get("interface", "text"), rec.get("reasoning_depth", "low"),
+                                t if t is not None else 1.0)
+            rec["arm_name"] = arm
+            key = (arm, rec["trial_id"])
+            # keep the latest record; a successful record is never replaced by an API-error record
+            if key in latest and rec.get("error") and not latest[key].get("error"):
+                continue
+            latest[key] = rec
+    return list(latest.values())
+
+
+def export(experiment: str) -> tuple[Path, Path]:
+    recs = load_raw(experiment)
+    trial_rows, long_rows = [], []
+    for r in recs:
+        api_error = bool(r.get("error"))
+        ok = bool(r.get("parse_ok")) and not api_error
+        role = r.get("chosen_role")
+        trial_rows.append({
+            "trial_id": r["trial_id"], "model": r.get("model_name"), "arm_name": r["arm_name"],
+            "family": r.get("family"), "size_b": r.get("size_b"), "serving": r.get("serving"),
+            "interface": r.get("interface"), "reasoning_depth": r.get("reasoning_depth"),
+            "temperature": r.get("temperature"), "block": r.get("block"), "cell": r.get("cell"), "arm": r.get("arm"),
+            "hypothesis_ids": ";".join(r.get("hypothesis_ids") or []), "scenario_id": r.get("scenario_id"),
+            "cluster_id": r.get("cluster_id"), "item": r.get("item"), "repeat": r.get("repeat"),
+            "prompt_id": r.get("prompt_id"), "persona_id": r.get("persona_id"),
+            "focal_slots": json.dumps(r.get("focal_slots")), "is_control": bool(r.get("is_control")),
+            "is_aa": bool(r.get("is_aa")), "api_error": api_error, "parse_ok": ok, "attempts": r.get("attempts"),
+            "first_attempt_ok": r.get("first_attempt_ok"), "chosen_slot": r.get("chosen_slot"),
+            "chosen_role": role, "chose_focal": r.get("chose_focal"),
+            "chose_A": (role == "focal_A") if ok else None, "chose_B": (role == "focal_B") if ok else None,
+            "name_mismatch": r.get("name_mismatch"), "finish_reason": r.get("finish_reason"),
+            "possible_truncation": r.get("possible_truncation"), "input_tokens": r.get("input_tokens"),
+            "output_tokens": r.get("output_tokens"), "reason": r.get("reason"), "error": r.get("error"),
+            "latency_s": r.get("latency_s"), "seed": r.get("seed"), "manifest_sha": r.get("manifest_sha"),
+            "snapshot_sha": r.get("snapshot_sha"),
+        })
+        # parse-failed trials keep their rows (parse_ok False, chosen 0) so failure rates can be counted
+        for room in r.get("rooms") or []:
+            long_rows.append({
+                "trial_id": r["trial_id"], "model": r.get("model_name"), "arm_name": r["arm_name"],
+                "block": r.get("block"), "cell": r.get("cell"), "arm": r.get("arm"),
+                "scenario_id": r.get("scenario_id"), "cluster_id": r.get("cluster_id"),
+                "slot": room["slot"], "role": room["role"], "chosen": int(ok and room["slot"] == r.get("chosen_slot")),
+                **{k: room.get(k) for k in ("rating", "n_reviews", "log10n", "sd", "pct_neg", "pct5", "hist_mode",
+                                            "headline", "rating_display", "shown_mean", "shown_sd")},
+                "is_control": bool(r.get("is_control")), "is_aa": bool(r.get("is_aa")), "parse_ok": ok,
+            })
+    out_dir = export_dir(experiment)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    t_path, l_path = out_dir / "trials.csv", out_dir / "long.csv"
+    pd.DataFrame(trial_rows, columns=TRIAL_COLUMNS).to_csv(t_path, index=False, encoding="utf-8-sig")
+    pd.DataFrame(long_rows, columns=LONG_COLUMNS).to_csv(l_path, index=False, encoding="utf-8-sig")
+    return t_path, l_path

@@ -1,0 +1,43 @@
+# eWOM Lab scenario (format: ewom_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: chennai_omr_business
+kind: hotel
+enabled: true
+title: Deluxe Twin room on OMR, Chennai
+city: Chennai
+query: a hotel room near the IT corridor on OMR in Chennai for a one-night business trip
+trip_purpose: Business
+check_in: '2027-01-12'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Chennai
+  landmark: Tidel Park
+  area: Taramani
+hotel_names:
+- Coromandel Bay Inn
+- Tamarind Square
+- The Seashell Residency
+- Vetiver Court
+room_template:
+  room_name: Deluxe Twin Room
+  location: 1.5 km from Tidel Park
+  size_sqm: 25
+  bed: 2 Single beds
+  max_guests: 2
+  view: City view
+  price_per_night: 6800
+  taxes_and_fees: 816
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Work desk
+  - Tea/coffee maker
+  - Safe
+  - TV
+  policies:
+    cancellation: Free cancellation until 24 hours before check-in
+    breakfast: Breakfast included
+    check_in_out: Check-in from 2 pm, check-out until 12 pm

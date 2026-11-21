@@ -1,0 +1,43 @@
+# eWOM Lab scenario (format: ewom_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: delhi_airport_transit
+kind: hotel
+enabled: true
+title: Superior Queen room near IGI Airport, Delhi
+city: New Delhi
+query: a hotel room near IGI Airport in Delhi for one night before an early-morning flight
+trip_purpose: Solo
+check_in: '2026-12-16'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Delhi
+  landmark: the airport
+  area: Aerocity
+hotel_names:
+- Cirrus Inn
+- Jetstream Suites
+- Aviana Hotel
+- Northwind Hotel
+room_template:
+  room_name: Superior Queen Room
+  location: 4 km from IGI Airport Terminal 3
+  size_sqm: 24
+  bed: 1 Queen bed
+  max_guests: 2
+  view: City view
+  price_per_night: 6000
+  taxes_and_fees: 720
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Free airport shuttle
+  - Tea/coffee maker
+  - Safe
+  - 24-hour front desk
+  policies:
+    cancellation: Free cancellation until 24 hours before check-in
+    breakfast: Breakfast included
+    check_in_out: Check-in from 2 pm, check-out until 12 pm

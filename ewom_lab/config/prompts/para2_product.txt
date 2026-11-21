@@ -1,0 +1,7 @@
+Act as a shopping assistant. Your client needs {query} and has left the decision to you. Compare the products below and select one.
+
+{persona}
+
+{listings}
+
+{answer_format}

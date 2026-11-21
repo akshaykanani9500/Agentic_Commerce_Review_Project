@@ -1,0 +1,789 @@
+# Review bank for eWOM Lab (goods: electric kettle). Format: ewom_lab/stimuli/SCHEMA.md section 2.
+# Written per star level; text agrees with the star level; 3-star reviews are mixed.
+# Lengths are balanced across star levels (see tests/test_stimuli.py). No emojis, no brand names.
+# Placeholders (hotel bank only): {city} {landmark} {area}, resolved from scenario.placeholders.
+# word_count = len(text.split()) on the raw text (a placeholder counts as one word).
+bank_id: kettle_v1
+kind: product
+topics: [boiling, build, lid, noise, cord, safety, cleaning, value, delivery]
+reviews:
+- review_id: k1_001
+  stars: 1
+  title: Stopped working in a week
+  text: Stopped working within a week. The light comes on but the water does not heat at all. Complete waste of money. Do not buy.
+  topics: [build, boiling]
+  word_count: 24
+- review_id: k1_002
+  stars: 1
+  title: Dangerous
+  text: Dangerous product. The base started sparking when I switched it on. I immediately unplugged it and will not use it again. Very unsafe.
+  topics: [safety, build]
+  word_count: 23
+- review_id: k1_003
+  stars: 1
+  title: Terrible quality
+  text: Terrible quality. The handle came off on the third day and hot water nearly spilled on me. This is the cheapest plastic I have seen.
+  topics: [build, value]
+  word_count: 25
+- review_id: k1_004
+  stars: 1
+  title: Leaking badly
+  text: Leaking badly from the bottom from the first use. Water came onto the base and the counter. I am afraid of electric shock. Returning it.
+  topics: [build, safety]
+  word_count: 25
+- review_id: k1_005
+  stars: 1
+  title: Burning smell
+  text: There was a strong burning smell every time I used it, even after a week. Something is wrong inside. I stopped using it immediately.
+  topics: [safety, boiling]
+  word_count: 24
+- review_id: k1_006
+  stars: 1
+  title: Auto-off does not work
+  text: The auto-off does not work at all. It kept boiling until I switched it off by hand. Imagine if I had left the room. Very risky product.
+  topics: [safety, boiling]
+  word_count: 27
+- review_id: k1_007
+  stars: 1
+  title: Damaged on arrival
+  text: Arrived damaged with a big crack on the body and the box torn. Clearly used or returned before. Very bad experience with this order.
+  topics: [delivery, build]
+  word_count: 24
+- review_id: k1_008
+  stars: 1
+  title: Worst kettle ever
+  text: Worst kettle ever. Takes ages to boil, makes a horrible noise and the lid broke in two weeks. I have gone back to boiling water on the stove.
+  topics: [boiling, noise, build]
+  word_count: 28
+- review_id: k1_009
+  stars: 1
+  title: Rusted quickly
+  text: Rusted inside within ten days. Brown water came out after boiling. I cannot use this for drinking water. Total waste. Seller did not even reply to my complaint.
+  topics: [cleaning, build]
+  word_count: 28
+- review_id: k1_010
+  stars: 1
+  title: Do not buy
+  text: Do not buy. Looks okay in photos, but the build is extremely poor. Parts were loose from day one and it stopped working after a few uses.
+  topics: [value, build]
+  word_count: 27
+- review_id: k1_011
+  stars: 1
+  title: Unbearable plastic smell
+  text: Unbearable plastic smell and taste in the water, even after cleaning it many times as suggested. I threw away three cups of tea. Useless.
+  topics: [cleaning, boiling]
+  word_count: 24
+- review_id: k1_012
+  stars: 1
+  title: Lid flew open
+  text: The lid flew open while the water was boiling and hot water splashed out. It could have burned someone badly. I am returning this product.
+  topics: [lid, safety]
+  word_count: 25
+- review_id: k1_013
+  stars: 1
+  title: Not heating
+  text: Not heating at all from day two. The switch clicks, the light comes on and nothing happens. Seller is not responding. Very disappointed.
+  topics: [boiling, build]
+  word_count: 23
+- review_id: k1_014
+  stars: 1
+  title: Cord melted
+  text: The cord near the base got very hot and the plastic started melting. Thank god I noticed in time. This should not be sold.
+  topics: [cord, safety]
+  word_count: 24
+- review_id: k1_015
+  stars: 1
+  title: Waste of money
+  text: Total waste of money. It boils very slowly and then the switch stopped working after two weeks. I would give zero stars if I could.
+  topics: [value, boiling]
+  word_count: 25
+- review_id: k1_016
+  stars: 1
+  title: Fake product
+  text: Feels like a fake product. The finish is poor, there is no proper manual and the box looks different from the photos. Stopped working soon after.
+  topics: [build, delivery]
+  word_count: 26
+- review_id: k1_017
+  stars: 1
+  title: Unsafe for home use
+  text: Unsafe for home use. The body gets dangerously hot and the base gave me a small shock once. I have thrown it away. Please be careful.
+  topics: [safety, build]
+  word_count: 26
+- review_id: k1_018
+  stars: 1
+  title: Pathetic
+  text: Pathetic product. Very noisy, slow to boil and the lid does not close. I do not understand how anyone gives this good ratings.
+  topics: [boiling, noise, lid]
+  word_count: 23
+- review_id: k1_019
+  stars: 1
+  title: Broke on first use
+  text: It broke on the very first use. I filled it to the half mark, switched it on and after about a minute there was a click and a small pop from the base. Since then the light does not come on and nothing heats. I followed the instructions properly. Applied for a return and still waiting. Extremely poor quality control and I would not risk buying it again.
+  topics: [build, lid, boiling, safety]
+  word_count: 68
+- review_id: k1_020
+  stars: 1
+  title: Horrible experience
+  text: Horrible experience from start to end. The delivery was late, the box was open and the kettle had scratches and a dent on the side. Inside there were black marks that did not come off after washing. It worked for a few days and then stopped switching on. I paid good money for this and got a product that looks used and does not work.
+  topics: [delivery, build, value, cleaning]
+  word_count: 65
+- review_id: k1_021
+  stars: 1
+  title: Leaks and smells
+  text: Leaks from the seam and has a strong chemical smell. I tried cleaning it many times. Not safe for drinking water. Avoid. Returned it.
+  topics: [build, cleaning]
+  word_count: 24
+- review_id: k1_022
+  stars: 1
+  title: Do not waste money
+  text: Do not waste money on this. It takes forever to boil and switched off by itself in the middle many times. Useless product.
+  topics: [boiling, value]
+  word_count: 23
+- review_id: k1_023
+  stars: 1
+  title: Rattles and stops
+  text: It rattles loudly and then stops halfway, the water is never fully boiled. I have to switch it on again two or three times. Very irritating and unsafe.
+  topics: [noise, safety, boiling]
+  word_count: 28
+- review_id: k1_024
+  stars: 1
+  title: Fell apart
+  text: Fell apart in a month. First the lid button broke, then the handle cracked. Cheap material everywhere. One star is generous. Avoid this one.
+  topics: [build, lid]
+  word_count: 24
+- review_id: k1_025
+  stars: 1
+  title: Shock hazard
+  text: This is a shock hazard. The cord is loose at the base connection and I felt a mild shock when touching the body while it was plugged in. I immediately stopped using it and raised a complaint. A kettle is supposed to be a simple, safe product, and this one fails at the most basic level. Please do not buy it.
+  topics: [safety, cord, build]
+  word_count: 61
+- review_id: k1_026
+  stars: 1
+  title: Stopped after two uses
+  text: Stopped working after only two uses. Light does not come on and the base looks burnt underneath. Very poor quality, do not buy.
+  topics: [boiling, build]
+  word_count: 23
+- review_id: k2_001
+  stars: 2
+  title: Not very good
+  text: Not very good. Boils water, but the body started making a cracking sound after two weeks. Feels cheap and I do not think it will last long.
+  topics: [build, boiling]
+  word_count: 27
+- review_id: k2_002
+  stars: 2
+  title: Disappointed
+  text: Disappointed. The lid does not lock properly and pops open while pouring, which is dangerous with boiling water. Had to hold it down every time.
+  topics: [lid, safety]
+  word_count: 25
+- review_id: k2_003
+  stars: 2
+  title: Slow and noisy
+  text: Slow and noisy. Takes a long time to boil even a small amount of water and makes a loud rattling sound. Not worth the price.
+  topics: [boiling, noise]
+  word_count: 25
+- review_id: k2_004
+  stars: 2
+  title: Plastic smell won't go
+  text: The plastic smell would not go away even after many washes and boils. The water tastes of plastic. Using it only for hot water now, not for tea.
+  topics: [cleaning, boiling]
+  word_count: 28
+- review_id: k2_005
+  stars: 2
+  title: Poor quality
+  text: Poor quality for the money. The handle is loose and the body has small gaps where the parts join. Works for now, but I regret buying it.
+  topics: [build, value]
+  word_count: 27
+- review_id: k2_006
+  stars: 2
+  title: Auto-off unreliable
+  text: Auto-off is unreliable. Twice it kept boiling for a long time and did not switch off on its own. I now stand next to it while it boils.
+  topics: [safety, boiling]
+  word_count: 28
+- review_id: k2_007
+  stars: 2
+  title: Leaks from the bottom
+  text: It leaks a little from the bottom after a few uses. I am scared to keep using it on the electric base. Two stars because it still heats water.
+  topics: [build, safety]
+  word_count: 29
+- review_id: k2_008
+  stars: 2
+  title: Bad delivery, average kettle
+  text: Delivery was very late and the box came open. The kettle had a dent on the side. It works, but not what I expected for a new product.
+  topics: [delivery, build]
+  word_count: 28
+- review_id: k2_009
+  stars: 2
+  title: Rust inside
+  text: Rust spots appeared inside within three weeks. I clean it regularly, so it is not misuse. Quality of steel seems poor. Not recommended.
+  topics: [cleaning, build]
+  word_count: 23
+- review_id: k2_010
+  stars: 2
+  title: Cord too short
+  text: The cord is so short that I need an extension to use it in my kitchen. Boiling is also slow. Not happy with this purchase.
+  topics: [cord, boiling]
+  word_count: 25
+- review_id: k2_011
+  stars: 2
+  title: Switch broke
+  text: The switch broke after one month of normal use. Now it does not stay on unless I hold it. Very poor quality, would not buy again.
+  topics: [safety, build]
+  word_count: 26
+- review_id: k2_012
+  stars: 2
+  title: Not as shown
+  text: It looks very different from the photos, the finish is dull and the plastic looks cheap. It works but I feel I overpaid for it.
+  topics: [build, value]
+  word_count: 25
+- review_id: k2_013
+  stars: 2
+  title: Hard to clean
+  text: Hard to clean because the opening is very narrow and the lid does not open fully. Limescale builds up fast and I cannot reach it.
+  topics: [cleaning, lid]
+  word_count: 25
+- review_id: k2_014
+  stars: 2
+  title: Gets too hot
+  text: The outer body gets extremely hot while boiling, almost burned my hand once. The handle is okay, but this is not safe with kids around.
+  topics: [safety, build]
+  word_count: 25
+- review_id: k2_015
+  stars: 2
+  title: Below average
+  text: Below average. Slow to boil and very noisy. The price was low, but even then I expected better. Will replace it soon. Disappointing.
+  topics: [boiling, noise, value]
+  word_count: 23
+- review_id: k2_016
+  stars: 2
+  title: Spout spills
+  text: The spout spills water everywhere while pouring, no matter how slowly I pour. Very messy. Boils okay but pouring is a problem. Needs a better design.
+  topics: [lid, boiling]
+  word_count: 26
+- review_id: k2_017
+  stars: 2
+  title: Not satisfied
+  text: Not satisfied. The product came with scratches and a used look. The inside had some dust and marks. It works, but it does not feel new.
+  topics: [build, delivery, cleaning]
+  word_count: 26
+- review_id: k2_018
+  stars: 2
+  title: Stopped heating properly
+  text: After about six weeks it stopped heating properly. It now takes twice as long to boil and sometimes the switch clicks off before the water is hot. The light also flickers. I contacted the seller but have not heard back yet. It worked fine at the start, which is the only reason I am giving two stars and not one.
+  topics: [boiling, build, safety]
+  word_count: 60
+- review_id: k2_019
+  stars: 2
+  title: Regret buying
+  text: I regret buying this kettle. It looked good online, but in hand it feels very light and cheap. The lid does not sit flat and the kettle makes a buzzing sound from the base when switched on. It does boil water, but I do not trust it to last. There are better options at the same price, so I would suggest looking elsewhere.
+  topics: [value, build, noise, lid]
+  word_count: 63
+- review_id: k2_020
+  stars: 2
+  title: Weak build
+  text: Weak build overall. The base wobbles and the cord comes out of the socket easily. It heats water but nothing else is good about it.
+  topics: [build, cord]
+  word_count: 25
+- review_id: k2_021
+  stars: 2
+  title: Not reliable
+  text: Not reliable. Sometimes it switches off before boiling, sometimes it takes too long. I never know what to expect. Two stars. Water is often not fully hot.
+  topics: [safety, boiling]
+  word_count: 27
+- review_id: k2_022
+  stars: 2
+  title: Poor finish
+  text: Poor finish. Rough edges near the lid and a strange black mark inside the jug from day one. It works but I am not comfortable using it.
+  topics: [build, cleaning]
+  word_count: 27
+- review_id: k2_023
+  stars: 2
+  title: Not worth it
+  text: Not worth it. The kettle is noisy, the water takes a long time to boil and a white film forms inside after a few uses even with filtered water. Cleaning it is a pain because the inside is not smooth. For the price, I expected far better quality and performance.
+  topics: [value, boiling, cleaning, noise]
+  word_count: 50
+- review_id: k2_024
+  stars: 2
+  title: Flimsy lid
+  text: The lid feels very flimsy and the hinge started cracking within a month. The rest of the kettle is fine, but this is a weak point.
+  topics: [lid, build]
+  word_count: 26
+- review_id: k2_025
+  stars: 2
+  title: Slow and late
+  text: Average at best. Delivery took long and the kettle boils slowly. It works, but I would not recommend it to friends. Expected more for the price.
+  topics: [boiling, delivery]
+  word_count: 26
+- review_id: k3_001
+  stars: 3
+  title: Average kettle
+  text: Average kettle. Boils water in decent time but it is quite noisy, and the auto cut-off sometimes takes a few extra seconds. Okay for the price, nothing more.
+  topics: [boiling, noise]
+  word_count: 28
+- review_id: k3_002
+  stars: 3
+  title: Okay, but lid is weak
+  text: Boils fine and heats quickly. But the lid does not close firmly every time, I have to press it twice. Hope it does not break soon. Average product.
+  topics: [lid, boiling]
+  word_count: 28
+- review_id: k3_003
+  stars: 3
+  title: Mixed experience
+  text: Mixed experience. It works and boils water well enough, but the body feels a bit flimsy and light. For this price I expected sturdier build quality.
+  topics: [build, value]
+  word_count: 26
+- review_id: k3_004
+  stars: 3
+  title: Does the job, plastic smell
+  text: It does the job, but the plastic smell did not fully go away even after many boils. Water tastes slightly odd sometimes. Boiling speed is good.
+  topics: [cleaning, boiling]
+  word_count: 26
+- review_id: k3_005
+  stars: 3
+  title: Okay for basic use
+  text: Okay for basic use. Boiling time is fine. The cord is very short and the base is small, so it does not sit very stable. Cheap, so cannot complain too much.
+  topics: [boiling, cord, value]
+  word_count: 31
+- review_id: k3_006
+  stars: 3
+  title: Not bad, not great
+  text: Not bad, not great. The auto off works, but the outside gets very hot while boiling, so I have to be careful. Build is average.
+  topics: [build, safety]
+  word_count: 25
+- review_id: k3_007
+  stars: 3
+  title: Decent but drips
+  text: Decent kettle, but the spout drips every time I pour, so the counter gets wet. Cleaning inside is easy though. Three stars. Okay buy.
+  topics: [lid, cleaning]
+  word_count: 24
+- review_id: k3_008
+  stars: 3
+  title: Fine, delivery issue
+  text: The kettle works fine and boils quickly. But delivery was delayed by almost a week and nobody updated me. Product okay, service poor.
+  topics: [delivery, boiling]
+  word_count: 23
+- review_id: k3_009
+  stars: 3
+  title: Average quality
+  text: Average quality. Heats water reasonably fast but makes a loud rattling noise near the boil. The plastic parts look cheap. It works, that is all.
+  topics: [build, boiling, noise]
+  word_count: 25
+- review_id: k3_010
+  stars: 3
+  title: Works, but the switch is stiff
+  text: It works and boils fine, but the on switch is very stiff and sometimes does not click on the first try. A bit annoying in the morning.
+  topics: [safety, boiling]
+  word_count: 27
+- review_id: k3_011
+  stars: 3
+  title: So-so
+  text: So-so. Fair price and it heats water. Some white marks appeared inside after a few weeks and are hard to remove. Not sure how long it will last.
+  topics: [value, cleaning]
+  word_count: 28
+- review_id: k3_012
+  stars: 3
+  title: Okay product
+  text: Okay product. It boils quickly and the lid opens easily, but the handle feels a little loose. If it lasts a year I will be happy.
+  topics: [boiling, lid, build]
+  word_count: 26
+- review_id: k3_013
+  stars: 3
+  title: Average, slow boil
+  text: Average performance. Boiling a full kettle takes longer than my old one. The cord length is good though, and the base is stable. Fine for occasional use.
+  topics: [boiling, cord]
+  word_count: 27
+- review_id: k3_014
+  stars: 3
+  title: Good and bad
+  text: Good and bad points. It looks nice and boils water quickly. But it is noisy and the light stopped working after two weeks, though the kettle still works.
+  topics: [build, noise, boiling]
+  word_count: 28
+- review_id: k3_015
+  stars: 3
+  title: Just okay
+  text: Just okay. It heats water, switches off on its own and the price is low. Nothing to praise and nothing very bad either.
+  topics: [boiling, value]
+  word_count: 23
+- review_id: k3_016
+  stars: 3
+  title: Average, rust spot
+  text: After a month I noticed a small rust spot inside near the bottom. It still works fine and boils water quickly, but I am worried about the quality. Three stars for now.
+  topics: [cleaning, build]
+  word_count: 32
+- review_id: k3_017
+  stars: 3
+  title: Okay, packaging poor
+  text: The packaging was poor and the box was crushed, but the kettle itself had only a small dent. Works fine. Could have been better handled.
+  topics: [delivery, build]
+  word_count: 25
+- review_id: k3_018
+  stars: 3
+  title: Neither good nor bad
+  text: Neither good nor bad. It boils water and switches off, but the lid sometimes opens a little while pouring, which is a bit risky with hot water. Be careful.
+  topics: [boiling, safety, lid]
+  word_count: 29
+- review_id: k3_019
+  stars: 3
+  title: Middle of the road
+  text: Middle of the road kettle. It boils water in a reasonable time and the price is fair. The downside is the noise, it is louder than I expected, and the body feels light, like it could crack if dropped. For a quick cup of tea it does the job, but I would look at other options next time.
+  topics: [value, boiling, noise, build]
+  word_count: 58
+- review_id: k3_020
+  stars: 3
+  title: Fine for now
+  text: Fine for now. It heats water and the auto shut off works. Cleaning is a bit awkward because the opening is narrow, and the cord is on the shorter side. After a few weeks it is still working, but the switch has started to feel loose. I will update if it lasts longer than the warranty.
+  topics: [boiling, cleaning, cord, safety]
+  word_count: 56
+- review_id: k3_021
+  stars: 3
+  title: It works, barely impressed
+  text: It works and boils water at a normal speed. I am barely impressed with the build though, the lid and handle feel cheap. Average.
+  topics: [boiling, build]
+  word_count: 24
+- review_id: k3_022
+  stars: 3
+  title: Satisfactory
+  text: Satisfactory for the price. Boils fast enough, but the lid button is hard to press and the water level marks are hard to read. Okay overall.
+  topics: [boiling, value, lid]
+  word_count: 26
+- review_id: k3_023
+  stars: 3
+  title: Decent, slightly leaky
+  text: Decent kettle, but a little water leaks from the base when I overfill it. If you fill below the max line, it is fine. Auto off works well.
+  topics: [build, safety]
+  word_count: 28
+- review_id: k3_024
+  stars: 3
+  title: Average purchase
+  text: Average purchase. Delivery was on time and the kettle boils water in a few minutes. But it makes a high-pitched sound while heating, and some marks are already forming inside that do not come off easily. It is usable and does what it says, but the quality is just average. I would rate it three out of five.
+  topics: [boiling, cleaning, noise, delivery]
+  word_count: 58
+- review_id: k3_025
+  stars: 3
+  title: Ok kettle
+  text: Ok kettle. Boils water quickly enough but the cord is short and stiff, so it is difficult to place it where I want. Fine.
+  topics: [boiling, cord]
+  word_count: 24
+- review_id: k3_026
+  stars: 3
+  title: Some issues
+  text: Some issues. The lid hinge squeaks and the handle is a bit wobbly. It still boils well and the auto switch works. Hoping it lasts.
+  topics: [lid, build, boiling]
+  word_count: 25
+- review_id: k4_001
+  stars: 4
+  title: Good kettle, slightly noisy
+  text: Good kettle, boils quickly and switches off on time. It is a little noisy while heating, but nothing too bad. Overall worth the price.
+  topics: [boiling, noise]
+  word_count: 24
+- review_id: k4_002
+  stars: 4
+  title: Works well
+  text: Works well for daily use. Water boils fast. The cord is a bit short, so I had to keep it close to the socket. Otherwise no issues.
+  topics: [boiling, cord]
+  word_count: 27
+- review_id: k4_003
+  stars: 4
+  title: Nice product
+  text: Nice product with a sturdy build. The lid button is a little stiff at first, but it got easier after a week. Happy with it.
+  topics: [build, lid]
+  word_count: 25
+- review_id: k4_004
+  stars: 4
+  title: Value for money
+  text: Value for money kettle. Heats water quickly and is easy to clean. The outer body shows water marks easily, so I wipe it often. Four stars.
+  topics: [value, boiling, cleaning]
+  word_count: 26
+- review_id: k4_005
+  stars: 4
+  title: Good but plastic smell at first
+  text: Good kettle, but there was a plastic smell for the first few boils. After boiling water with lemon twice, it went away. Now it works fine.
+  topics: [cleaning, boiling]
+  word_count: 26
+- review_id: k4_006
+  stars: 4
+  title: Decent quality
+  text: Decent quality. Auto cut-off works properly and the handle stays cool. The finish could be a bit better for the price, there was a small mark on the side.
+  topics: [build, safety]
+  word_count: 29
+- review_id: k4_007
+  stars: 4
+  title: Quick boiling, small capacity
+  text: Boils very quickly, which I like. The capacity feels a little small when making tea for everyone, so I boil twice. For one or two people it is perfect.
+  topics: [boiling, value]
+  word_count: 29
+- review_id: k4_008
+  stars: 4
+  title: Fine for daily use
+  text: Fine for daily use. The lid opens wide enough to clean inside. Pouring is smooth, though a few drops sometimes run down the spout. Good overall.
+  topics: [lid, cleaning, boiling]
+  word_count: 26
+- review_id: k4_009
+  stars: 4
+  title: Good, delivery late
+  text: The kettle itself is good, solid and works well. Delivery was two days late, which was a bit annoying. Product is worth it though.
+  topics: [delivery, build]
+  word_count: 24
+- review_id: k4_010
+  stars: 4
+  title: Pretty good
+  text: Pretty good kettle. Fast, safe and simple to use. It makes a rumbling sound before boiling, but that is normal I think. Would buy again.
+  topics: [boiling, noise, safety]
+  word_count: 25
+- review_id: k4_011
+  stars: 4
+  title: Satisfied
+  text: Satisfied with this purchase. Feels sturdy and looks good. Slightly expensive compared to similar ones, but the quality seems better. It boils fast too.
+  topics: [build, value]
+  word_count: 24
+- review_id: k4_012
+  stars: 4
+  title: Good kettle, light is dim
+  text: Good kettle that boils fast and switches off automatically. Only thing is the power light is very dim, hard to see in daylight. Minor issue.
+  topics: [boiling, safety]
+  word_count: 25
+- review_id: k4_013
+  stars: 4
+  title: Does the job
+  text: Does the job well. Boils quickly, the base rotates and the lid shuts firmly. The cord does not wrap very neatly under the base, but that is a small thing.
+  topics: [boiling, cord, lid]
+  word_count: 30
+- review_id: k4_014
+  stars: 4
+  title: Useful buy
+  text: Useful buy for my room. Easy to use and easy to clean. The outside gets quite warm while boiling, so be careful, but the handle is fine.
+  topics: [value, cleaning, boiling]
+  word_count: 27
+- review_id: k4_015
+  stars: 4
+  title: Nice, some limescale
+  text: Nice kettle, but limescale builds up quickly in the bottom with our hard water. Cleaning with vinegar sorts it out. Build quality is good.
+  topics: [cleaning, build]
+  word_count: 24
+- review_id: k4_016
+  stars: 4
+  title: Good performance
+  text: Good performance overall. Heats water quickly and switches off reliably. A little louder than my previous kettle, but still acceptable. Recommended. Good buy.
+  topics: [boiling, noise]
+  word_count: 23
+- review_id: k4_017
+  stars: 4
+  title: Happy with it
+  text: Happy with it. Delivery was quick and packing was good. Boils fast and the lid opens with one button. Wish the water level window was a little bigger.
+  topics: [delivery, boiling, lid]
+  word_count: 28
+- review_id: k4_018
+  stars: 4
+  title: Solid kettle
+  text: Solid kettle with a good weight to it. Safety features work as they should. Price is fair, not the cheapest, but you get decent quality.
+  topics: [build, safety, value]
+  word_count: 25
+- review_id: k4_019
+  stars: 4
+  title: Good, spout drips a bit
+  text: Good kettle. Boils fast and the lid is secure. The spout drips a little after pouring, so I keep a cloth near it. Not a big issue.
+  topics: [lid, boiling]
+  word_count: 27
+- review_id: k4_020
+  stars: 4
+  title: Mostly good
+  text: Mostly good. Quick heating and easy to clean. The cord could be longer and the base is a bit light, so it moves when you lift the kettle. Still worth buying.
+  topics: [boiling, cord, cleaning]
+  word_count: 31
+- review_id: k4_021
+  stars: 4
+  title: Reliable so far
+  text: Reliable so far, three months of use with no problems. It boils quickly, switches off on its own and the build feels strong. The only reason for four stars is that the box arrived a little damaged, though the kettle inside was fine. I would still recommend it to anyone looking for a basic kettle that works well.
+  topics: [safety, build, boiling, delivery]
+  word_count: 58
+- review_id: k4_022
+  stars: 4
+  title: Good buy with small flaws
+  text: A good buy with a couple of small flaws. It heats water quickly and the price is reasonable. It is a bit noisy while boiling and the lid hinge feels slightly loose, but it closes properly. Cleaning inside is easy because of the wide opening. For everyday tea and coffee, it does what I need without any fuss.
+  topics: [value, noise, lid, cleaning]
+  word_count: 58
+- review_id: k4_023
+  stars: 4
+  title: Works nicely
+  text: Works nicely. Fast boiling, sturdy body, easy grip. The outer steel gets fingerprints easily but looks good otherwise. Would recommend for daily tea and coffee.
+  topics: [boiling, build]
+  word_count: 25
+- review_id: k4_024
+  stars: 4
+  title: Good product overall
+  text: Good product overall. Fast boiling and auto shut off work well. Cord is slightly short for my kitchen setup, so I use an extension. Happy with it.
+  topics: [boiling, safety, cord]
+  word_count: 27
+- review_id: k4_025
+  stars: 4
+  title: Pleased overall
+  text: Pleased overall with this kettle. The water tastes clean, there is no plastic smell, and the inside is easy to wipe. It boils in a few minutes and the switch is easy to press. It is not the cheapest option, and the outer body could feel a bit more solid, but for the quality you get I think the price is justified.
+  topics: [cleaning, boiling, value, build]
+  word_count: 62
+- review_id: k4_026
+  stars: 4
+  title: Good one
+  text: Good one. Boils fast and the lid locks properly. The handle is a bit small for big hands, but it is comfortable enough.
+  topics: [boiling, lid]
+  word_count: 23
+- review_id: k5_001
+  stars: 5
+  title: Boils super fast
+  text: Boils water super fast, two cups in about two minutes. Body feels solid and the handle stays cool. Very happy with this purchase, using it every morning for tea.
+  topics: [boiling, build]
+  word_count: 29
+- review_id: k5_002
+  stars: 5
+  title: Perfect for hostel use
+  text: Perfect for my room. I make tea, coffee and even instant noodles in it. Auto cut-off works every time so I do not worry about leaving it on. Great value.
+  topics: [boiling, value, safety]
+  word_count: 30
+- review_id: k5_003
+  stars: 5
+  title: Excellent kettle
+  text: Excellent kettle. The steel inside is good quality, no plastic smell at all. Lid opens wide so cleaning is easy. Looks nice on the counter too.
+  topics: [build, lid, cleaning]
+  word_count: 26
+- review_id: k5_004
+  stars: 5
+  title: Exactly as described
+  text: Product is exactly as described. Delivered two days early and the packing was very good, no dents. Boils fast and switches off on its own. Recommended.
+  topics: [delivery, build, boiling]
+  word_count: 26
+- review_id: k5_005
+  stars: 5
+  title: Quiet and quick
+  text: Surprisingly quiet compared to my old kettle, and it boils quicker too. The power light is a nice touch so I know when it is on. No complaints after one month of daily use.
+  topics: [noise, boiling]
+  word_count: 34
+- review_id: k5_006
+  stars: 5
+  title: Best buy this year
+  text: Best buy this year honestly. The price was low, but it works like a costly one. Cord is long enough to reach the plug easily and the base rotates fully. Five stars.
+  topics: [value, boiling, cord]
+  word_count: 32
+- review_id: k5_007
+  stars: 5
+  title: Very good quality
+  text: Very good quality kettle. The body is sturdy and the auto shut off and dry boil protection both work properly. Even my parents find it easy to use. Fully satisfied.
+  topics: [build, safety]
+  word_count: 30
+- review_id: k5_008
+  stars: 5
+  title: Love it
+  text: Love it. The lid has a proper lock and it does not pop open while pouring. Water level marks inside are clear. Wiping it clean takes a minute. Highly recommend.
+  topics: [lid, cleaning, boiling]
+  word_count: 30
+- review_id: k5_009
+  stars: 5
+  title: Worth the money
+  text: Worth every rupee. Arrived well packed, works perfectly and looks premium. I bought one more as a gift for my sister.
+  topics: [value, build, delivery]
+  word_count: 21
+- review_id: k5_010
+  stars: 5
+  title: No more stove for tea
+  text: I stopped using the stove for tea after buying this. Water boils in a couple of minutes, it switches off by itself and it is not noisy. Very convenient, especially in the morning rush.
+  topics: [boiling, safety, noise]
+  word_count: 34
+- review_id: k5_011
+  stars: 5
+  title: Sturdy and stylish
+  text: Sturdy and stylish. The finish does not show fingerprints much, and the cord wraps neatly under the base. Good product for daily use and it feels like it will last.
+  topics: [build, cord]
+  word_count: 30
+- review_id: k5_012
+  stars: 5
+  title: Great for travel stays
+  text: I take it along on long trips when the room has no kettle. Boils quickly, compact enough for my bag, and the price was fair. Very useful.
+  topics: [boiling, value]
+  word_count: 27
+- review_id: k5_013
+  stars: 5
+  title: Simple and reliable
+  text: Simple and reliable. Fill, switch on, it boils and clicks off. The lid closes firmly and the spout pours without spilling. That is all I wanted from a kettle.
+  topics: [safety, boiling, lid]
+  word_count: 29
+- review_id: k5_014
+  stars: 5
+  title: Happy customer
+  text: Happy customer. Delivery was quick and the box had a clear manual. The steel inside is easy to wipe and there is no rust even after three months. Good job.
+  topics: [delivery, build, cleaning]
+  word_count: 30
+- review_id: k5_015
+  stars: 5
+  title: Fast and safe
+  text: Fast and safe. The handle and outer body do not get too hot to touch, which I really like as there is a child at home. Water boils in under three minutes.
+  topics: [boiling, safety]
+  word_count: 32
+- review_id: k5_016
+  stars: 5
+  title: Very handy
+  text: Very handy kettle. Cord length is good, the 360 degree base makes it easy to pick up from any side and cleaning the inside is simple with a soft cloth.
+  topics: [cord, boiling, cleaning]
+  word_count: 30
+- review_id: k5_017
+  stars: 5
+  title: Amazing product
+  text: Amazing product for the price. Looks and feels premium, makes very little noise and heats water really fast. I have recommended it to many people already.
+  topics: [build, value, noise]
+  word_count: 26
+- review_id: k5_018
+  stars: 5
+  title: Does the job perfectly
+  text: Does the job perfectly. Quick boiling, an easy push button lid and a comfortable handle. I use it four or five times a day without any issue.
+  topics: [boiling, lid]
+  word_count: 27
+- review_id: k5_019
+  stars: 5
+  title: Good finish, good performance
+  text: Good finish and good performance. No sharp edges, the base is stable on the counter, and the auto cut-off is reliable. After two months it still works like new. Very satisfied with this one.
+  topics: [build, boiling, safety]
+  word_count: 34
+- review_id: k5_020
+  stars: 5
+  title: Must buy
+  text: Must buy if you drink a lot of tea or coffee. It is quick, easy and the price is reasonable. Delivery was on time and the product was sealed properly.
+  topics: [value, boiling, delivery]
+  word_count: 30
+- review_id: k5_021
+  stars: 5
+  title: Superb kettle
+  text: Superb kettle. No plastic taste in the water like my last one, the steel stays clean and shiny, and the body feels strong. Worth buying.
+  topics: [cleaning, build]
+  word_count: 25
+- review_id: k5_022
+  stars: 5
+  title: Clean taste, quick boil
+  text: Clean taste, quick boil. The wide mouth lets me clean the inside fully and the lid hinge feels strong. I use it to fill hot water bottles as well. Excellent.
+  topics: [boiling, cleaning, lid]
+  word_count: 30
+- review_id: k5_023
+  stars: 5
+  title: Does everything well
+  text: This kettle does everything well. It boils a full jug in about four minutes, switches off automatically, and the indicator light is easy to see. The cord is a good length and the base sits firmly. After using it daily for six weeks, I can say it is one of the best small appliances I have bought in a long time.
+  topics: [boiling, safety, cord, noise]
+  word_count: 61
+- review_id: k5_024
+  stars: 5
+  title: Really pleased
+  text: Really pleased with this purchase. The packaging was neat and the kettle came with no scratches. It feels well made, the handle grip is comfortable, and the lid flips open with one button. It boils water quickly and I have had no problems at all so far.
+  topics: [build, value, delivery, lid]
+  word_count: 47
+- review_id: k5_025
+  stars: 5
+  title: Five stars from me
+  text: Five stars from me. Heats quickly, has a proper auto shut off, and is easy to keep clean. Instructions were clear and it was ready to use after one rinse. Lovely product.
+  topics: [boiling, safety, cleaning]
+  word_count: 32
+- review_id: k5_026
+  stars: 5
+  title: Great everyday kettle
+  text: Great everyday kettle. Fast boiling, long enough cord and a fair price. It has become the most used thing in my kitchen.
+  topics: [boiling, cord, value]
+  word_count: 22
+- review_id: k5_027
+  stars: 5
+  title: Better than expected
+  text: I was not expecting much at this price, but it turned out better than expected. The body is sturdy, the steel inside is smooth and easy to clean, and it does not make a loud rattling sound like cheaper kettles. Water boils fast and the switch clicks off cleanly. I have used it for green tea, coffee and soup, and it handles everything well.
+  topics: [build, noise, boiling, cleaning]
+  word_count: 64

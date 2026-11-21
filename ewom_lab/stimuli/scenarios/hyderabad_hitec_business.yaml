@@ -1,0 +1,43 @@
+# eWOM Lab scenario (format: ewom_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: hyderabad_hitec_business
+kind: hotel
+enabled: true
+title: Executive Queen room near HITEC City, Hyderabad
+city: Hyderabad
+query: a hotel room near HITEC City in Hyderabad for a two-night business trip
+trip_purpose: Business
+check_in: '2026-12-07'
+nights: 2
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Hyderabad
+  landmark: HITEC City
+  area: Madhapur
+hotel_names:
+- Basalt Grand
+- Pearlgate Suites
+- The Charcoal Tree
+- Indigo Crest Hotel
+room_template:
+  room_name: Executive Queen Room
+  location: 1.8 km from HITEC City
+  size_sqm: 26
+  bed: 1 Queen bed
+  max_guests: 2
+  view: City view
+  price_per_night: 7400
+  taxes_and_fees: 888
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Work desk
+  - Tea/coffee maker
+  - Safe
+  - Iron and ironing board
+  policies:
+    cancellation: Free cancellation until 24 hours before check-in
+    breakfast: Breakfast included
+    check_in_out: Check-in from 2 pm, check-out until 12 pm

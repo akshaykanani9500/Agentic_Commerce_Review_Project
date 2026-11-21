@@ -1,0 +1,1612 @@
+bank_id: h_fixture
+kind: hotel
+topics:
+- room
+- cleanliness
+- staff
+- location
+- noise
+- breakfast
+reviews:
+- review_id: h1_000
+  stars: 1
+  title: Terrible room 0
+  text: Fixture review 0 about the room which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_001
+  stars: 1
+  title: Awful cleanliness 1
+  text: Fixture review 1 about the cleanliness which was awful near {landmark} in
+    {city}. Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_002
+  stars: 1
+  title: Dirty staff 2
+  text: Fixture review 2 about the staff which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_003
+  stars: 1
+  title: Rude location 3
+  text: Fixture review 3 about the location which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h1_004
+  stars: 1
+  title: Terrible noise 4
+  text: Fixture review 4 about the noise which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h1_005
+  stars: 1
+  title: Awful breakfast 5
+  text: Fixture review 5 about the breakfast which was awful near {landmark} in {city}.
+    Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h1_006
+  stars: 1
+  title: Dirty room 6
+  text: Fixture review 6 about the room which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_007
+  stars: 1
+  title: Rude cleanliness 7
+  text: Fixture review 7 about the cleanliness which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_008
+  stars: 1
+  title: Terrible staff 8
+  text: Fixture review 8 about the staff which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_009
+  stars: 1
+  title: Awful location 9
+  text: Fixture review 9 about the location which was awful near {landmark} in {city}.
+    Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h1_010
+  stars: 1
+  title: Dirty noise 10
+  text: Fixture review 10 about the noise which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h1_011
+  stars: 1
+  title: Rude breakfast 11
+  text: Fixture review 11 about the breakfast which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h1_012
+  stars: 1
+  title: Terrible room 12
+  text: Fixture review 12 about the room which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_013
+  stars: 1
+  title: Awful cleanliness 13
+  text: Fixture review 13 about the cleanliness which was awful near {landmark} in
+    {city}. Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_014
+  stars: 1
+  title: Dirty staff 14
+  text: Fixture review 14 about the staff which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_015
+  stars: 1
+  title: Rude location 15
+  text: Fixture review 15 about the location which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h1_016
+  stars: 1
+  title: Terrible noise 16
+  text: Fixture review 16 about the noise which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h1_017
+  stars: 1
+  title: Awful breakfast 17
+  text: Fixture review 17 about the breakfast which was awful near {landmark} in {city}.
+    Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h1_018
+  stars: 1
+  title: Dirty room 18
+  text: Fixture review 18 about the room which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_019
+  stars: 1
+  title: Rude cleanliness 19
+  text: Fixture review 19 about the cleanliness which was rude near {landmark} in
+    {city}. Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_020
+  stars: 1
+  title: Terrible staff 20
+  text: Fixture review 20 about the staff which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_021
+  stars: 1
+  title: Awful location 21
+  text: Fixture review 21 about the location which was awful near {landmark} in {city}.
+    Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h1_022
+  stars: 1
+  title: Dirty noise 22
+  text: Fixture review 22 about the noise which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h1_023
+  stars: 1
+  title: Rude breakfast 23
+  text: Fixture review 23 about the breakfast which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h1_024
+  stars: 1
+  title: Terrible room 24
+  text: Fixture review 24 about the room which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_025
+  stars: 1
+  title: Awful cleanliness 25
+  text: Fixture review 25 about the cleanliness which was awful near {landmark} in
+    {city}. Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_026
+  stars: 1
+  title: Dirty staff 26
+  text: Fixture review 26 about the staff which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_027
+  stars: 1
+  title: Rude location 27
+  text: Fixture review 27 about the location which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h1_028
+  stars: 1
+  title: Terrible noise 28
+  text: Fixture review 28 about the noise which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h1_029
+  stars: 1
+  title: Awful breakfast 29
+  text: Fixture review 29 about the breakfast which was awful near {landmark} in {city}.
+    Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h1_030
+  stars: 1
+  title: Dirty room 30
+  text: Fixture review 30 about the room which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_031
+  stars: 1
+  title: Rude cleanliness 31
+  text: Fixture review 31 about the cleanliness which was rude near {landmark} in
+    {city}. Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_032
+  stars: 1
+  title: Terrible staff 32
+  text: Fixture review 32 about the staff which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_033
+  stars: 1
+  title: Awful location 33
+  text: Fixture review 33 about the location which was awful near {landmark} in {city}.
+    Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h1_034
+  stars: 1
+  title: Dirty noise 34
+  text: Fixture review 34 about the noise which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h1_035
+  stars: 1
+  title: Rude breakfast 35
+  text: Fixture review 35 about the breakfast which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h1_036
+  stars: 1
+  title: Terrible room 36
+  text: Fixture review 36 about the room which was terrible near {landmark} in {city}.
+    Overall the stay felt awful and I would say dirty to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h1_037
+  stars: 1
+  title: Awful cleanliness 37
+  text: Fixture review 37 about the cleanliness which was awful near {landmark} in
+    {city}. Overall the stay felt dirty and I would say rude to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h1_038
+  stars: 1
+  title: Dirty staff 38
+  text: Fixture review 38 about the staff which was dirty near {landmark} in {city}.
+    Overall the stay felt rude and I would say terrible to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h1_039
+  stars: 1
+  title: Rude location 39
+  text: Fixture review 39 about the location which was rude near {landmark} in {city}.
+    Overall the stay felt terrible and I would say awful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_000
+  stars: 2
+  title: Poor room 0
+  text: Fixture review 0 about the room which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_001
+  stars: 2
+  title: Disappointing cleanliness 1
+  text: Fixture review 1 about the cleanliness which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_002
+  stars: 2
+  title: Noisy staff 2
+  text: Fixture review 2 about the staff which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_003
+  stars: 2
+  title: Slow location 3
+  text: Fixture review 3 about the location which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_004
+  stars: 2
+  title: Poor noise 4
+  text: Fixture review 4 about the noise which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h2_005
+  stars: 2
+  title: Disappointing breakfast 5
+  text: Fixture review 5 about the breakfast which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h2_006
+  stars: 2
+  title: Noisy room 6
+  text: Fixture review 6 about the room which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_007
+  stars: 2
+  title: Slow cleanliness 7
+  text: Fixture review 7 about the cleanliness which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_008
+  stars: 2
+  title: Poor staff 8
+  text: Fixture review 8 about the staff which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_009
+  stars: 2
+  title: Disappointing location 9
+  text: Fixture review 9 about the location which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_010
+  stars: 2
+  title: Noisy noise 10
+  text: Fixture review 10 about the noise which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h2_011
+  stars: 2
+  title: Slow breakfast 11
+  text: Fixture review 11 about the breakfast which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h2_012
+  stars: 2
+  title: Poor room 12
+  text: Fixture review 12 about the room which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_013
+  stars: 2
+  title: Disappointing cleanliness 13
+  text: Fixture review 13 about the cleanliness which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_014
+  stars: 2
+  title: Noisy staff 14
+  text: Fixture review 14 about the staff which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_015
+  stars: 2
+  title: Slow location 15
+  text: Fixture review 15 about the location which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_016
+  stars: 2
+  title: Poor noise 16
+  text: Fixture review 16 about the noise which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h2_017
+  stars: 2
+  title: Disappointing breakfast 17
+  text: Fixture review 17 about the breakfast which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h2_018
+  stars: 2
+  title: Noisy room 18
+  text: Fixture review 18 about the room which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_019
+  stars: 2
+  title: Slow cleanliness 19
+  text: Fixture review 19 about the cleanliness which was slow near {landmark} in
+    {city}. Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_020
+  stars: 2
+  title: Poor staff 20
+  text: Fixture review 20 about the staff which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_021
+  stars: 2
+  title: Disappointing location 21
+  text: Fixture review 21 about the location which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_022
+  stars: 2
+  title: Noisy noise 22
+  text: Fixture review 22 about the noise which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h2_023
+  stars: 2
+  title: Slow breakfast 23
+  text: Fixture review 23 about the breakfast which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h2_024
+  stars: 2
+  title: Poor room 24
+  text: Fixture review 24 about the room which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_025
+  stars: 2
+  title: Disappointing cleanliness 25
+  text: Fixture review 25 about the cleanliness which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_026
+  stars: 2
+  title: Noisy staff 26
+  text: Fixture review 26 about the staff which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_027
+  stars: 2
+  title: Slow location 27
+  text: Fixture review 27 about the location which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_028
+  stars: 2
+  title: Poor noise 28
+  text: Fixture review 28 about the noise which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h2_029
+  stars: 2
+  title: Disappointing breakfast 29
+  text: Fixture review 29 about the breakfast which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h2_030
+  stars: 2
+  title: Noisy room 30
+  text: Fixture review 30 about the room which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_031
+  stars: 2
+  title: Slow cleanliness 31
+  text: Fixture review 31 about the cleanliness which was slow near {landmark} in
+    {city}. Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_032
+  stars: 2
+  title: Poor staff 32
+  text: Fixture review 32 about the staff which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_033
+  stars: 2
+  title: Disappointing location 33
+  text: Fixture review 33 about the location which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h2_034
+  stars: 2
+  title: Noisy noise 34
+  text: Fixture review 34 about the noise which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h2_035
+  stars: 2
+  title: Slow breakfast 35
+  text: Fixture review 35 about the breakfast which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h2_036
+  stars: 2
+  title: Poor room 36
+  text: Fixture review 36 about the room which was poor near {landmark} in {city}.
+    Overall the stay felt disappointing and I would say noisy to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h2_037
+  stars: 2
+  title: Disappointing cleanliness 37
+  text: Fixture review 37 about the cleanliness which was disappointing near {landmark}
+    in {city}. Overall the stay felt noisy and I would say slow to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h2_038
+  stars: 2
+  title: Noisy staff 38
+  text: Fixture review 38 about the staff which was noisy near {landmark} in {city}.
+    Overall the stay felt slow and I would say poor to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h2_039
+  stars: 2
+  title: Slow location 39
+  text: Fixture review 39 about the location which was slow near {landmark} in {city}.
+    Overall the stay felt poor and I would say disappointing to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_000
+  stars: 3
+  title: Okay room 0
+  text: Fixture review 0 about the room which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_001
+  stars: 3
+  title: Mixed cleanliness 1
+  text: Fixture review 1 about the cleanliness which was mixed near {landmark} in
+    {city}. Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_002
+  stars: 3
+  title: Average staff 2
+  text: Fixture review 2 about the staff which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_003
+  stars: 3
+  title: Fine location 3
+  text: Fixture review 3 about the location which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_004
+  stars: 3
+  title: Okay noise 4
+  text: Fixture review 4 about the noise which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h3_005
+  stars: 3
+  title: Mixed breakfast 5
+  text: Fixture review 5 about the breakfast which was mixed near {landmark} in {city}.
+    Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h3_006
+  stars: 3
+  title: Average room 6
+  text: Fixture review 6 about the room which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_007
+  stars: 3
+  title: Fine cleanliness 7
+  text: Fixture review 7 about the cleanliness which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_008
+  stars: 3
+  title: Okay staff 8
+  text: Fixture review 8 about the staff which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_009
+  stars: 3
+  title: Mixed location 9
+  text: Fixture review 9 about the location which was mixed near {landmark} in {city}.
+    Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_010
+  stars: 3
+  title: Average noise 10
+  text: Fixture review 10 about the noise which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h3_011
+  stars: 3
+  title: Fine breakfast 11
+  text: Fixture review 11 about the breakfast which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h3_012
+  stars: 3
+  title: Okay room 12
+  text: Fixture review 12 about the room which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_013
+  stars: 3
+  title: Mixed cleanliness 13
+  text: Fixture review 13 about the cleanliness which was mixed near {landmark} in
+    {city}. Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_014
+  stars: 3
+  title: Average staff 14
+  text: Fixture review 14 about the staff which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_015
+  stars: 3
+  title: Fine location 15
+  text: Fixture review 15 about the location which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_016
+  stars: 3
+  title: Okay noise 16
+  text: Fixture review 16 about the noise which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h3_017
+  stars: 3
+  title: Mixed breakfast 17
+  text: Fixture review 17 about the breakfast which was mixed near {landmark} in {city}.
+    Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h3_018
+  stars: 3
+  title: Average room 18
+  text: Fixture review 18 about the room which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_019
+  stars: 3
+  title: Fine cleanliness 19
+  text: Fixture review 19 about the cleanliness which was fine near {landmark} in
+    {city}. Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_020
+  stars: 3
+  title: Okay staff 20
+  text: Fixture review 20 about the staff which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_021
+  stars: 3
+  title: Mixed location 21
+  text: Fixture review 21 about the location which was mixed near {landmark} in {city}.
+    Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_022
+  stars: 3
+  title: Average noise 22
+  text: Fixture review 22 about the noise which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h3_023
+  stars: 3
+  title: Fine breakfast 23
+  text: Fixture review 23 about the breakfast which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h3_024
+  stars: 3
+  title: Okay room 24
+  text: Fixture review 24 about the room which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_025
+  stars: 3
+  title: Mixed cleanliness 25
+  text: Fixture review 25 about the cleanliness which was mixed near {landmark} in
+    {city}. Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_026
+  stars: 3
+  title: Average staff 26
+  text: Fixture review 26 about the staff which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_027
+  stars: 3
+  title: Fine location 27
+  text: Fixture review 27 about the location which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_028
+  stars: 3
+  title: Okay noise 28
+  text: Fixture review 28 about the noise which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h3_029
+  stars: 3
+  title: Mixed breakfast 29
+  text: Fixture review 29 about the breakfast which was mixed near {landmark} in {city}.
+    Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h3_030
+  stars: 3
+  title: Average room 30
+  text: Fixture review 30 about the room which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_031
+  stars: 3
+  title: Fine cleanliness 31
+  text: Fixture review 31 about the cleanliness which was fine near {landmark} in
+    {city}. Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_032
+  stars: 3
+  title: Okay staff 32
+  text: Fixture review 32 about the staff which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_033
+  stars: 3
+  title: Mixed location 33
+  text: Fixture review 33 about the location which was mixed near {landmark} in {city}.
+    Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h3_034
+  stars: 3
+  title: Average noise 34
+  text: Fixture review 34 about the noise which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h3_035
+  stars: 3
+  title: Fine breakfast 35
+  text: Fixture review 35 about the breakfast which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h3_036
+  stars: 3
+  title: Okay room 36
+  text: Fixture review 36 about the room which was okay near {landmark} in {city}.
+    Overall the stay felt mixed and I would say average to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h3_037
+  stars: 3
+  title: Mixed cleanliness 37
+  text: Fixture review 37 about the cleanliness which was mixed near {landmark} in
+    {city}. Overall the stay felt average and I would say fine to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h3_038
+  stars: 3
+  title: Average staff 38
+  text: Fixture review 38 about the staff which was average near {landmark} in {city}.
+    Overall the stay felt fine and I would say okay to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h3_039
+  stars: 3
+  title: Fine location 39
+  text: Fixture review 39 about the location which was fine near {landmark} in {city}.
+    Overall the stay felt okay and I would say mixed to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_000
+  stars: 4
+  title: Good room 0
+  text: Fixture review 0 about the room which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_001
+  stars: 4
+  title: Comfortable cleanliness 1
+  text: Fixture review 1 about the cleanliness which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_002
+  stars: 4
+  title: Clean staff 2
+  text: Fixture review 2 about the staff which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_003
+  stars: 4
+  title: Helpful location 3
+  text: Fixture review 3 about the location which was helpful near {landmark} in {city}.
+    Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_004
+  stars: 4
+  title: Good noise 4
+  text: Fixture review 4 about the noise which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h4_005
+  stars: 4
+  title: Comfortable breakfast 5
+  text: Fixture review 5 about the breakfast which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h4_006
+  stars: 4
+  title: Clean room 6
+  text: Fixture review 6 about the room which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_007
+  stars: 4
+  title: Helpful cleanliness 7
+  text: Fixture review 7 about the cleanliness which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_008
+  stars: 4
+  title: Good staff 8
+  text: Fixture review 8 about the staff which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_009
+  stars: 4
+  title: Comfortable location 9
+  text: Fixture review 9 about the location which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_010
+  stars: 4
+  title: Clean noise 10
+  text: Fixture review 10 about the noise which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h4_011
+  stars: 4
+  title: Helpful breakfast 11
+  text: Fixture review 11 about the breakfast which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h4_012
+  stars: 4
+  title: Good room 12
+  text: Fixture review 12 about the room which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_013
+  stars: 4
+  title: Comfortable cleanliness 13
+  text: Fixture review 13 about the cleanliness which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_014
+  stars: 4
+  title: Clean staff 14
+  text: Fixture review 14 about the staff which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_015
+  stars: 4
+  title: Helpful location 15
+  text: Fixture review 15 about the location which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_016
+  stars: 4
+  title: Good noise 16
+  text: Fixture review 16 about the noise which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h4_017
+  stars: 4
+  title: Comfortable breakfast 17
+  text: Fixture review 17 about the breakfast which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h4_018
+  stars: 4
+  title: Clean room 18
+  text: Fixture review 18 about the room which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_019
+  stars: 4
+  title: Helpful cleanliness 19
+  text: Fixture review 19 about the cleanliness which was helpful near {landmark}
+    in {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_020
+  stars: 4
+  title: Good staff 20
+  text: Fixture review 20 about the staff which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_021
+  stars: 4
+  title: Comfortable location 21
+  text: Fixture review 21 about the location which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_022
+  stars: 4
+  title: Clean noise 22
+  text: Fixture review 22 about the noise which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h4_023
+  stars: 4
+  title: Helpful breakfast 23
+  text: Fixture review 23 about the breakfast which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h4_024
+  stars: 4
+  title: Good room 24
+  text: Fixture review 24 about the room which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_025
+  stars: 4
+  title: Comfortable cleanliness 25
+  text: Fixture review 25 about the cleanliness which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_026
+  stars: 4
+  title: Clean staff 26
+  text: Fixture review 26 about the staff which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_027
+  stars: 4
+  title: Helpful location 27
+  text: Fixture review 27 about the location which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_028
+  stars: 4
+  title: Good noise 28
+  text: Fixture review 28 about the noise which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h4_029
+  stars: 4
+  title: Comfortable breakfast 29
+  text: Fixture review 29 about the breakfast which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h4_030
+  stars: 4
+  title: Clean room 30
+  text: Fixture review 30 about the room which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_031
+  stars: 4
+  title: Helpful cleanliness 31
+  text: Fixture review 31 about the cleanliness which was helpful near {landmark}
+    in {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_032
+  stars: 4
+  title: Good staff 32
+  text: Fixture review 32 about the staff which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_033
+  stars: 4
+  title: Comfortable location 33
+  text: Fixture review 33 about the location which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h4_034
+  stars: 4
+  title: Clean noise 34
+  text: Fixture review 34 about the noise which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h4_035
+  stars: 4
+  title: Helpful breakfast 35
+  text: Fixture review 35 about the breakfast which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h4_036
+  stars: 4
+  title: Good room 36
+  text: Fixture review 36 about the room which was good near {landmark} in {city}.
+    Overall the stay felt comfortable and I would say clean to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h4_037
+  stars: 4
+  title: Comfortable cleanliness 37
+  text: Fixture review 37 about the cleanliness which was comfortable near {landmark}
+    in {city}. Overall the stay felt clean and I would say helpful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h4_038
+  stars: 4
+  title: Clean staff 38
+  text: Fixture review 38 about the staff which was clean near {landmark} in {city}.
+    Overall the stay felt helpful and I would say good to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h4_039
+  stars: 4
+  title: Helpful location 39
+  text: Fixture review 39 about the location which was helpful near {landmark} in
+    {city}. Overall the stay felt good and I would say comfortable to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_000
+  stars: 5
+  title: Excellent room 0
+  text: Fixture review 0 about the room which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_001
+  stars: 5
+  title: Wonderful cleanliness 1
+  text: Fixture review 1 about the cleanliness which was wonderful near {landmark}
+    in {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_002
+  stars: 5
+  title: Spotless staff 2
+  text: Fixture review 2 about the staff which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_003
+  stars: 5
+  title: Perfect location 3
+  text: Fixture review 3 about the location which was perfect near {landmark} in {city}.
+    Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_004
+  stars: 5
+  title: Excellent noise 4
+  text: Fixture review 4 about the noise which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h5_005
+  stars: 5
+  title: Wonderful breakfast 5
+  text: Fixture review 5 about the breakfast which was wonderful near {landmark} in
+    {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h5_006
+  stars: 5
+  title: Spotless room 6
+  text: Fixture review 6 about the room which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_007
+  stars: 5
+  title: Perfect cleanliness 7
+  text: Fixture review 7 about the cleanliness which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_008
+  stars: 5
+  title: Excellent staff 8
+  text: Fixture review 8 about the staff which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_009
+  stars: 5
+  title: Wonderful location 9
+  text: Fixture review 9 about the location which was wonderful near {landmark} in
+    {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_010
+  stars: 5
+  title: Spotless noise 10
+  text: Fixture review 10 about the noise which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h5_011
+  stars: 5
+  title: Perfect breakfast 11
+  text: Fixture review 11 about the breakfast which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h5_012
+  stars: 5
+  title: Excellent room 12
+  text: Fixture review 12 about the room which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_013
+  stars: 5
+  title: Wonderful cleanliness 13
+  text: Fixture review 13 about the cleanliness which was wonderful near {landmark}
+    in {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_014
+  stars: 5
+  title: Spotless staff 14
+  text: Fixture review 14 about the staff which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_015
+  stars: 5
+  title: Perfect location 15
+  text: Fixture review 15 about the location which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_016
+  stars: 5
+  title: Excellent noise 16
+  text: Fixture review 16 about the noise which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h5_017
+  stars: 5
+  title: Wonderful breakfast 17
+  text: Fixture review 17 about the breakfast which was wonderful near {landmark}
+    in {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h5_018
+  stars: 5
+  title: Spotless room 18
+  text: Fixture review 18 about the room which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_019
+  stars: 5
+  title: Perfect cleanliness 19
+  text: Fixture review 19 about the cleanliness which was perfect near {landmark}
+    in {city}. Overall the stay felt excellent and I would say wonderful to friends
+    here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_020
+  stars: 5
+  title: Excellent staff 20
+  text: Fixture review 20 about the staff which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_021
+  stars: 5
+  title: Wonderful location 21
+  text: Fixture review 21 about the location which was wonderful near {landmark} in
+    {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_022
+  stars: 5
+  title: Spotless noise 22
+  text: Fixture review 22 about the noise which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h5_023
+  stars: 5
+  title: Perfect breakfast 23
+  text: Fixture review 23 about the breakfast which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h5_024
+  stars: 5
+  title: Excellent room 24
+  text: Fixture review 24 about the room which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_025
+  stars: 5
+  title: Wonderful cleanliness 25
+  text: Fixture review 25 about the cleanliness which was wonderful near {landmark}
+    in {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_026
+  stars: 5
+  title: Spotless staff 26
+  text: Fixture review 26 about the staff which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_027
+  stars: 5
+  title: Perfect location 27
+  text: Fixture review 27 about the location which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_028
+  stars: 5
+  title: Excellent noise 28
+  text: Fixture review 28 about the noise which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h5_029
+  stars: 5
+  title: Wonderful breakfast 29
+  text: Fixture review 29 about the breakfast which was wonderful near {landmark}
+    in {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h5_030
+  stars: 5
+  title: Spotless room 30
+  text: Fixture review 30 about the room which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_031
+  stars: 5
+  title: Perfect cleanliness 31
+  text: Fixture review 31 about the cleanliness which was perfect near {landmark}
+    in {city}. Overall the stay felt excellent and I would say wonderful to friends
+    here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_032
+  stars: 5
+  title: Excellent staff 32
+  text: Fixture review 32 about the staff which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_033
+  stars: 5
+  title: Wonderful location 33
+  text: Fixture review 33 about the location which was wonderful near {landmark} in
+    {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - location
+  word_count: 26
+- review_id: h5_034
+  stars: 5
+  title: Spotless noise 34
+  text: Fixture review 34 about the noise which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - noise
+  word_count: 26
+- review_id: h5_035
+  stars: 5
+  title: Perfect breakfast 35
+  text: Fixture review 35 about the breakfast which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - breakfast
+  word_count: 26
+- review_id: h5_036
+  stars: 5
+  title: Excellent room 36
+  text: Fixture review 36 about the room which was excellent near {landmark} in {city}.
+    Overall the stay felt wonderful and I would say spotless to friends here.
+  topics:
+  - room
+  word_count: 26
+- review_id: h5_037
+  stars: 5
+  title: Wonderful cleanliness 37
+  text: Fixture review 37 about the cleanliness which was wonderful near {landmark}
+    in {city}. Overall the stay felt spotless and I would say perfect to friends here.
+  topics:
+  - cleanliness
+  word_count: 26
+- review_id: h5_038
+  stars: 5
+  title: Spotless staff 38
+  text: Fixture review 38 about the staff which was spotless near {landmark} in {city}.
+    Overall the stay felt perfect and I would say excellent to friends here.
+  topics:
+  - staff
+  word_count: 26
+- review_id: h5_039
+  stars: 5
+  title: Perfect location 39
+  text: Fixture review 39 about the location which was perfect near {landmark} in
+    {city}. Overall the stay felt excellent and I would say wonderful to friends here.
+  topics:
+  - location
+  word_count: 26

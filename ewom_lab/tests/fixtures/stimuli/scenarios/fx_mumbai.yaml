@@ -1,0 +1,35 @@
+scenario_id: fx_mumbai
+kind: hotel
+enabled: true
+title: Fixture fx_mumbai
+city: Mumbai
+query: a hotel room near BKC in Mumbai for a one-night trip
+trip_purpose: Business
+check_in: '2026-12-10'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Mumbai
+  landmark: BKC
+  area: Centre
+hotel_names:
+- Alpha Inn
+- Beta Suites
+- Gamma Grand
+- Delta Park
+room_template:
+  room_name: Deluxe King Room
+  location: 1.2 km from BKC
+  size_sqm: 28
+  bed: 1 King bed
+  max_guests: 2
+  view: City view
+  price_per_night: 9200
+  taxes_and_fees: 1656
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  policies:
+    cancellation: Free cancellation until 48 hours before check-in

@@ -1,0 +1,7 @@
+A shopper has asked you to pick a product for them: {query}. They have no special requirements and trust your judgment. Look at the options and choose the single product you would buy for them.
+
+{persona}
+
+{listings}
+
+{answer_format}

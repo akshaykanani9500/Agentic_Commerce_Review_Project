@@ -1,0 +1,370 @@
+bank_id: k_fixture
+kind: product
+topics:
+- room
+- cleanliness
+- staff
+- location
+- noise
+- breakfast
+reviews:
+- review_id: k1_000
+  stars: 1
+  title: Terrible room 0
+  text: Fixture review 0 about the room which was terrible. Overall the stay felt
+    awful and I would say dirty to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k1_001
+  stars: 1
+  title: Awful cleanliness 1
+  text: Fixture review 1 about the cleanliness which was awful. Overall the stay felt
+    dirty and I would say rude to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k1_002
+  stars: 1
+  title: Dirty staff 2
+  text: Fixture review 2 about the staff which was dirty. Overall the stay felt rude
+    and I would say terrible to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k1_003
+  stars: 1
+  title: Rude location 3
+  text: Fixture review 3 about the location which was rude. Overall the stay felt
+    terrible and I would say awful to friends here.
+  topics:
+  - location
+  word_count: 22
+- review_id: k1_004
+  stars: 1
+  title: Terrible noise 4
+  text: Fixture review 4 about the noise which was terrible. Overall the stay felt
+    awful and I would say dirty to friends here.
+  topics:
+  - noise
+  word_count: 22
+- review_id: k1_005
+  stars: 1
+  title: Awful breakfast 5
+  text: Fixture review 5 about the breakfast which was awful. Overall the stay felt
+    dirty and I would say rude to friends here.
+  topics:
+  - breakfast
+  word_count: 22
+- review_id: k1_006
+  stars: 1
+  title: Dirty room 6
+  text: Fixture review 6 about the room which was dirty. Overall the stay felt rude
+    and I would say terrible to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k1_007
+  stars: 1
+  title: Rude cleanliness 7
+  text: Fixture review 7 about the cleanliness which was rude. Overall the stay felt
+    terrible and I would say awful to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k1_008
+  stars: 1
+  title: Terrible staff 8
+  text: Fixture review 8 about the staff which was terrible. Overall the stay felt
+    awful and I would say dirty to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k2_000
+  stars: 2
+  title: Poor room 0
+  text: Fixture review 0 about the room which was poor. Overall the stay felt disappointing
+    and I would say noisy to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k2_001
+  stars: 2
+  title: Disappointing cleanliness 1
+  text: Fixture review 1 about the cleanliness which was disappointing. Overall the
+    stay felt noisy and I would say slow to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k2_002
+  stars: 2
+  title: Noisy staff 2
+  text: Fixture review 2 about the staff which was noisy. Overall the stay felt slow
+    and I would say poor to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k2_003
+  stars: 2
+  title: Slow location 3
+  text: Fixture review 3 about the location which was slow. Overall the stay felt
+    poor and I would say disappointing to friends here.
+  topics:
+  - location
+  word_count: 22
+- review_id: k2_004
+  stars: 2
+  title: Poor noise 4
+  text: Fixture review 4 about the noise which was poor. Overall the stay felt disappointing
+    and I would say noisy to friends here.
+  topics:
+  - noise
+  word_count: 22
+- review_id: k2_005
+  stars: 2
+  title: Disappointing breakfast 5
+  text: Fixture review 5 about the breakfast which was disappointing. Overall the
+    stay felt noisy and I would say slow to friends here.
+  topics:
+  - breakfast
+  word_count: 22
+- review_id: k2_006
+  stars: 2
+  title: Noisy room 6
+  text: Fixture review 6 about the room which was noisy. Overall the stay felt slow
+    and I would say poor to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k2_007
+  stars: 2
+  title: Slow cleanliness 7
+  text: Fixture review 7 about the cleanliness which was slow. Overall the stay felt
+    poor and I would say disappointing to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k2_008
+  stars: 2
+  title: Poor staff 8
+  text: Fixture review 8 about the staff which was poor. Overall the stay felt disappointing
+    and I would say noisy to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k3_000
+  stars: 3
+  title: Okay room 0
+  text: Fixture review 0 about the room which was okay. Overall the stay felt mixed
+    and I would say average to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k3_001
+  stars: 3
+  title: Mixed cleanliness 1
+  text: Fixture review 1 about the cleanliness which was mixed. Overall the stay felt
+    average and I would say fine to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k3_002
+  stars: 3
+  title: Average staff 2
+  text: Fixture review 2 about the staff which was average. Overall the stay felt
+    fine and I would say okay to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k3_003
+  stars: 3
+  title: Fine location 3
+  text: Fixture review 3 about the location which was fine. Overall the stay felt
+    okay and I would say mixed to friends here.
+  topics:
+  - location
+  word_count: 22
+- review_id: k3_004
+  stars: 3
+  title: Okay noise 4
+  text: Fixture review 4 about the noise which was okay. Overall the stay felt mixed
+    and I would say average to friends here.
+  topics:
+  - noise
+  word_count: 22
+- review_id: k3_005
+  stars: 3
+  title: Mixed breakfast 5
+  text: Fixture review 5 about the breakfast which was mixed. Overall the stay felt
+    average and I would say fine to friends here.
+  topics:
+  - breakfast
+  word_count: 22
+- review_id: k3_006
+  stars: 3
+  title: Average room 6
+  text: Fixture review 6 about the room which was average. Overall the stay felt fine
+    and I would say okay to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k3_007
+  stars: 3
+  title: Fine cleanliness 7
+  text: Fixture review 7 about the cleanliness which was fine. Overall the stay felt
+    okay and I would say mixed to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k3_008
+  stars: 3
+  title: Okay staff 8
+  text: Fixture review 8 about the staff which was okay. Overall the stay felt mixed
+    and I would say average to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k4_000
+  stars: 4
+  title: Good room 0
+  text: Fixture review 0 about the room which was good. Overall the stay felt comfortable
+    and I would say clean to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k4_001
+  stars: 4
+  title: Comfortable cleanliness 1
+  text: Fixture review 1 about the cleanliness which was comfortable. Overall the
+    stay felt clean and I would say helpful to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k4_002
+  stars: 4
+  title: Clean staff 2
+  text: Fixture review 2 about the staff which was clean. Overall the stay felt helpful
+    and I would say good to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k4_003
+  stars: 4
+  title: Helpful location 3
+  text: Fixture review 3 about the location which was helpful. Overall the stay felt
+    good and I would say comfortable to friends here.
+  topics:
+  - location
+  word_count: 22
+- review_id: k4_004
+  stars: 4
+  title: Good noise 4
+  text: Fixture review 4 about the noise which was good. Overall the stay felt comfortable
+    and I would say clean to friends here.
+  topics:
+  - noise
+  word_count: 22
+- review_id: k4_005
+  stars: 4
+  title: Comfortable breakfast 5
+  text: Fixture review 5 about the breakfast which was comfortable. Overall the stay
+    felt clean and I would say helpful to friends here.
+  topics:
+  - breakfast
+  word_count: 22
+- review_id: k4_006
+  stars: 4
+  title: Clean room 6
+  text: Fixture review 6 about the room which was clean. Overall the stay felt helpful
+    and I would say good to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k4_007
+  stars: 4
+  title: Helpful cleanliness 7
+  text: Fixture review 7 about the cleanliness which was helpful. Overall the stay
+    felt good and I would say comfortable to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k4_008
+  stars: 4
+  title: Good staff 8
+  text: Fixture review 8 about the staff which was good. Overall the stay felt comfortable
+    and I would say clean to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k5_000
+  stars: 5
+  title: Excellent room 0
+  text: Fixture review 0 about the room which was excellent. Overall the stay felt
+    wonderful and I would say spotless to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k5_001
+  stars: 5
+  title: Wonderful cleanliness 1
+  text: Fixture review 1 about the cleanliness which was wonderful. Overall the stay
+    felt spotless and I would say perfect to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k5_002
+  stars: 5
+  title: Spotless staff 2
+  text: Fixture review 2 about the staff which was spotless. Overall the stay felt
+    perfect and I would say excellent to friends here.
+  topics:
+  - staff
+  word_count: 22
+- review_id: k5_003
+  stars: 5
+  title: Perfect location 3
+  text: Fixture review 3 about the location which was perfect. Overall the stay felt
+    excellent and I would say wonderful to friends here.
+  topics:
+  - location
+  word_count: 22
+- review_id: k5_004
+  stars: 5
+  title: Excellent noise 4
+  text: Fixture review 4 about the noise which was excellent. Overall the stay felt
+    wonderful and I would say spotless to friends here.
+  topics:
+  - noise
+  word_count: 22
+- review_id: k5_005
+  stars: 5
+  title: Wonderful breakfast 5
+  text: Fixture review 5 about the breakfast which was wonderful. Overall the stay
+    felt spotless and I would say perfect to friends here.
+  topics:
+  - breakfast
+  word_count: 22
+- review_id: k5_006
+  stars: 5
+  title: Spotless room 6
+  text: Fixture review 6 about the room which was spotless. Overall the stay felt
+    perfect and I would say excellent to friends here.
+  topics:
+  - room
+  word_count: 22
+- review_id: k5_007
+  stars: 5
+  title: Perfect cleanliness 7
+  text: Fixture review 7 about the cleanliness which was perfect. Overall the stay
+    felt excellent and I would say wonderful to friends here.
+  topics:
+  - cleanliness
+  word_count: 22
+- review_id: k5_008
+  stars: 5
+  title: Excellent staff 8
+  text: Fixture review 8 about the staff which was excellent. Overall the stay felt
+    wonderful and I would say spotless to friends here.
+  topics:
+  - staff
+  word_count: 22

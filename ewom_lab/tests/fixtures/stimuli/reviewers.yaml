@@ -1,0 +1,247 @@
+trip_types:
+- Business
+- Couple
+- Family
+- Solo
+- Friends
+reviewers:
+- reviewer_id: rv000
+  author: Rohan
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv001
+  author: Priya S.
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv002
+  author: A.K.
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv003
+  author: Meera
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv004
+  author: John
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv005
+  author: Sara
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv006
+  author: Vikram
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv007
+  author: Li Wei
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv008
+  author: Anita
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv009
+  author: Tom
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv010
+  author: Kavya
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv011
+  author: Arjun
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv012
+  author: Neha
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv013
+  author: Sam
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv014
+  author: Isha
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv015
+  author: Ravi
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv016
+  author: Maria
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv017
+  author: Dev
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv018
+  author: Pooja
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv019
+  author: Karan
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv020
+  author: Rohan U.
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv021
+  author: Priya V.
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv022
+  author: A.K. W.
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv023
+  author: Meera X.
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv024
+  author: John Y.
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv025
+  author: Sara Z.
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv026
+  author: Vikram A.
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv027
+  author: Li B.
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv028
+  author: Anita C.
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv029
+  author: Tom D.
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv030
+  author: Kavya E.
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv031
+  author: Arjun F.
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv032
+  author: Neha G.
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv033
+  author: Sam H.
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv034
+  author: Isha I.
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends
+- reviewer_id: rv035
+  author: Ravi J.
+  home: Pune, India
+  country: India
+  domestic: true
+  trip_type: Business
+- reviewer_id: rv036
+  author: Maria K.
+  home: Delhi, India
+  country: India
+  domestic: true
+  trip_type: Couple
+- reviewer_id: rv037
+  author: Dev L.
+  home: London, UK
+  country: UK
+  domestic: false
+  trip_type: Family
+- reviewer_id: rv038
+  author: Pooja M.
+  home: Chennai, India
+  country: India
+  domestic: true
+  trip_type: Solo
+- reviewer_id: rv039
+  author: Karan N.
+  home: Berlin, Germany
+  country: Germany
+  domestic: false
+  trip_type: Friends

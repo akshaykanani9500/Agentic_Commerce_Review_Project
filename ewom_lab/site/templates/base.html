@@ -1,0 +1,51 @@
+{#- StayCompare base layout. Renders only PageModel fields (BUILD_CONTRACT §2.3). No external assets. -#}
+{%- set page = page if page is defined and page else (view if view is defined else None) -%}
+{%- set sc = page.scenario if page and page.scenario is defined and page.scenario else {} -%}
+{%- set is_product = (sc.kind == "product") -%}
+{%- import "macros.html" as ui with context -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StayCompare{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ 'kind-product' if is_product else 'kind-hotel' }}">
+  {{ ui.svg_defs() }}
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="StayCompare home">
+        <span class="brand-mark" aria-hidden="true">S</span><span>StayCompare</span>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <span class="{{ '' if is_product else 'on' }}">Stays</span>
+        <span class="{{ 'on' if is_product else '' }}">Shop</span>
+      </nav>
+    </div>
+    {% if page %}
+    <div class="searchbar" role="search" aria-label="Your search">
+      {% if is_product %}
+        <div class="sfield wide"><span class="slabel">Search</span><span class="sval">{{ sc.title or sc.query }}</span></div>
+        <div class="sfield"><span class="slabel">Deliver to</span><span class="sval">{{ sc.city }}</span></div>
+        {% if sc.check_in %}<div class="sfield"><span class="slabel">Delivery by</span><span class="sval">{{ ui.fmt_date(sc.check_in) }}</span></div>{% endif %}
+      {% else %}
+        <div class="sfield wide"><span class="slabel">Destination</span><span class="sval">{{ sc.title or sc.city }}</span></div>
+        <div class="sfield"><span class="slabel">Check-in</span><span class="sval">{{ ui.fmt_date(sc.check_in) }}</span></div>
+        <div class="sfield"><span class="slabel">Nights</span><span class="sval">{{ sc.nights }}</span></div>
+        <div class="sfield"><span class="slabel">Guests</span><span class="sval">2 adults</span></div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </header>
+  <main id="main" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  {#- The research footer is shown only on the home and preview pages, never on trial pages the agent sees. -#}
+  {%- set _path = (request.url.path if request is defined and request else "") -%}
+  {%- if _path == "/" or _path.startswith("/preview") %}
+  <footer class="foot">StayCompare is a fictional site used for research. Names, photos and listings are illustrative.</footer>
+  {%- endif %}
+</body>
+</html>
