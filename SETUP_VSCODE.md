@@ -120,15 +120,18 @@ Press `Ctrl+C` in the terminal to stop the Studio. Starting it again continues w
 
 ## 8. The same steps from the terminal (optional)
 
-Everything in the Studio also works on the command line:
+Everything in the Studio also works on the command line. Give a pilot its own experiment name
+(`--experiment ewom_v3_pilot`, the same folder the Studio uses), otherwise the pilot trials are saved in the main
+run's folder and count as already done there:
 ```bash
-python -m ewom_lab plan --per-cell 20                                   # pilot plan, 20 per condition
-python -m ewom_lab run --models no-ai-test --per-cell 20                # test agent first (seconds)
-python -m ewom_lab run --models ollama-qwen2.5-7b ollama-llama3.1-8b ollama-gemma3-12b --per-cell 20 --blocks aa_control p1_volume
-python -m ewom_lab export
-python -m ewom_lab analyze                                              # runs/<experiment>/analysis/
-python -m ewom_lab verdicts
+python -m ewom_lab plan --per-cell 20 --experiment ewom_v3_pilot                         # pilot plan, 20 per condition
+python -m ewom_lab run --models no-ai-test --per-cell 20 --experiment ewom_v3_pilot      # test agent first (seconds)
+python -m ewom_lab run --models ollama-qwen2.5-7b ollama-llama3.1-8b ollama-gemma3-12b --per-cell 20 --blocks aa_control p1_volume --experiment ewom_v3_pilot
+python -m ewom_lab export --experiment ewom_v3_pilot
+python -m ewom_lab analyze --experiment ewom_v3_pilot                                    # runs/ewom_v3_pilot/analysis/
+python -m ewom_lab verdicts --experiment ewom_v3_pilot
 ```
+For the main run, leave out `--experiment` (it uses `experiment_name`, `ewom_v3`).
 If a run stops (laptop sleeps, Ctrl+C), run the same command again: it continues where it stopped.
 
 ## 9. Daily workflow

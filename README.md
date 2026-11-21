@@ -151,8 +151,8 @@ Hours per model, models one after another on one laptop (+3% parse retries):
 | Plan | Laptop | qwen | llama | gemma | 3 models |
 |---|---|---|---|---|---|
 | **Recommended (3,360)** | Apple Pro | 11.5 | 13 | 19 | **about 44 h** |
-| Lean `--repeats 2` (3,168) | Apple base | 25 | 27 | 42 | about 93 h (~4 days) |
-| | NVIDIA laptop | 3.6 | 4 | 18 | about 26 h |
+| Recommended (3,360) | Apple base | 26.5 | 28.5 | 44.5 | about 99 h (~4 days) |
+| | NVIDIA laptop | 3.8 | 4.2 | 19 | about 27 h |
 | Primary, full size (6,336) | Apple base | 49 | 54 | 83 | about 186 h (~8 days) |
 | | Apple Pro | 22 | 24 | 36 | about 82 h (~3.5 days) |
 | | Apple Max | 12 | 13 | 20 | about 45 h |
@@ -171,7 +171,7 @@ over two laptops. Before analysing, copy every laptop's `runs/<experiment>/raw/*
 
 **A short timing pilot on your own laptop decides the real numbers.** Run the pilot (20 per condition, 680 trials
 per model), read the seconds per call and the time left in the Studio's Run tab, and rescale the tables above.
-Also check the pilot's `input_tokens`: if the largest is under about 7,500, you can lower `num_ctx` from 16384 to
+Also check the pilot's `input_tokens` (it adds up all attempts, so look at trials with `attempts` = 1): if the largest is under about 7,500, you can lower `num_ctx` from 16384 to
 8192 in the model YAMLs, which saves memory (helpful for gemma3 12B on 16 GB). The no-AI test agent needs no model:
 the whole 15,936-trial plan took about 40 s on our 2-core test machine.
 

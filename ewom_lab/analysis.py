@@ -1187,6 +1187,9 @@ def _finish_family(df: pd.DataFrame) -> pd.DataFrame:
     for c in ("p", "p_tost", "estimate"):   # e.g. an A-A-only pilot: every test row is "cells not run"
         if c not in df:
             df[c] = np.nan
+    for c in ("scope", "family"):           # every trial unusable: no test rows at all
+        if c not in df:
+            df[c] = pd.Series(dtype=object)
     df["q_bh"] = np.nan
     df["bh_family"] = ""
     grp = np.where(df["scope"].map(is_test_agent), df["scope"], "real")
