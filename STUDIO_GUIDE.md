@@ -299,7 +299,9 @@ Each row is one hypothesis (and test, when a hypothesis has several contrasts) f
 - **p and q.** q is p corrected for testing several hypotheses together (Benjamini–Hochberg): the 11 primary
   tests form one family, all secondary tests another. The verdict uses q.
 - **Verdict.** Two questions decide it: is the effect significant, and is its 90% interval inside the smallest
-  effect that matters (**±5 pp pooled, ±10 pp per model**; ±0.26 / ±0.52 on the logit scale)?
+  effect that matters (**±5 pp pooled, ±10 pp per model**; ±0.26 / ±0.52 on the logit scale)? Three tests have their
+  own, narrower margins (pooled / per model): **P1a ±2.5 / ±5 pp per tenfold more reviews, P1b ±0.13 / ±0.26 logit,
+  P3a ±0.06 / ±0.12 logit** (Settings: `sesoi_P1a`, `sesoi_P1b`, `sesoi_P3a`).
 
   | | 90% CI inside the margin | 90% CI not inside the margin |
   |---|---|---|

@@ -21,8 +21,10 @@ EXTRA_BLOCKS = {"P3a": ["p1_volume"], "P3b": ["p1_volume"], "XR": ["p1_volume", 
                 "R2": ["p2_valence"]}
 
 # Placeholder seconds per call, only for the Studio's rough estimates (prompts are about 4,200 tokens).
-# Not measured: a short timing pilot on the user's own laptop gives the real figure.
-SECONDS_PER_CALL = [("12b", 6.0), ("13b", 6.0), ("14b", 7.0), ("8b", 4.0), ("7b", 3.5), ("3b", 2.0)]
+# Not measured: a short timing pilot on the user's own laptop gives the real figure. The values follow the
+# README's "Apple M2-M4 Pro" row (qwen2.5 7B ~12 s, llama3.1 8B ~13.5 s, gemma3 12B ~20 s), so the Run tab's
+# rough time for the lean plan (3 models) matches the README and the run guide (about 44 h).
+SECONDS_PER_CALL = [("12b", 20.0), ("13b", 21.0), ("14b", 23.0), ("8b", 13.5), ("7b", 12.0), ("3b", 6.0)]
 
 
 def load_cfg() -> dict[str, Any]:

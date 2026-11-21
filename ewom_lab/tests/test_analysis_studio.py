@@ -670,3 +670,12 @@ def test_run_label_for_the_aa_gate(monkeypatch):
     assert r["label"] == "P1a (+ A-A control)"
     html = (studio_app.STATIC / "index.html").read_text(encoding="utf-8")
     assert "aa_control: the A-A gate only" in html
+
+
+def test_studio_rough_time_matches_readme_for_the_lean_plan():
+    """The Run tab's rough time for 3,360 trials x the 3 default models must match README/guide (about 44 h)."""
+    from ewom_lab.studio import engine
+    secs = [engine.seconds_per_call(m, "ollama") for m in ("qwen2.5:7b", "llama3.1:8b", "gemma3:12b")]
+    assert secs == [12.0, 13.5, 20.0]          # README, "Apple M2-M4 Pro" row
+    hours = sum(3360 * s * 1.03 for s in secs) / 3600     # same formula as index.html estimate()
+    assert 42 <= hours <= 46
