@@ -80,7 +80,7 @@ S.append(table([
     ["<b>1 · Smoke test</b> (V1)", "Every primary hypothesis once, 5 trials per condition: is everything connected?",
      "qwen2.5 7B only", "170", "≈35 min", "0 (or almost 0) not usable; all 11 primary tests appear as Pilot"],
     ["<b>2 · Pilot</b> (V2)", "A-A pilot (also the timing pilot), then all primary hypotheses with 20 per condition",
-     "each model, one run at a time", "20 + 680", "≈2.5–4 h per model", "Under 5% not usable; no option above 60%; speed known; laptops decided"],
+     "each model, one run at a time", "20 + 660 = 680", "≈2.3–4 h per model", "Under 5% not usable; no option above 60%; speed known; laptops decided"],
     ["<b>Lock</b>", "Agree the plan with Prof. Jha and pre-register it (page 3)", "–", "–", "–", "Filed; nobody edits the Sheet after this"],
     ["<b>3 · Main run</b> (V3)", "A-A gate in full, then all primary hypotheses P1–P5 (lean plan)",
      "each model, one at a time or one per laptop", "384 + 2,976 = 3,360", "≈44 h for 3 models on 1 laptop", "AA PASS for each model; under 5% not usable; no red warning"],
@@ -99,8 +99,8 @@ S.append(box(
     "Leave every row of the Blocks tab enabled.<br/>"
     "<b>5. After every run:</b> Results tab → <i>Pilot data</i> (Rounds 1–2) or <i>Main run</i> (Rounds 3–4) → "
     "<b>Analyse all results</b>. Read the Summary first.<br/>"
-    "<b>6. If a run stops</b> (Stop button, crash, laptop slept, model crashed): open the Studio, keep the same settings, "
-    "press <b>Run</b>. The Run tab says \"X of Y trials already done: press Run to continue where it stopped\". Finished "
+    "<b>6. If a run stops</b> (Stop button, crash, laptop slept, model crashed): open the Studio, tick the same model, "
+    "choose the same <i>What to run</i> and <i>How much</i> again (they reset when the Studio reopens) and press <b>Run</b>. The Run tab says \"X of Y trials already done: press Run to continue where it stopped\". Finished "
     "trials are skipped and nothing is sent to the Sheet twice."))
 S.append(Spacer(1, 4))
 S.append(P("<b>Why this order:</b> no AI before AI (the test agent checks the code for free), small model before big "
@@ -123,7 +123,7 @@ S.append(numbered([
     M("python -m venv .venv") + "<br/>" +
     M(".venv\\Scripts\\Activate.ps1") + " &nbsp;(Mac: " + M("source .venv/bin/activate") + ") → the prompt shows " + M("(.venv)") + "<br/>" +
     M("pip install -r ewom_lab/requirements.txt") + "<br/>" +
-    M("python -m pytest ewom_lab -q") + " &nbsp;→ <b>all tests pass</b> (150 passed).",
+    M("python -m pytest ewom_lab -q") + " &nbsp;→ <b>all tests pass</b> (152 passed).",
     "Download the models (≈18 GB, keep the Ollama app open): " + M("ollama pull qwen2.5:7b") + ", " +
     M("ollama pull llama3.1:8b") + ", " + M("ollama pull gemma3:12b") + ". Run " + M("ollama list") +
     " and save the ID column for the pre-registration.",
@@ -151,7 +151,7 @@ S.append(table([
     ["Expect", "\"This run: 8,160 trials × 1 model(s)\" → job line \"finished · all enabled blocks · model no-ai-test · 8160 of 8160 trials\""],
     ["Results", "<b>Main run</b> → <b>Analyse all results</b> → Summary"],
     ["Pass if", "Top line \"Overall: gate PASSED for 1 of 1 model(s); primary: 9 supported …\" (P1b, P4b may say Inconclusive). "
-     "Each line ends \"Warning: test agent, not a real model\": that is correct."],
+     "Every hypothesis line after AA ends \"Warning: test agent, not a real model\": that is correct."],
     ["Then (do not skip)", f"Settings: {M('experiment_name')} back to <b>{M('ewom_v3')}</b> → <b>Sync from Sheet</b> → header shows \"experiment: ewom_v3\". "
      "Otherwise every later run goes to the wrong folder."],
 ], [30, 144]))
@@ -176,8 +176,9 @@ S.append(table([
      "Write down the <b>s per call</b> at the end of each job line. Pass: no option above 60%; the model does not always "
      "pick the same one"],
     ["2.2 Primary pilot", "one model per run", "any", "All primary blocks", "Pilot · <b>20</b>",
-     "qwen: \"495 of 495 (+185 skipped)\"; llama, gemma: \"660 of 660 (+20 skipped)\". Pass: under 5% not usable in "
-     f"every cell ({M('runs/ewom_v3_pilot/analysis/1_failure_rates.csv')}); Figures show 8 charts"],
+     "qwen: \"495 of 495 trials (+185 already done earlier, skipped)\"; llama, gemma: \"660 of 660 trials (+20 …)\". "
+     f"Pass: under 5% not usable in every cell ({M('1_failure_rates.csv')} in {M('runs/ewom_v3_pilot/analysis')}); "
+     "Figures show 8 charts"],
 ], [27, 26, 16, 23, 22, 60], band=(1, 3)))
 S.append(Spacer(1, 3))
 S.append(P("<b>Want to see each hypothesis on its own in Round 1?</b> Instead of 1.1, run <i>This hypothesis + Pilot 5</i> "
@@ -212,19 +213,19 @@ S.append(table([
      "\"384 trials … ewom_v3\". Results → <b>Main run</b> → Analyse → AA must read <b>PASS</b> for this model. FAIL: stop and tell us"],
     ["3.2 All primary", "the same model", "any", "All primary blocks", "<b>Full plan</b> (OK)",
      "\"384 of 3,360 trials already done\" → job line \"2976 of 2976 trials (+384 already done earlier, skipped)\". "
-     "≈10 h for qwen at 12 s (the Rough time shown is about 11% too high)"],
+     "≈10 h for qwen at 12 s (the Rough time, 12 h, also counts the 384 done)"],
     ["3.3 Next models", "llama, then gemma (or each on its own laptop)", "", "", "", "Repeat 3.1 and 3.2 for each model"],
     ["3.4 Final analysis", "–", "", "", "",
      "Main laptop: copy laptop B's raw file in (page 5) → Results → Main run → Analyse. Pass: Summary counts 3 models; "
      "AA PASS each; under 5% not usable; no red \"Check before trusting these results\""],
     ["4.1 Secondary (optional)", "one model per run", "any", "Everything enabled", "Full plan",
-     "\"3,360 of 8,160 already done\" → 4,800 new trials. Primary results do not change; S1–S9 and R1–R3 get verdicts"],
+     "\"3,360 of 8,160 trials already done\" → 4,800 new trials. Primary results do not change; S1–S9 and R1–R3 get verdicts"],
 ], [23, 28, 16, 23, 21, 63]))
 S.append(P("How long each hypothesis takes (trials and hours per model)", h3))
 S.append(P("Running one hypothesis with <i>This hypothesis</i> also runs the A-A control (5, 20 or 384 trials; skipped if "
            "already done). Partners come free: P1a gives P1b, P2a gives P2b, and so on. Hours = trials × s per call × 1.03.", small))
 S.append(table([
-    ["Sidebar item", "Smoke (5)", "Pilot (20)", "Main lean, alone", "New if run in this order", "qwen 12 s", "llama 13.5 s", "gemma 20 s", "3 models"],
+    ["Sidebar item", "Smoke (5)", "Pilot (20)", "Main lean, alone", "New if run in this order", "qwen<br/>12 s", "llama<br/>13.5 s", "gemma<br/>20 s", "3 models"],
     ["AA gate", "5", "20", "384", "384", "1.3 h", "1.5 h", "2.2 h", "5.0 h"],
     ["P1a + P1b volume", "20", "80", "672", "288", "1.0 h", "1.1 h", "1.6 h", "3.7 h"],
     ["P2a + P2b valence", "25", "100", "768", "384", "1.3 h", "1.5 h", "2.2 h", "5.0 h"],
@@ -233,7 +234,7 @@ S.append(table([
     ["P4a + P4b composite", "20", "80", "672", "288", "1.0 h", "1.1 h", "1.6 h", "3.7 h"],
     ["P5a + P5b consistency", "20", "80", "672", "288", "1.0 h", "1.1 h", "1.6 h", "3.7 h"],
     ["<b>All primary blocks</b>", "<b>170</b>", "<b>680</b>", "<b>3,360</b>", "<b>3,360</b>", "<b>11.5 h</b>", "<b>13 h</b>", "<b>19 h</b>", "<b>44 h</b>"],
-    ["Each S1–S9 (secondary)", "15–35", "60–140", "576–960", "192–576 (S8: 1,152)", "0.7–2 h", "0.7–2.2 h", "1.1–3.3 h", "2.5–7.5 h"],
+    ["Each S1–S9 (secondary; S8 is bigger)", "15–35 (S8: 110)", "60–140 (S8: 440)", "576–960 (S8: 2,496)", "192–576 (S8: 1,152)", "0.7–2 h", "0.7–2.2 h", "1.1–3.3 h", "2.5–7.5 h"],
     ["<b>Everything enabled</b>", "415", "1,660", "8,160", "+4,800", "16.5 h", "18.5 h", "27.5 h", "62 h"],
 ], [34, 15, 15, 18, 26, 16, 17, 16, 17]))
 S.append(P("\"New if run in this order\" counts only trials not already done; the hour columns use it. Full size (not lean): "
@@ -268,7 +269,7 @@ S.append(numbered([
     "as laptop A → <b>Save and test</b> (green version 5) → <b>Sync from Sheet</b>. <b>The snapshot code in the top bar must "
     "be identical to laptop A's.</b> Never run setup(), never deploy again, never press Push starter data on B.",
     "<b>Sleep off, charger in</b> (see below). <b>Models</b> tab: Test gemma, tick <b>only gemma</b>.",
-    "<b>Round 2 on B:</b> step 2.1 (A-A pilot, 20) and 2.2 (primary pilot, 20) for gemma. <b>Round 3 on B:</b> steps 3.1 and 3.2.",
+    "<b>Round 2 on B:</b> step 2.1 (A-A pilot, 20) and 2.2 (primary pilot, 20) for gemma (laptop A skips gemma in Round 2). <b>Round 3 on B:</b> steps 3.1 and 3.2.",
     "<b>Copy back when B has finished:</b> the file " + M("runs/ewom_v3/raw/ollama-gemma3-12b__text__low.jsonl") +
     " (zip it; about 5 MB) by USB or Google Drive.",
     "<b>On laptop A:</b> unzip it into A's " + M("runs/ewom_v3/raw/") + " folder, next to A's own files → Results → "
@@ -288,19 +289,19 @@ S.append(P("<b>Windows:</b> Settings → System → Power &amp; battery → Scre
 S.append(P("Troubleshooting", h3))
 S.append(table([
     ["You see", "Do this"],
-    ["Run stopped, crashed, laptop slept", "Open the Studio, same settings, press <b>Run</b>: it continues where it stopped"],
-    ["\"stopped … the model is not answering\"", "Open the Ollama app (or restart it), press Test on the model, then Run again. Nothing is lost"],
+    ["Run stopped, crashed, laptop slept", "Open the Studio, same model, same <i>What to run</i> and <i>How much</i>, press <b>Run</b>: it continues where it stopped"],
+    ["\"Stopped after 5 failed calls in a row … Ollama stopped answering\"", "Open the Ollama app (or restart it), press Test on the model, then Run again. Nothing is lost"],
     ["Model Test says \"Not working\"", "Press Test again (first load can time out); check " + M("ollama list") + " shows the model"],
-    ["Red \"Apps Script version … expected 5\"", "Paste the new Code.gs → Deploy → Manage deployments → Edit → New version"],
-    ["\"Settings changed\" refusal", "Someone edited the Sheet after results exist. Undo the edit, or ask before using a new experiment_name"],
+    ["Red \"Apps Script version 4, but this repo expects version 5\"", "Paste the new Code.gs → Deploy → Manage deployments → Edit → New version"],
+    ["Run refused: \"… settings changed since 'ewom_v3' started …\"", "Someone edited the Sheet (Settings, Blocks or data) after results exist. Undo the edit and Sync (the snapshot code returns), or ask before using a new experiment_name"],
     ["Rows missing in the Sheet", "Results tab → <b>Send pending rows to the Sheet</b> (results are always safe on the laptop)"],
     ["Red \"Check before trusting these results\"", "Laptops used different code, data or model versions: compare snapshot codes and commits"],
     ["Many \"not usable\" answers", "Note which model; if over 5% after the pilot, tell us before the main run"],
 ], [52, 122]))
 S.append(Spacer(1, 4))
-S.append(P("Checked on 5 Dec 2026 on fresh copies of the repo: 150 automated tests pass; every Studio button clicked at "
+S.append(P("Checked on 5 Dec 2026 on fresh copies of the repo: 152 automated tests pass; every Studio button clicked at "
            "1366×768; Sheet recording tested end to end (every trial reaches the Results tab exactly once, also after the "
-           "Sheet goes offline); resume tested after Stop, a Studio crash and a model crash; two-laptop merge tested. Real model "
+           "Sheet goes offline); resume tested after Stop, a Studio crash and a model crash; two-laptop merge tested (laptop B's rows reach the Sheet once). Real model "
            "speed can only be measured on your laptop (Round 2). Details: docs/STEP_SETTINGS.md, docs/RUN_TIMES.md, "
            "docs/SEQUENCE_AND_SECOND_LAPTOP.md.", tiny))
 

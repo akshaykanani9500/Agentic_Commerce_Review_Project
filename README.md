@@ -9,6 +9,8 @@ Babić Rosario, Sotgiu, De Valck & Bijmolt (2016, *JMR*), tested one at a time a
 > (service version: hotel rooms). The hypotheses are in [docs/HYPOTHESES.md](docs/HYPOTHESES.md) and
 > `docs/hypotheses_v3.pdf`.
 
+**Main run guide: [docs/eWOM_Lab_Run_Guide.pdf](docs/eWOM_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/eWOM_Lab_Where_To_Start.pdf](docs/eWOM_Lab_Where_To_Start.pdf).
+
 The earlier version of this project (order, style, summaries, hidden facts) is kept read-only in
 `legacy_reference/`. This study has **no hidden facts and no "best room"**: the 4 rooms are identical except
 for their review signals, and all review texts come from one bank written per star level.

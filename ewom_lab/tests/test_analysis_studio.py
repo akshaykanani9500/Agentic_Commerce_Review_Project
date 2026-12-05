@@ -702,3 +702,11 @@ def test_download_results_without_data_shows_a_message_and_plan_tab_texts(tmp_pa
     assert r.status_code == 400 and "No results yet" in r.json()["detail"]
     info = c.get("/api/plan_info", params={"hypothesis_id": "P3a"}).json()
     assert info["hypothesis_blocks"] == ["aa_control", "p3_matched", "p1_volume"]
+
+
+def test_resume_line_ignores_a_stale_progress_answer():
+    """Final verification 3: switching Pilot -> Full plan quickly let the older pilot answer overwrite the resume
+    line ('All 20 trials of this selection are done.' under a 384-trial Full plan). Only the newest answer counts."""
+    from ewom_lab.studio import app as studio_app
+    html = (studio_app.STATIC / "index.html").read_text(encoding="utf-8")
+    assert "const q = ++RESUMEQ;" in html and "if (q !== RESUMEQ || !el || !r.done) return;" in html

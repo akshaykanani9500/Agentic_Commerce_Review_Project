@@ -4,6 +4,8 @@ The Studio is a local website that runs the whole study. The Google Sheet **"Hot
 Commerce"** is its database: you edit scenarios, reviews, hypotheses and settings there, and the Studio writes
 every result back to it.
 
+**Main run guide: [docs/eWOM_Lab_Run_Guide.pdf](docs/eWOM_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/eWOM_Lab_Where_To_Start.pdf](docs/eWOM_Lab_Where_To_Start.pdf).
+
 **Layout.** Hover over (or tab to) any **?** or button to see what it means.
 
 - **Top bar:**

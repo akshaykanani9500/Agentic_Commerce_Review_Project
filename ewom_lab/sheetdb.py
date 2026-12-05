@@ -1167,6 +1167,21 @@ def sent_ledger_path(experiment: str) -> Path:
     return RUNS_DIR / experiment / "sheet_sent.txt"
 
 
+def local_models_path(experiment: str) -> Path:
+    """Models this laptop has run in the experiment. A raw file copied in from another laptop (second-laptop
+    merge) is not listed, so its trials, already sent by that laptop, are never sent to the Sheet again."""
+    return RUNS_DIR / experiment / "sheet_local_models.txt"
+
+
+def mark_local_model(experiment: str, model_name: str) -> None:
+    p = local_models_path(experiment)
+    have = set(p.read_text(encoding="utf-8").splitlines()) if p.exists() else set()
+    if model_name not in have:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write(model_name + "\n")
+
+
 def runs_outbox_path(experiment: str) -> Path:
     return RUNS_DIR / experiment / "sheet_outbox_runs.jsonl"
 
@@ -1213,10 +1228,13 @@ def outbox_add(experiment: str, row: dict[str, Any]) -> None:
 def queue_missing(experiment: str, snapshot_sha: Optional[str] = None) -> int:
     """Put back into the outbox any finished trial in the raw logs that was never queued or sent (e.g. the
     Studio was killed between writing the trial and queueing its Sheet row). Only trials logged since the
-    sent-ledger started are checked, so older experiments are never re-sent."""
+    sent-ledger started are checked, so older experiments are never re-sent, and only models run on THIS
+    laptop (a raw file copied in from laptop B was already sent by laptop B)."""
     sent, since = _ledger(experiment)
     raw = RUNS_DIR / experiment / "raw"
-    if since is None or not raw.exists():
+    lp = local_models_path(experiment)
+    local = set(lp.read_text(encoding="utf-8").split()) if lp.exists() else set()
+    if since is None or not raw.exists() or not local:
         return 0
     from ewom_lab.runner import read_jsonl
     with _OUTBOX_LOCK:
@@ -1224,7 +1242,8 @@ def queue_missing(experiment: str, snapshot_sha: Optional[str] = None) -> int:
         n = 0
         for f in sorted(raw.glob("*.jsonl")):
             for rec in read_jsonl(f):
-                if rec.get("error") or "trial_id" not in rec or str(rec.get("timestamp") or "") < since:
+                if rec.get("error") or "trial_id" not in rec or str(rec.get("timestamp") or "") < since \
+                        or rec.get("model_name") not in local:
                     continue
                 row = result_row(rec, "recovered", snapshot_sha)
                 k = row_key(row)

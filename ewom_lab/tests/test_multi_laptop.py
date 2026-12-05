@@ -124,11 +124,41 @@ def test_sheet_rows_exactly_once_with_offline_errors_and_crash(monkeypatch):
         # the Studio is killed after a trial was logged but before its Sheet row was queued
         monkeypatch.setattr(runner, "run_trial", real)
         runner.run(exp, ["no-ai-test"], quiet=True, limit=45)      # 2 error trials re-run + 5 new, none queued
+        assert sheetdb.queue_missing(exp, "sha") == 0             # no model marked as run on this laptop yet
+        sheetdb.mark_local_model(exp, "no-ai-test")                # the Studio marks each model it runs
         assert sheetdb.queue_missing(exp, "sha") == 7
         assert sheetdb.push_pending(exp)["pending"] == 0
         assert sheetdb.push_pending(exp)["pushed"] == 0           # sending again never duplicates
         keys = [r["trial_id"] for r in db.tabs["Results"]]
         assert len(keys) == len(set(keys)) == 45 and not any(r["error"] for r in db.tabs["Results"])
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def test_raw_file_merged_from_laptop_b_is_not_sent_to_the_sheet_again(monkeypatch):
+    """Final verification 3: after copying laptop B's raw file into laptop A (page 5 of the run guide), the next
+    run or 'Send pending rows' on laptop A re-queued all of B's trials, which B had already sent: every
+    gemma row appeared twice in the Results tab. Only models run on this laptop are recovered now."""
+    import shutil
+    from ewom_lab import runner, sheetdb
+    db = FakeDB()
+    monkeypatch.setattr(sheetdb, "get_db", lambda: db)
+    exp = "_pytest_merge_once"
+    folder = _small_exp(exp)
+    try:
+        pusher = sheetdb.SheetPusher(exp, "rA", "sha", enabled=True, batch=5)
+        sheetdb.mark_local_model(exp, "no-ai-test")
+        runner.run(exp, ["no-ai-test"], quiet=True, on_record=pusher.add, limit=20)
+        pusher.flush()
+        assert len(db.tabs["Results"]) == 20
+        # laptop B's file (same trials, another model, sent to the Sheet by laptop B) is copied in
+        recs = runner.read_jsonl(runner.raw_path(exp, "no-ai-test"))
+        b = runner.raw_path(exp, "ollama-gemma3-12b")
+        b.write_text("".join(json.dumps({**r, "model_name": "ollama-gemma3-12b"}) + "\n" for r in recs),
+                     encoding="utf-8")
+        assert sheetdb.queue_missing(exp, "sha") == 0
+        assert sheetdb.push_pending(exp)["pushed"] == 0
+        assert len(db.tabs["Results"]) == 20
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 

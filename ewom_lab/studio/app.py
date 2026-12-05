@@ -156,6 +156,8 @@ def _run_job(job: Job, interface: str, reasoning: str) -> None:
         pusher = sheetdb.SheetPusher(job.experiment, job.id, snap["sha"] if snap else None, enabled=push)
         if push and pusher.db is None:
             job.say("No Sheet linked: results are saved locally and wait in the outbox until a Sheet is linked.")
+        for m in job.models:
+            sheetdb.mark_local_model(job.experiment, m)     # this laptop runs m (merged-in files are not re-sent)
         if push:
             try:
                 n_rec = sheetdb.queue_missing(job.experiment, snap["sha"] if snap else None)
