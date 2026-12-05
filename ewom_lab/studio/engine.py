@@ -208,3 +208,35 @@ def seconds_per_call(model_name: str, provider: str = "", test_agent: bool = Fal
         if key in n:
             return s
     return 4.0 if provider == "ollama" else 3.0
+
+
+_DONE_CACHE: dict[str, tuple[float, int, set]] = {}
+
+
+def progress(experiment: str, models: list[str], blocks: list[str], per_cell: Optional[int],
+             interface: str = "text", reasoning: str = "low") -> dict[str, Any]:
+    """Trials of this selection already done per model (finished trials are skipped when Run is pressed)."""
+    from ewom_lab.design import load_plan, plan_path
+    from ewom_lab.models import ModelConfig
+    from ewom_lab.runner import done_trial_ids, raw_path, select_trials
+    if not plan_path(experiment).exists():
+        return {"planned": 0, "done": 0, "per_model": {}}
+    ids = [t["trial_id"] for t in select_trials(load_plan(experiment), blocks or None, per_cell=per_cell)]
+    per_model = {}
+    for m in models:
+        try:
+            temp = ModelConfig.load(m).temperature
+        except Exception:
+            temp = 1.0
+        p = raw_path(experiment, m, interface, reasoning, temp)
+        done: set = set()
+        if p.exists():
+            st = p.stat()
+            hit = _DONE_CACHE.get(str(p))
+            if hit and hit[0] == st.st_mtime and hit[1] == st.st_size:
+                done = hit[2]
+            else:
+                done = done_trial_ids(p)
+                _DONE_CACHE[str(p)] = (st.st_mtime, st.st_size, done)
+        per_model[m] = sum(1 for i in ids if i in done)
+    return {"planned": len(ids) * len(models), "done": sum(per_model.values()), "per_model": per_model}

@@ -69,3 +69,113 @@ def test_provenance_warns_when_laptops_used_different_snapshots():
     assert any("more than one model_digest" in w for w in warn)
     _, warn = provenance([_rec("ollama-qwen2.5-7b", "aaa", man="m1"), _rec("ollama-llama3.1-8b", "aaa", man="m2")])
     assert any("git commit" in w for w in warn)
+
+
+# ---------------------------------------------------------------- Sheet recording and resume
+class FakeDB:
+    """Stands in for the Apps Script web app; can be switched offline."""
+    def __init__(self):
+        self.tabs, self.offline = {"Results": [], "Runs": []}, False
+
+    def append(self, tab, rows):
+        if self.offline:
+            raise RuntimeError("Sheet link returned HTTP 503")
+        self.tabs.setdefault(tab, []).extend(rows)
+        return len(rows)
+
+
+def _small_exp(name):
+    from ewom_lab import RUNS_DIR
+    from ewom_lab.design import build_plan, load_config, save_plan
+    import shutil
+    shutil.rmtree(RUNS_DIR / name, ignore_errors=True)
+    cfg = {**load_config(), "experiment_name": name}
+    save_plan(build_plan(cfg, primary_only=True, per_cell=2), name)
+    return RUNS_DIR / name
+
+
+def test_sheet_rows_exactly_once_with_offline_errors_and_crash(monkeypatch):
+    import shutil
+    from ewom_lab import runner, sheetdb
+    db = FakeDB()
+    monkeypatch.setattr(sheetdb, "get_db", lambda: db)
+    exp = "_pytest_sheet_once"
+    folder = _small_exp(exp)
+    try:
+        real = runner.run_trial
+        calls = {"n": 0}
+
+        def flaky(client, trial, *a, **k):          # trials 6-7 hit a connection error (Ollama down)
+            calls["n"] += 1
+            rec = real(client, trial, *a, **k)
+            return {**rec, "error": "ConnectError: refused", "parse_ok": False} if calls["n"] in (6, 7) else rec
+
+        monkeypatch.setattr(runner, "run_trial", flaky)
+        pusher = sheetdb.SheetPusher(exp, "r1", "sha", enabled=True, batch=5)
+        state = {"i": 0}
+
+        def on_record(rec):
+            state["i"] += 1
+            db.offline = 10 <= state["i"] < 30        # the Sheet goes offline for a while
+            pusher.add(rec)
+        res = runner.run(exp, ["no-ai-test"], quiet=True, on_record=on_record, limit=40)
+        pusher.flush()
+        assert res["no-ai-test"]["api_errors"] == 2
+        # the Studio is killed after a trial was logged but before its Sheet row was queued
+        monkeypatch.setattr(runner, "run_trial", real)
+        runner.run(exp, ["no-ai-test"], quiet=True, limit=45)      # 2 error trials re-run + 5 new, none queued
+        assert sheetdb.queue_missing(exp, "sha") == 7
+        assert sheetdb.push_pending(exp)["pending"] == 0
+        assert sheetdb.push_pending(exp)["pushed"] == 0           # sending again never duplicates
+        keys = [r["trial_id"] for r in db.tabs["Results"]]
+        assert len(keys) == len(set(keys)) == 45 and not any(r["error"] for r in db.tabs["Results"])
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def test_runner_stops_when_the_model_server_dies_and_resumes(monkeypatch):
+    import shutil
+    from ewom_lab import runner
+    from ewom_lab.studio import engine
+    exp = "_pytest_resume"
+    folder = _small_exp(exp)
+    try:
+        real = runner.run_trial
+        calls = {"n": 0}
+
+        def dies(client, trial, *a, **k):            # the server dies after 20 good calls
+            calls["n"] += 1
+            if calls["n"] > 20:
+                return {**real(client, trial, *a, **k), "error": "ConnectError: refused", "parse_ok": False}
+            return real(client, trial, *a, **k)
+        monkeypatch.setattr(runner, "run_trial", dies)
+        with pytest.raises(SystemExit, match="press Run again"):
+            runner.run(exp, ["no-ai-test"], quiet=True)
+        assert calls["n"] == 20 + runner.STOP_AFTER_API_ERRORS     # it did not burn through the whole plan
+        plan_n = len(runner.load_plan(exp))
+        p = engine.progress(exp, ["no-ai-test"], [], None)
+        assert p == {"planned": plan_n, "done": 20, "per_model": {"no-ai-test": 20}}
+        monkeypatch.setattr(runner, "run_trial", real)
+        r = runner.run(exp, ["no-ai-test"], quiet=True)
+        assert r["no-ai-test"]["planned"] == plan_n - 20
+        assert engine.progress(exp, ["no-ai-test"], [], None)["done"] == plan_n
+        from ewom_lab.export import load_raw
+        assert len(load_raw(exp)) == plan_n and not any(x.get("error") for x in load_raw(exp))
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def test_run_tab_shows_resume_line():
+    from pathlib import Path
+    html = (Path(__file__).parents[1] / "studio" / "static" / "index.html").read_text(encoding="utf-8")
+    assert "/api/progress" in html and "press Run to continue where it stopped" in html
+
+
+def test_progress_endpoint_answers():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from ewom_lab.studio import app as studio_app
+    c = TestClient(studio_app.create_studio(start_site=False))
+    r = c.post("/api/progress", json={"hypothesis_id": "P1a", "scope": "primary", "models": ["no-ai-test"],
+                                      "mode": "full", "per_cell": 20})
+    assert r.status_code == 200 and {"planned", "done", "per_model"} <= set(r.json())

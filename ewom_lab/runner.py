@@ -27,6 +27,7 @@ from ewom_lab.profiles import profile_stats
 from ewom_lab.stimuli import load_stimuli
 
 FAIL_FAST_AFTER = 5          # stop if the first N trials all hit API/connection errors
+STOP_AFTER_API_ERRORS = 5    # stop if N trials IN A ROW hit API/connection errors (model server crashed)
 HIGH_REASONING_MIN_TOKENS = 1200
 
 
@@ -229,6 +230,7 @@ def run(experiment: str, model_names: Iterable[str], interface: str = "text", re
             site = LocalSite(experiment, show_category_scores=show_category_scores).__enter__()
             shooter = Screenshotter(site).__enter__()
         n_fail = n_api = n_ok = 0
+        api_streak = 0
         last_error = None
         try:
             with open(out, "a", encoding="utf-8") as f:
@@ -260,6 +262,7 @@ def run(experiment: str, model_names: Iterable[str], interface: str = "text", re
                         "prompt": prompt, "screenshots": [str(p) for p in shots] if shots else None,
                     }
                     rec = run_trial(client, trial, prompt, len(view["rooms"]), view, parse_retries, shots)
+                    api_streak = api_streak + 1 if rec["error"] else 0
                     if rec["error"]:
                         n_api += 1
                         last_error = rec["error"]
@@ -281,6 +284,12 @@ def run(experiment: str, model_names: Iterable[str], interface: str = "text", re
                                 else "Check base_url, your API key in .env, and your internet connection.")
                         raise SystemExit(f"\nStopped: the first {n_api} calls to {cfg.name} all failed.\n"
                                          f"Last error: {last_error}\n{hint}")
+                    if api_streak >= STOP_AFTER_API_ERRORS:
+                        hint = ("Ollama stopped answering: open the Ollama app (or run `ollama serve`)"
+                                if cfg.provider == "ollama" else "The model server stopped answering")
+                        raise SystemExit(f"Stopped after {api_streak} failed calls in a row to {cfg.name} "
+                                         f"({last_error}). {hint}, then press Run again: finished trials are "
+                                         f"skipped and these {api_streak} are run again. Nothing is lost.")
                     if not quiet and (i % (500 if cfg.provider == "mock" else 25) == 0 or i == len(todo)):
                         msg = f"  {i}/{len(todo)} done | failures so far: {n_fail}"
                         if last_error:

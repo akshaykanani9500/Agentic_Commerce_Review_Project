@@ -144,3 +144,48 @@ Sheet, does the merge and the final analysis.
 
 Not changed, but flagged: the ICC → 300 trials rule has no implementation (section 4). The Studio's "s per call"
 is job time ÷ trials, so it includes model loading and mixes models when several are ticked.
+
+## 7. Sheet recording and resume (checked 5 Dec 2026)
+
+Set-up: a fresh clone, the real `Code.gs` in the stand-in Apps Script harness (it can be switched offline, answering
+HTTP 503), and a stand-in Ollama. `check.py` compared the Sheet's Results tab with the raw logs after each step,
+key = experiment × model × trial.
+
+| Test | Before the fixes | After the fixes |
+|---|---|---|
+| Pilot (P2a, 2 models, 200 trials) + Full P2a (768) + Analyse | Results 200 + 768, once each; Runs 1 row per run; Verdicts 47, Summary 27 rows | same |
+| Sheet offline mid-run, back before the run ends | caught up in the same run, once each | same; the old error message is cleared once the Sheet is back |
+| Sheet offline until after the run ends | 668 rows waited in `runs/<exp>/sheet_outbox.jsonl`; *Send pending rows* sent them once; **the Runs row was lost** | rows wait and go with *Send pending rows* **or automatically at the start of the next run** (568 rows, once each); **the Runs row waits too** (`sheet_outbox_runs.jsonl`) |
+| (a) Stop at 300, Run again | continued; 0 duplicates | same; Run tab shows "1,084 of 3,360 trials already done: press Run to continue where it stopped" |
+| (b) Studio killed (`kill -9`) at about 413 | raw log fine; 15–17 queued rows sent on the next run; 0 duplicates; Run tab empty after restart | same; after restart the Run tab shows "1,185 of 3,360 already done: press Run to continue". If the kill falls between writing a trial and queueing its Sheet row, the row is now **re-queued from the raw log** at the next run (tested: 3 removed rows came back, "3 finished trial(s) had not reached the Sheet… queued again") |
+| (c) Ollama killed at about 300 | **the run kept going**, logging each remaining trial as a connection error at about 2 per second (thousands of "not usable" if nobody notices); the error rows went to the Sheet and, after the re-run, **31 trials appeared twice** in Results; job said "finished" | **stops after 5 failed calls in a row**: status *stopped*, log "Ollama stopped answering… press Run again: finished trials are skipped and these 5 are run again. Nothing is lost." Connection-error trials are not sent to the Sheet. After restarting Ollama and Run: 3,360 per model, 0 duplicates in the raw-log export and in the Sheet, 0 API errors left |
+
+Final state after all tests: 3 models × 3,360 = 10,080 main trials; Sheet Results 10,080 unique rows, 0 duplicates,
+0 missing; `export/trials.csv` 3,360 per model, 0 duplicates, 0 API errors; the pilot had 780 trials, all in the
+Sheet once.
+
+**How exactly-once works now** (`sheetdb.py`):
+- Every finished trial is written to the raw log first, then to the outbox.
+- The outbox is sent in batches. The keys of the rows sent go into `runs/<exp>/sheet_sent.txt`, and a row whose
+  key is already there is never sent again.
+- At the start of every run, and on *Send pending rows*, raw-log trials newer than that ledger that never reached
+  the outbox are queued again.
+- One lock stops the run and the *Send pending rows* button from sending the same outbox twice.
+- One case remains: if the Sheet saves a batch but its answer never arrives (a time-out after the write), that batch
+  can appear twice. The analysis is not affected, because it reads the raw logs, not the Sheet.
+
+**For the user:**
+- To resume after a Stop, a crash, a sleep or Ollama stopping: start the Studio (and Ollama), pick the same
+  selection (scope, Pilot or Full, model, Text/Low), and look for the line "X of Y trials already done: press Run to
+  continue". Then press Run.
+- The A-A gate and all counts come from the raw logs, so the Sheet can lag behind without changing any result.
+
+**Code changes:**
+- `runner.py`: `STOP_AFTER_API_ERRORS = 5`.
+- `sheetdb.py`: the ledger, `queue_missing`, `outbox_add`, `outbox_runs_add`, the lock, and no Sheet rows for
+  API-error trials.
+- `studio/app.py`: re-queue and flush at the start of a run; a model that stops answering makes the run *stopped*;
+  the Runs row is queued when the Sheet is offline; `POST /api/progress`.
+- `studio/engine.py`: `progress()`.
+- `index.html`: the resume line (line 614 changed, lines 615–616 added).
+- Tests in `ewom_lab/tests/test_multi_laptop.py`.

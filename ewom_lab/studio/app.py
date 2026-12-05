@@ -125,6 +125,7 @@ class Job:
         self.started = time.time()
         self.finished: Optional[float] = None
         self.stop = False
+        self.interrupted = False
         self.experiment = ""
 
     def say(self, msg: str) -> None:
@@ -155,6 +156,16 @@ def _run_job(job: Job, interface: str, reasoning: str) -> None:
         pusher = sheetdb.SheetPusher(job.experiment, job.id, snap["sha"] if snap else None, enabled=push)
         if push and pusher.db is None:
             job.say("No Sheet linked: results are saved locally and wait in the outbox until a Sheet is linked.")
+        if push:
+            try:
+                n_rec = sheetdb.queue_missing(job.experiment, snap["sha"] if snap else None)
+                if n_rec:
+                    job.say(f"{n_rec} finished trial(s) had not reached the Sheet (the Studio was closed mid-run); "
+                            f"they are queued again.")
+            except Exception as e:
+                job.say(f"Could not check for unsent rows: {e}")
+            pusher.flush()       # rows left over from an earlier run go first
+            job.pushed = pusher.pushed
         pi = engine.plan_info(cfg, stim, job.blocks)
         per_model = sum(min(n, job.per_cell) if job.per_cell else n
                         for b in pi["blocks"].values() for n in b["cells"].values())
@@ -190,13 +201,16 @@ def _run_job(job: Job, interface: str, reasoning: str) -> None:
             except SystemExit as e:
                 job.say(f"{m} stopped: {e}")
                 job.last_error = str(e)
+                job.interrupted = True
             pusher.flush()
             job.pushed = pusher.pushed
+            if job.interrupted:
+                break
         if pusher.last_error:
             job.say(f"Some rows could not be sent to the Sheet ({pusher.last_error}); they wait in the outbox.")
-        job.status = "stopped" if job.stop else "finished"
-        job.say("Stopped. Press Run again to continue where it stopped; finished trials are skipped." if job.stop
-                else "Done. Press 'Analyse all results' to update the verdicts.")
+        job.status = "stopped" if (job.stop or job.interrupted) else "finished"
+        job.say("Stopped. Press Run again to continue where it stopped; finished trials are skipped."
+                if job.status == "stopped" else "Done. Press 'Analyse all results' to update the verdicts.")
     except ValueError as e:
         job.status, job.last_error = "error", str(e)
         job.say(job.last_error)
@@ -222,7 +236,8 @@ def _run_job(job: Job, interface: str, reasoning: str) -> None:
                 try:
                     db.append("Runs", [row])
                 except Exception as e:
-                    job.say(f"Could not write the Runs tab: {e}")
+                    sheetdb.outbox_runs_add(job.experiment, row)
+                    job.say(f"Could not write the Runs tab ({e}); the row waits and goes with 'Send pending rows'.")
 
 
 # ----------------------------------------------------------------------------- request models
@@ -501,6 +516,22 @@ def create_studio(site_port: Optional[int] = None, start_site: bool = True) -> F
         threading.Thread(target=_run_job, args=(job, body.interface, body.reasoning), daemon=True).start()
         return job.as_dict()
 
+    @app.post("/api/progress")
+    def progress(body: RunIn):
+        """How many trials of this exact selection are already done (so the Run tab can say 'press Run to
+        continue' after a stop, a crash or a closed terminal)."""
+        cfg = engine.load_cfg()
+        enabled = [b["name"] for b in cfg["blocks"] if b.get("enabled", True)]
+        if body.scope == "primary":
+            blocks = [b for b in engine.PRIMARY_BLOCKS if b in enabled]
+        elif body.scope == "all":
+            blocks = enabled
+        else:
+            blocks = engine.blocks_for(hyp(body.hypothesis_id), cfg)
+        exp = engine.experiment_for(cfg, "pilot" if body.mode == "pilot" else "main")
+        per_cell = max(1, body.per_cell) if body.mode == "pilot" else None
+        return {"experiment": exp, **engine.progress(exp, body.models, blocks, per_cell, body.interface, body.reasoning)}
+
     @app.post("/api/stop")
     def stop():
         if JOB["current"]:
@@ -606,6 +637,8 @@ def create_studio(site_port: Optional[int] = None, start_site: bool = True) -> F
         try:
             out = {"pushed": 0, "pending": 0}
             for d in ("main", "pilot"):
+                snap = sheetdb.current_snapshot()
+                sheetdb.queue_missing(_exp(d), snap["sha"] if snap else None)
                 r = sheetdb.push_pending(_exp(d))
                 out["pushed"] += r.get("pushed", 0)
                 out["pending"] += r.get("pending", 0)

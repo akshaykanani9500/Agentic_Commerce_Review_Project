@@ -21,6 +21,7 @@ import os
 import re
 import secrets
 import shutil
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
@@ -1161,27 +1162,130 @@ def outbox_path(experiment: str) -> Path:
     return RUNS_DIR / experiment / "sheet_outbox.jsonl"
 
 
-def push_pending(experiment: str) -> dict[str, Any]:
-    out = outbox_path(experiment)
-    db = get_db()
-    if not out.exists() or db is None:
-        return {"pushed": 0, "pending": sum(1 for _ in open(out, encoding="utf-8")) if out.exists() else 0}
+def sent_ledger_path(experiment: str) -> Path:
+    """Keys of the Results rows already sent to the Sheet, so a row is never sent twice."""
+    return RUNS_DIR / experiment / "sheet_sent.txt"
+
+
+def runs_outbox_path(experiment: str) -> Path:
+    return RUNS_DIR / experiment / "sheet_outbox_runs.jsonl"
+
+
+_OUTBOX_LOCK = threading.RLock()     # the run thread and the 'Send pending rows' button share the outbox
+
+
+def row_key(row: dict[str, Any]) -> str:
+    """One Results row per experiment x model arm x trial."""
+    t = row.get("temperature")
+    return "|".join(str(x) for x in (row.get("experiment"), row.get("model_name"), row.get("interface") or "text",
+                                     row.get("reasoning_depth") or "low", 1.0 if t in (None, "") else float(t),
+                                     row.get("trial_id")))
+
+
+def _read_rows(p: Path) -> list[dict[str, Any]]:
     rows = []
-    for line in out.read_text(encoding="utf-8").splitlines():
-        try:
-            rows.append(json.loads(line))
-        except json.JSONDecodeError:
-            pass
-    n = 0
-    for i in range(0, len(rows), 200):
-        try:
-            n += db.append("Results", rows[i:i + 200])
-        except Exception as e:
-            rest = rows[i:]
-            out.write_text("".join(json.dumps(r, default=str, ensure_ascii=False) + "\n" for r in rest), encoding="utf-8")
-            return {"pushed": n, "pending": len(rest), "error": str(e)}
-    out.unlink()
-    return {"pushed": n, "pending": 0}
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass           # a half-written line (the Studio was killed while writing); queue_missing re-adds it
+    return rows
+
+
+def _ledger(experiment: str) -> tuple[set[str], Optional[str]]:
+    p = sent_ledger_path(experiment)
+    if not p.exists():
+        return set(), None
+    lines = p.read_text(encoding="utf-8").splitlines()
+    since = lines[0][len("# since "):] if lines and lines[0].startswith("# since ") else None
+    return {x for x in lines if x and not x.startswith("#")}, since
+
+
+def outbox_add(experiment: str, row: dict[str, Any]) -> None:
+    p = outbox_path(experiment)
+    with _OUTBOX_LOCK:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, default=str, ensure_ascii=False) + "\n")
+
+
+def queue_missing(experiment: str, snapshot_sha: Optional[str] = None) -> int:
+    """Put back into the outbox any finished trial in the raw logs that was never queued or sent (e.g. the
+    Studio was killed between writing the trial and queueing its Sheet row). Only trials logged since the
+    sent-ledger started are checked, so older experiments are never re-sent."""
+    sent, since = _ledger(experiment)
+    raw = RUNS_DIR / experiment / "raw"
+    if since is None or not raw.exists():
+        return 0
+    from ewom_lab.runner import read_jsonl
+    with _OUTBOX_LOCK:
+        queued = {row_key(r) for r in _read_rows(outbox_path(experiment))}
+        n = 0
+        for f in sorted(raw.glob("*.jsonl")):
+            for rec in read_jsonl(f):
+                if rec.get("error") or "trial_id" not in rec or str(rec.get("timestamp") or "") < since:
+                    continue
+                row = result_row(rec, "recovered", snapshot_sha)
+                k = row_key(row)
+                if k not in sent and k not in queued:
+                    outbox_add(experiment, row)
+                    queued.add(k)
+                    n += 1
+    return n
+
+
+def push_pending(experiment: str) -> dict[str, Any]:
+    """Send the outbox to the Results tab (and queued Runs rows to the Runs tab). Rows whose key is already
+    in the sent-ledger are dropped, so every trial reaches the Sheet exactly once."""
+    with _OUTBOX_LOCK:
+        out = outbox_path(experiment)
+        db = get_db()
+        rows = _read_rows(out)
+        if db is None:
+            return {"pushed": 0, "pending": len(rows)}
+        res = {"pushed": 0, "pending": 0}
+        ro = runs_outbox_path(experiment)
+        if ro.exists():
+            try:
+                db.append("Runs", _read_rows(ro))
+                ro.unlink()
+            except Exception as e:
+                res["error"] = str(e)
+        if not out.exists():
+            return res
+        sent, since = _ledger(experiment)
+        led = sent_ledger_path(experiment)
+        if since is None:
+            led.write_text(f"# since {datetime.now(timezone.utc).isoformat(timespec='seconds')}\n", encoding="utf-8")
+        todo, seen = [], set(sent)
+        for r in rows:
+            k = row_key(r)
+            if k not in seen:
+                seen.add(k)
+                todo.append(r)
+        for i in range(0, len(todo), 200):
+            batch = todo[i:i + 200]
+            try:
+                res["pushed"] += db.append("Results", batch)
+            except Exception as e:
+                rest = todo[i:]
+                out.write_text("".join(json.dumps(r, default=str, ensure_ascii=False) + "\n" for r in rest),
+                               encoding="utf-8")
+                res.update(pending=len(rest), error=str(e))
+                return res
+            with open(led, "a", encoding="utf-8") as f:
+                f.write("".join(row_key(r) + "\n" for r in batch))
+        out.unlink()
+        return res
+
+
+def outbox_runs_add(experiment: str, row: dict[str, Any]) -> None:
+    p = runs_outbox_path(experiment)
+    with _OUTBOX_LOCK:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, default=str, ensure_ascii=False) + "\n")
 
 
 class SheetPusher:
@@ -1196,12 +1300,10 @@ class SheetPusher:
         self.last_error: Optional[str] = None
 
     def add(self, rec: dict[str, Any]) -> None:
-        if not self.enabled:
+        # A trial with an API/connection error is run again later, so it is not sent (it would appear twice).
+        if not self.enabled or rec.get("error"):
             return
-        p = outbox_path(self.experiment)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        with open(p, "a", encoding="utf-8") as f:
-            f.write(json.dumps(result_row(rec, self.run_id, self.sha), default=str, ensure_ascii=False) + "\n")
+        outbox_add(self.experiment, result_row(rec, self.run_id, self.sha))
         self.n += 1
         if self.n % self.batch == 0:
             self.flush()
@@ -1212,8 +1314,7 @@ class SheetPusher:
         try:
             r = push_pending(self.experiment)
             self.pushed += r["pushed"]
-            if r.get("error"):
-                self.last_error = r["error"]
+            self.last_error = r.get("error")       # cleared again once the Sheet is back
         except Exception as e:
             self.last_error = str(e)
 
