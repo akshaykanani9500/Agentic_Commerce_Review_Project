@@ -168,6 +168,9 @@ or a laptop with an NVIDIA GPU, keep to the recommended lean plan, or **split th
 finish the recommended plan in about 1.5 days. Two models on one laptop do not run faster, so never split one model
 over two laptops. Before analysing, copy every laptop's `runs/<experiment>/raw/*.jsonl` into one
 `runs/<experiment>/raw/` folder (the file names differ per model), then press *Analyse all results*.
+Every laptop must use the **same git commit** and show the **same snapshot code** (Sync from the same Sheet link
+and token; never run setup() again), and nobody edits the Sheet until the merge. Analyse warns if the merged
+files do not match. Step by step for laptop B: [docs/SEQUENCE_AND_SECOND_LAPTOP.md](docs/SEQUENCE_AND_SECOND_LAPTOP.md).
 
 **A short timing pilot on your own laptop decides the real numbers.** Run the pilot (20 per condition, 680 trials
 per model), read the seconds per call and the time left in the Studio's Run tab, and rescale the tables above.

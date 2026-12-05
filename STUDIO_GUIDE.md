@@ -244,6 +244,9 @@ or a laptop with an NVIDIA GPU, keep to the recommended lean plan, or **split th
 finish the recommended plan in about 1.5 days. Two models on one laptop do not run faster, so never split one model
 over two laptops. Before analysing, copy every laptop's `runs/<experiment>/raw/*.jsonl` into one
 `runs/<experiment>/raw/` folder (the file names differ per model), then press *Analyse all results*.
+Every laptop must use the **same git commit** and show the **same snapshot code** (Sync from the same Sheet link
+and token; never run setup() again), and nobody edits the Sheet until the merge. Analyse warns if the merged
+files do not match. Step by step for laptop B: [docs/SEQUENCE_AND_SECOND_LAPTOP.md](docs/SEQUENCE_AND_SECOND_LAPTOP.md).
 
 **A short timing pilot on your own laptop decides the real numbers.** Run the pilot (20 per condition, 680 trials
 per model), read the seconds per call and the time left in the Studio's Run tab, and rescale the tables above.
@@ -260,7 +263,8 @@ several nights; the laptop must stay plugged in and awake.
 - **Screenshots:** choose *Interface: Screenshots* with gemma3 (it reads images), for one block.
 
 **Important:** if you edit reviews, scenarios, blocks or settings after an experiment has results, the Studio
-**refuses to run** and asks you to change `experiment_name`. Old and new data can never mix. A stopped run
+**refuses to run** and asks you to change `experiment_name`. Old and new data can never mix. (A pilot is
+different: its old trials are moved to `runs/_old_pilots/`, nothing deleted, and a fresh pilot starts.) A stopped run
 continues where it stopped, and every run spreads its trials over all conditions, so even a stopped run is balanced.
 
 ---
