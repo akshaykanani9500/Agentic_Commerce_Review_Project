@@ -147,6 +147,9 @@ def _run_job(job: Job, interface: str, reasoning: str) -> None:
         snap = sheetdb.current_snapshot()
         info = engine.prepare(cfg, stim, snap["sha"] if snap else None, pilot=job.mode == "pilot")
         job.experiment = info["experiment"]
+        if info.get("archived"):
+            job.say(f"The settings or data changed since the last pilot, so the old pilot trials were moved to "
+                    f"{info['archived']} (nothing deleted) and a fresh pilot starts.")
         st = settings()
         push = str(st.get("push_results", "TRUE")).upper() == "TRUE"
         pusher = sheetdb.SheetPusher(job.experiment, job.id, snap["sha"] if snap else None, enabled=push)
@@ -548,6 +551,7 @@ def create_studio(site_port: Optional[int] = None, start_site: bool = True) -> F
     def analyze(data: str = "main"):
         import pandas as pd
         from ewom_lab import analysis, verdicts
+        from ewom_lab.export import provenance_warnings
         exp = _exp(data)
         raw = RUNS_DIR / exp / "raw"
         if not raw.exists() or not any(raw.glob("*.jsonl")):
@@ -581,7 +585,8 @@ def create_studio(site_port: Optional[int] = None, start_site: bool = True) -> F
                 "summary": [{k: _clean(v) for k, v in r.items()} for r in srows], "summary_columns": scols,
                 "figures": sorted(f.name for f in out.glob("fig_*.png")), "folder": str(out), "data": data,
                 "experiment": exp,
-                "models_tab": sheetdb.push_models() if db is not None else None}
+                "models_tab": sheetdb.push_models() if db is not None else None,
+                "warnings": provenance_warnings(exp)}
 
     @app.get("/api/results_workbook")
     def results_workbook(data: str = "main"):

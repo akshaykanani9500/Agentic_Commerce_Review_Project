@@ -639,6 +639,7 @@ async function analyze(jump){ if (jump && MODE === "pilot") await setData("pilot
     else if (r.pushed === null) toast("Verdicts updated (saved locally; no Sheet linked).");
     else if (String(r.pushed).startsWith("failed")) toast("Verdicts saved locally but NOT sent to the Sheet: " + String(r.pushed).replace(/^failed:\s*/, ""), true);
     else toast(`Verdicts written to the Sheet (${r.pushed} rows). Tables and figures: ${r.folder}`);
+    if ((r.warnings || []).length) toast("Check before trusting these results: " + r.warnings.join(" "), true);
     renderList(); renderResults(); if (jump) showTab("results") } catch(e) { toast(e.message, true) } }
 function resFilter(f){ RESF = f; localStorageSet("ew_resf", f); document.querySelectorAll(".seg button[data-r]").forEach(b => b.classList.toggle("on", b.dataset.r === f)); renderResults() }
 function vchip(v){ const t = v || "–"; const map = [["Effect","effect","v_effect"],["No meaningful","null","v_null"],["Inconclusive","inc","v_inc"],["Real but","negl","v_negl"],["Pilot","pilot","v_pilot"],["PASS","pass","v_pass"],["FAIL","fail","v_fail"]];

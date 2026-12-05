@@ -56,7 +56,8 @@ def snapshot_sha(root: Path | None = None) -> str | None:
     if not cur.exists() or root == STIMULI_DIR.resolve():
         return None
     try:
-        info = json.loads(cur.read_text(encoding="utf-8"))
+        from ewom_lab.sheetdb import current_snapshot   # also finds a snapshot folder copied from another laptop
+        info = current_snapshot() or json.loads(cur.read_text(encoding="utf-8"))
         d = Path(info.get("dir", "")).resolve()
         if root == d or root == d / "stimuli" or d in root.parents:
             return info.get("sha")

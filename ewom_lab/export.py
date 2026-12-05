@@ -56,8 +56,48 @@ def load_raw(experiment: str) -> list[dict]:
     return list(latest.values())
 
 
+def provenance(recs: list[dict]) -> tuple[list[dict], list[str]]:
+    """One row per arm: which snapshot, code (manifest), model version and settings its trials used.
+    Warnings when logs that should match do not (e.g. raw files copied from two laptops with different
+    snapshots, or a model re-pulled in the middle of a run)."""
+    by_arm: dict[str, list[dict]] = {}
+    for r in recs:
+        by_arm.setdefault(r["arm_name"], []).append(r)
+
+    def vals(rs, f):
+        return sorted({str(f(r)) for r in rs if f(r) not in (None, "")})
+
+    rows, warn = [], []
+    for arm, rs in sorted(by_arm.items()):
+        row = {"arm_name": arm, "trials": len(rs),
+               "snapshot_sha": " | ".join(vals(rs, lambda r: r.get("snapshot_sha"))),
+               "manifest_sha": " | ".join(vals(rs, lambda r: r.get("manifest_sha"))),
+               "model_digest": " | ".join(vals(rs, lambda r: (r.get("model_version") or {}).get("digest"))),
+               "num_ctx": " | ".join(vals(rs, lambda r: r.get("num_ctx"))),
+               "max_tokens": " | ".join(vals(rs, lambda r: r.get("max_tokens"))),
+               "ewom_lab_version": " | ".join(vals(rs, lambda r: r.get("ewom_lab_version"))),
+               "first": min((r.get("timestamp") or "" for r in rs), default=""),
+               "last": max((r.get("timestamp") or "" for r in rs), default="")}
+        rows.append(row)
+        for k in ("snapshot_sha", "manifest_sha", "model_digest", "num_ctx", "max_tokens"):
+            if " | " in row[k]:
+                warn.append(f"{arm}: its trials used more than one {k} ({row[k]}).")
+    real = [r for r in rows if not r["arm_name"].startswith(("no-ai-test", "mock"))]
+    snaps = {r["snapshot_sha"] for r in real}
+    if len(snaps) > 1:
+        warn.append("The models' raw logs come from different Sheet snapshots ("
+                    + ", ".join(f"{r['arm_name']}: {r['snapshot_sha'] or 'repo YAML'}" for r in real)
+                    + "). All laptops must run the same snapshot code.")
+    mans = {r["manifest_sha"] for r in real}
+    if len(mans) > 1 and len(snaps) <= 1:
+        warn.append("The models' raw logs come from different code versions or settings (manifest_sha differs). "
+                    "Check that every laptop used the same git commit.")
+    return rows, warn
+
+
 def export(experiment: str) -> tuple[Path, Path]:
     recs = load_raw(experiment)
+    prov, warn = provenance(recs)
     trial_rows, long_rows = [], []
     for r in recs:
         api_error = bool(r.get("error"))
@@ -98,4 +138,14 @@ def export(experiment: str) -> tuple[Path, Path]:
     t_path, l_path = out_dir / "trials.csv", out_dir / "long.csv"
     pd.DataFrame(trial_rows, columns=TRIAL_COLUMNS).to_csv(t_path, index=False, encoding="utf-8-sig")
     pd.DataFrame(long_rows, columns=LONG_COLUMNS).to_csv(l_path, index=False, encoding="utf-8-sig")
+    pd.DataFrame(prov).to_csv(out_dir / "provenance.csv", index=False, encoding="utf-8-sig")
+    (out_dir / "provenance_warnings.txt").write_text("\n".join(warn), encoding="utf-8")
+    for w in warn:
+        print(f"  WARNING: {w}")
     return t_path, l_path
+
+
+def provenance_warnings(experiment: str) -> list[str]:
+    """The warnings written by the last export (empty list if none)."""
+    p = export_dir(experiment) / "provenance_warnings.txt"
+    return [w for w in p.read_text(encoding="utf-8").splitlines() if w.strip()] if p.exists() else []

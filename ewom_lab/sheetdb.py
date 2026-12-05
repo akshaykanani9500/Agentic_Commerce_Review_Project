@@ -970,7 +970,16 @@ def current_snapshot() -> Optional[dict[str, Any]]:
         info = json.loads(CURRENT.read_text(encoding="utf-8"))
     except Exception:
         return None
-    return info if Path(info.get("dir", "")).exists() else None
+    if Path(info.get("dir", "")).exists():
+        return info
+    # The snapshot folder was copied from another laptop (runs/_db/ copied over): current.json still holds
+    # that laptop's absolute paths (maybe a Windows path on a Mac). Look for the same folder in this DB_DIR.
+    name = re.split(r"[\\/]", str(info.get("dir", "")).rstrip("\\/"))[-1]
+    local = DB_DIR / name
+    if name.startswith("snapshot_") and (local / "stimuli").exists() and (local / "experiment.yaml").exists():
+        return {**info, "dir": str(local), "stimuli_dir": str(local / "stimuli"),
+                "experiment_yaml": str(local / "experiment.yaml")}
+    return None
 
 
 def snapshot_tabs() -> dict[str, list[dict[str, Any]]]:

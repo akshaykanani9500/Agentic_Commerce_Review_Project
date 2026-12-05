@@ -113,6 +113,20 @@ def cmd_plan(args) -> int:
         print("Plan NOT saved. Fix the stimulus files or experiment.yaml.")
         return 1
     exp = args.experiment or cfg["experiment_name"]
+    from ewom_lab.design import plan_path
+    old_plan, raw_dir = plan_path(exp), RUNS_DIR / exp / "raw"
+    if old_plan.exists() and raw_dir.exists() and any(f.stat().st_size for f in raw_dir.glob("*.jsonl")):
+        old = {}
+        for line in old_plan.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                t = json.loads(line)
+                old[t["trial_id"]] = t["seed"]
+        if old != {t["trial_id"]: t["seed"] for t in trials}:
+            print(f"Plan NOT saved: '{exp}' already has results, and this plan is different from the one they were "
+                  f"run with (other repeats, blocks, prompts or seed). Mixing them would spoil the experiment. Use "
+                  f"--experiment <new name>, or the same options as before. (The Studio and `plan` must not be mixed "
+                  f"for one experiment: the Studio plans all enabled blocks with lean_repeats.)")
+            return 1
     p = save_plan(trials, exp)
     cfg_path = args.config or CONFIG_DIR / "experiment.yaml"
     shutil.copy(cfg_path, p.parent / "experiment.yaml")

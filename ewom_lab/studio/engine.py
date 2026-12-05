@@ -102,7 +102,19 @@ def prepare(cfg: dict[str, Any], stim, snapshot_sha: Optional[str], pilot: bool 
     has_results = raw.exists() and any(p.stat().st_size > 0 for p in raw.glob("*.jsonl"))
     if old_p.exists() and has_results and plan_path(exp).exists():
         old = json.loads(old_p.read_text(encoding="utf-8"))
-        if old.get("config_sha") != new.get("config_sha") or old.get("stimuli_sha") != new.get("stimuli_sha"):
+        changed = old.get("config_sha") != new.get("config_sha") or old.get("stimuli_sha") != new.get("stimuli_sha")
+        if changed and pilot:
+            # Pilots are throw-away: keep the old pilot data aside (nothing is deleted) and start a fresh pilot,
+            # instead of asking for a new experiment_name (that would also move the main run).
+            import time
+            tmp.unlink()
+            dest = RUNS_DIR / "_old_pilots" / f"{exp}_{time.strftime('%Y%m%d_%H%M%S')}"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(folder), str(dest))
+            info = prepare({**cfg, "experiment_name": cfg["experiment_name"][:-len(PILOT_SUFFIX)]}, stim,
+                           snapshot_sha, pilot=True)
+            return {**info, "archived": str(dest)}
+        if changed:
             tmp.unlink()
             raise ValueError(f"The reviews, scenarios, blocks or settings changed since '{exp}' started, and it already "
                              f"has results. Mixing them would spoil the experiment. Change experiment_name in the "
