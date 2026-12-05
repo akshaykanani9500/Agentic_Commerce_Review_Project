@@ -679,3 +679,26 @@ def test_studio_rough_time_matches_readme_for_the_lean_plan():
     assert secs == [12.0, 13.5, 20.0]          # README, "Apple M2-M4 Pro" row
     hours = sum(3360 * s * 1.03 for s in secs) / 3600     # same formula as index.html estimate()
     assert 42 <= hours <= 46
+
+
+def test_download_results_without_data_shows_a_message_and_plan_tab_texts(tmp_path, monkeypatch):
+    """Agent-1 sweep: 'Download results (.xlsx)' with no data navigated away from the Studio to a raw JSON
+    error page; it now fetches first and shows the error as a toast. The Plan tab quoted the old 3-6 s per call
+    placeholder, labelled the 'This hypothesis' size '+ A-A gate' even when extra blocks run (P3a also runs
+    p1_volume), and computed the pilot as N x cells (wrong when N is above a cell's size). A tab opened
+    from a scrolled tab kept the scroll, hiding its toolbar (Analyse, Download) under the tab bar."""
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from ewom_lab.studio import app as studio_app
+    html = (studio_app.STATIC / "index.html").read_text(encoding="utf-8")
+    assert 'id="dlres" href="/api/results_workbook?data=main" onclick="return dlResults(event)"' in html
+    assert "async function dlResults" in html and "toast(d, true)" in html
+    assert "3–6 s per call" not in html and "12–20 s per call" in html
+    assert "pc * prim.n_cells" not in html and "function pilotN" in html
+    assert 'if (prev && prev.id !== "p-" + t && mainEl) mainEl.scrollTop = 0' in html   # new tab opens at its top
+    monkeypatch.setattr(studio_app, "RUNS_DIR", tmp_path)
+    c = TestClient(studio_app.create_studio(start_site=False))
+    r = c.get("/api/results_workbook?data=pilot")
+    assert r.status_code == 400 and "No results yet" in r.json()["detail"]
+    info = c.get("/api/plan_info", params={"hypothesis_id": "P3a"}).json()
+    assert info["hypothesis_blocks"] == ["aa_control", "p3_matched", "p1_volume"]

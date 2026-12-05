@@ -309,7 +309,7 @@ th .i{margin-left:4px}
         <div class="toolbar" style="margin:0">
           <div class="seg" role="tablist" aria-label="Which data"><button data-d="main" onclick="setData('main')" data-tip="data_main">Main run</button><button data-d="pilot" onclick="setData('pilot')" data-tip="data_pilot">Pilot data</button></div>
           <button class="btn primary" onclick="analyze(false)" data-tip="analyse">Analyse all results</button>
-          <a class="btn" id="dlres" href="/api/results_workbook?data=main" data-tip="dlres">Download results (.xlsx)</a>
+          <a class="btn" id="dlres" href="/api/results_workbook?data=main" onclick="return dlResults(event)" data-tip="dlres">Download results (.xlsx)</a>
           <button class="btn" onclick="pushPending()" data-tip="pending">Send pending rows to the Sheet</button>
           <div class="seg"><button data-r="summary" onclick="resFilter('summary')" data-tip="<b>Summary.</b> One row per hypothesis (pooled over the real models), one column per model, and an overall status line. The last column is the conclusion. Same as the Sheet's Summary tab.">Summary</button><button data-r="this" onclick="resFilter('this')" data-tip="Only the verdicts for the hypothesis selected on the left.">This hypothesis</button><button data-r="all" onclick="resFilter('all')" data-tip="Every hypothesis in one table.">All hypotheses</button><button data-r="figs" onclick="resFilter('figs')" data-tip="The figures from the last analysis.">Figures</button></div>
           <span class="small muted" id="reswhen"></span>
@@ -367,7 +367,7 @@ const TIPS = {
   tab_results:"Verdicts per hypothesis and model in plain English, and the figures.",
   manipulated:"<b>What changes.</b> In most blocks ONE focal room (its slot rotates) gets the change and the other 3 rooms stay at the baseline: 4.0 stars from 100 reviews. If the signal does not matter, the focal room gets 25%.",
   held:"<b>Everything else is fixed</b>, so a difference can only come from the change: same price, room, amenities, photo and policies; positions balanced; hotel names rotate; the same review texts in every cell.",
-  plansize:"<b>Trials per condition</b> = scenarios × 4 focal slots × repeats. Calls = trials × models. The time is a rough guess for a 16 GB laptop: yours may be 2–3 times faster or slower.",
+  plansize:"<b>Trials per condition</b> = scenarios × 4 focal slots × repeats. Calls = trials × models. The time is a rough guess at 12–20 s per call (an Apple M2–M4 Pro laptop): yours may be 2–3 times faster or slower.",
   benchmark:"<b>What studies of human shoppers found</b>, and what is new compared with earlier agent studies.",
   headline:"<b>The one-line finding</b> pre-written for each outcome. The verdict picks the matching one.",
   cell:"<b>Condition (cell)</b> to preview, e.g. n10 = the focal room has 10 reviews.",
@@ -450,13 +450,20 @@ async function api(path, opts = {}) { const r = await fetch(path, {headers: {"Co
   const t = await r.text(); let j; try { j = JSON.parse(t) } catch { j = {detail: t} }
   if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail)); return j }
 function toast(m, err){ const d = document.createElement("div"); d.className = "toast" + (err ? " err" : ""); d.textContent = m; $("toast").appendChild(d); setTimeout(() => d.remove(), err ? 9000 : 4500) }
+async function dlResults(ev){ ev.preventDefault(); const a = $("dlres"), url = a.getAttribute("href"); toast("Building the Excel file (a few seconds to a minute)…");
+  try { const r = await fetch(url); if (!r.ok) { const t = await r.text(); let d = t; try { d = JSON.parse(t).detail } catch {} ; toast(d, true); return false }
+    const blob = await r.blob(); const m = /filename="?([^";]+)"?/.exec(r.headers.get("Content-Disposition") || ""); const tmp = document.createElement("a");
+    tmp.href = URL.createObjectURL(blob); tmp.download = m ? m[1] : "results.xlsx"; document.body.appendChild(tmp); tmp.click(); setTimeout(() => { URL.revokeObjectURL(tmp.href); tmp.remove() }, 1000) }
+  catch(e) { toast(e.message, true) } return false }
 function msg(el, text, kind){ $(el).innerHTML = `<div class="msg ${kind||"info"}">${esc(text)}</div>` }
 function localStorageGet(k){ try { return localStorage.getItem(k) } catch { return null } }
 function localStorageSet(k, v){ try { localStorage.setItem(k, v) } catch {} }
 const checked = new Set(JSON.parse(localStorageGet("ew_models") || "[]"));
 function hours(sec){ if (sec < 90) return Math.max(1, Math.round(sec)) + " s"; if (sec < 5400) return Math.round(sec/60) + " min"; return (sec/3600).toFixed(sec < 36000 ? 1 : 0) + " h" }
 
-function showTab(t){ document.querySelectorAll(".tab").forEach(b => { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-selected", b.dataset.tab === t) });
+function showTab(t){ const prev = document.querySelector(".pane.on"), mainEl = document.querySelector("main");
+  if (prev && prev.id !== "p-" + t && mainEl) mainEl.scrollTop = 0;   /* a new tab starts at its top (its buttons were hidden under the tab bar) */
+  document.querySelectorAll(".tab").forEach(b => { b.classList.toggle("on", b.dataset.tab === t); b.setAttribute("aria-selected", b.dataset.tab === t) });
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
   localStorageSet("ew_tab", t); if (t === "view" && !P) preview(true); if (t === "run") renderRunSel(); if (t === "results") renderResults() }
 
@@ -539,6 +546,7 @@ function renderPlan(h){
 function budget(trials){ const ms = selModels().map(n => S.models.find(m => m.name === n)).filter(Boolean);
   const calls = trials * Math.max(ms.length, 1); const sec = ms.reduce((a, m) => a + trials * (m.sec_per_call || 4) * 1.03, 0);
   return {calls, sec, n: ms.length} }
+function pilotN(part, pc){ return Object.values(part.blocks).reduce((a, b) => a + Object.values(b.cells).reduce((x, n) => x + Math.min(n, pc), 0), 0) }
 function renderPlanSize(i){
   const own = i.own, all = i.all, prim = i.primary;
   const cells = Object.entries(own.blocks).map(([b, x]) => `${esc(b)}: ${Object.entries(x.cells).map(([c, n]) => `${esc(c)} (${n})`).join(", ")}`).join("<br>");
@@ -547,11 +555,11 @@ function renderPlanSize(i){
   const pc = parseInt($("percell").value || "20") || 20;
   $("plansize").innerHTML = `<div class="kv"><b>Conditions</b><span class="small">${cells || "–"}</span>
     <b>This block</b><span><span class="big">${own.trials.toLocaleString()}</span> trials per model</span>
-    <b>+ A-A gate</b><span>${i.with_needed.trials.toLocaleString()} trials per model</span>
+    <b>${i.hypothesis_blocks.length > 2 ? "+ A-A gate and " + esc(i.hypothesis_blocks.slice(2).join(", ")) : i.hypothesis_blocks.length > 1 ? "+ A-A gate" : "As run"}</b><span>${i.with_needed.trials.toLocaleString()} trials per model (what <i>This hypothesis</i> runs: ${esc(i.hypothesis_blocks.join(" + "))})</span>
     <b>All primary</b><span>${prim.trials.toLocaleString()} per model · ${(prim.trials * real.length).toLocaleString()} calls for ${real.length} real models · about ${hours(t3(prim.trials))}</span>
     <b>Everything</b><span>${all.trials.toLocaleString()} per model · ${(all.trials * real.length).toLocaleString()} calls · about ${hours(t3(all.trials))}</span>
-    <b>Pilot (${pc}/cell)</b><span>${(pc * prim.n_cells).toLocaleString()} trials per model for all primary blocks · about ${hours(t3(pc * prim.n_cells))}</span></div>
-    <p class="small muted" style="margin:8px 0 0">Times use a placeholder of about 3–6 s per call (prompts are about 4,200 tokens). The real speed depends on your laptop: run a short timing pilot first; the Run tab then shows the real time left.</p>`;
+    <b>Pilot (${pc}/cell)</b><span>${pilotN(prim, pc).toLocaleString()} trials per model for all primary blocks · about ${hours(t3(pilotN(prim, pc)))}</span></div>
+    <p class="small muted" style="margin:8px 0 0">Times use a placeholder of about 12–20 s per call (the README\'s Apple M2–M4 Pro row: qwen 12 s, llama 13.5 s, gemma 20 s; prompts are about 4,200 tokens). The real speed depends on your laptop: run a short timing pilot first; the Run tab then shows the real time left.</p>`;
 }
 
 /* agent view */
