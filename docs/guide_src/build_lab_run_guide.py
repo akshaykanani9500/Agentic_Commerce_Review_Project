@@ -106,7 +106,7 @@ S.append(box(
     "<b>5. After every run:</b> Results tab → <i>Pilot data</i> (Rounds 1–2) or <i>Main run</i> (Rounds 3–4) → "
     "<b>Analyse all results</b> → read the Summary first.<br/>"
     "<b>6. If a run stops</b> (Stop button, crash, laptop slept, model crashed): open the Studio, choose the same options again "
-    "(<i>What to run</i>, <i>How much</i> and the model reset when the Studio restarts) and press <b>Run</b>. The Run tab says "
+    "(<i>What to run</i> and <i>How much</i> go back to <i>This hypothesis</i> and <i>Pilot</i> when the Studio restarts; the ticked model and the sidebar item are kept, so check them) and press <b>Run</b>. The Run tab says "
     "\"X of Y trials already done: press Run to continue where it stopped\". Nothing is lost or sent twice."))
 S.append(Spacer(1, 3))
 S.append(P("<b>Why this order:</b> no AI before AI (the test agent checks the code in a minute), small before big "
@@ -188,8 +188,8 @@ S.append(table([
      "at the end of each job line. Pass: no option above 60%; not always the same pick"],
     ["2.2 Primary pilot", "one model per run", "any", "All primary blocks", "Pilot · <b>20</b>",
      "qwen: \"495 of 495 (+185 skipped)\"; llama, gemma: \"660 of 660 (+20 skipped)\". Pass: under 5% not usable in every "
-     "cell (" + M("runs/study_v1_pilot/analysis/1_failure_rates.csv") + "); Figures shows 8 charts"],
-], [26, 25, 14, 22, 20, 67], band=(1, 5, 7)))
+     "cell (" + M("1_failure_rates.csv") + " in " + M("runs/study_v1_pilot/analysis/") + "); Figures shows 8 charts"],
+], [26, 25, 17, 22, 20, 64], band=(1, 5, 7)))
 S.append(Spacer(1, 3))
 S.append(P("<b>All pilot results read \"Pilot (descriptive only)\":</b> they prove the plumbing works and never support or reject "
            "a hypothesis. Want each hypothesis on its own in Round 1? Run <i>This hypothesis + Pilot 5</i> for P1a, P2a, P3c, "
@@ -216,14 +216,14 @@ S.append(table([
      "FAIL: stop and look at the position shares"],
     ["3.2 All primary", "the same model", "any", "All primary blocks", "<b>Full plan</b> (OK)",
      "\"384 of 3,360 trials already done\" → job line \"2976 of 2976 trials (+384 already done earlier, skipped)\" "
-     "(≈4.3 h for qwen; the Rough time shown is about 11% high)"],
+     "(≈4.3 h for qwen; the Rough time shows 4.8 h because it also counts the 384 done trials)"],
     ["3.3 Next models", "llama, then gemma", "", "", "", "Repeat 3.1 and 3.2 for each model (or run them on other laptops, page 5)"],
     ["3.4 Final analysis", "–", "", "", "",
      "Results → <b>Main run</b> → Analyse → <b>Download results (.xlsx)</b>. Pass: Summary counts 3 models; AA PASS for each; "
      "under 5% not usable; no red \"Check before trusting these results\""],
     ["4.1 Secondary (optional)", "one model per run", "any", "Everything enabled", "Full plan",
      "\"3,360 of 8,160 already done\" → 4,800 new trials. Primary results stay the same; S1–S9 and R1–R3 get verdicts"],
-], [24, 25, 14, 22, 20, 69]))
+], [24, 25, 17, 22, 20, 66]))
 S.append(P("How long each hypothesis takes", h3))
 S.append(P("<i>This hypothesis</i> also runs the A-A control (5, 20 or 384 trials; skipped if already done). Partners come "
            "free: P1a gives P1b, P2a gives P2b, and so on. Hours = trials × seconds per call × 1.03. The columns use the "
@@ -278,10 +278,10 @@ S.append(table([
     ["You see", "Do this"],
     ["Run stopped, Studio crashed, laptop slept or restarted", "Activate the environment, open Ollama, start the Studio, choose the same "
      "model, sidebar, <i>What to run</i> and <i>How much</i>, press <b>Run</b>: it continues where it stopped"],
-    ["\"stopped … the model is not answering\"", "Open or restart the Ollama app, press <b>Test</b> on the model, press Run again. Nothing is lost"],
+    ["\"Stopped after 5 failed calls in a row … Ollama stopped answering\"", "Open or restart the Ollama app, press <b>Test</b> on the model, press Run again. Nothing is lost"],
     ["Model Test: \"Not working\"", "Press Test again (first load can time out); " + M("ollama list") + " must show the model"],
-    ["Red \"Apps Script version … expected 6\"", "Paste the new Code.gs → Deploy → Manage deployments → Edit → New version"],
-    ["\"Settings changed\" refusal", "Someone edited the Sheet after results exist: undo the edit (and Sync), or decide on a new experiment_name"],
+    ["Red \"Apps Script version …, but this repo expects version 6\"", "Paste the new Code.gs → Deploy → Manage deployments → Edit → New version"],
+    ["\"The reviews, scenarios, blocks or settings changed since …\" refusal", "Someone edited the Sheet after results exist: undo the edit (and Sync), or decide on a new experiment_name"],
     ["Rows missing in the Sheet", "Results tab → <b>Send pending rows to the Sheet</b> (the laptop always keeps every result)"],
     ["Many \"not usable\" answers", "Note the model; above 5% after the pilot, discuss before the main run"],
     ["Red \"Check before trusting these results\"", "Laptops used different code, data or model versions: compare snapshot codes and commits"],

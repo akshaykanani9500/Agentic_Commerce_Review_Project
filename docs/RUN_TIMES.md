@@ -197,4 +197,4 @@ The smoke test runs on one model only (qwen2.5 3B, see STEP_SETTINGS.md), so its
 For the other two models nothing is skipped in the pilots: the A-A pilot is 20 new trials and the primary pilot 660.
 
 The *Rough time* the Run tab shows before step 2 is for 3,360 trials (it does not subtract the 384 A-A trials already
-done), so it is about 11% higher than the real time; the time left in the job line is right once the run starts.
+done), so it is about 13% higher than the real time (4.8 h instead of 4.3 h at 5 s); the time left in the job line is right once the run starts.

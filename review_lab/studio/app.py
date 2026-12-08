@@ -38,7 +38,7 @@ PROVIDER_PRESETS = {
     "ollama": {"label": "Ollama (local, free)", "provider": "ollama", "base_url": "http://localhost:11434",
                "api_key_env": "", "example": "qwen2.5:3b", "serving": "ollama"},
     "lmstudio": {"label": "LM Studio (local, free)", "provider": "openai_compatible", "base_url": "http://localhost:1234/v1",
-                 "api_key_env": "", "example": "qwen2.5-7b-instruct", "serving": "lmstudio"},
+                 "api_key_env": "", "example": "qwen2.5-3b-instruct", "serving": "lmstudio"},
     "openrouter": {"label": "OpenRouter (many open models)", "provider": "openai_compatible",
                    "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY",
                    "example": "meta-llama/llama-3.3-70b-instruct", "serving": "openrouter"},

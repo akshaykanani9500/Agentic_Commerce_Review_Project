@@ -63,7 +63,7 @@ Drive. It starts **empty**. The owner does A3 once; a teammate follows **A3b** i
 3. **Run setup() once.** In the toolbar, pick **setup** in the function menu (next to "Debug") and click **Run**.
    Google asks for permission: choose your account → *Advanced* → *Go to … (unsafe)* → *Allow*. This screen
    appears because it is your own unpublished script.
-   ✅ A message says "Review Lab setup done". The Sheet now has all 12 tabs, and **Settings** has a long
+   ✅ A message says "Review Lab setup done". The Sheet now has all 13 tabs (the table above), and **Settings** has a long
    `api_token`. (`setup()` never deletes anything; running it again is safe.)
 4. Click **Deploy** (the blue button, top right) **→ New deployment**. Next to "Select type" click the gear icon
    **→ Web app**. (If you only see "Test deployments", you clicked the wrong item: choose **New deployment**.)

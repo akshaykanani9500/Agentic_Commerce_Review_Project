@@ -1,4 +1,4 @@
-# Hotel Lab dependencies (tested on Python 3.12 and 3.13; 3.10+ should work)
+# Review Lab dependencies (tested on Python 3.12 and 3.13; 3.10+ should work)
 # Install inside a virtual environment:  pip install -r review_lab/requirements.txt
 fastapi>=0.110
 uvicorn>=0.29

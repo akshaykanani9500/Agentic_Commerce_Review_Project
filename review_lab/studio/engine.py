@@ -119,7 +119,7 @@ def prepare(cfg: dict[str, Any], stim, snapshot_sha: Optional[str], pilot: bool 
             tmp.unlink()
             raise ValueError(f"The reviews, scenarios, blocks or settings changed since '{exp}' started, and it already "
                              f"has results. Mixing them would spoil the experiment. Change experiment_name in the "
-                             f"Settings tab (e.g. main_v2), Sync, and run again.")
+                             f"Settings tab (e.g. study_v2), Sync, and run again.")
         tmp.unlink()
         return {"experiment": exp, "reused": True}
     trials = build_full_plan(cfg, stim)

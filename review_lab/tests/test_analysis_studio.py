@@ -582,6 +582,19 @@ def test_one_experiment_name_and_no_shipped_token(tmp_path):
     assert not bad["ok"] and "New version" in bad["message"]
 
 
+def test_user_facing_examples_use_the_study_names():
+    """Final verification 4: the refusal names the study's next experiment (study_v2, not the old main_v2) and
+    the Add-model presets do not suggest the old 7B-12B study models."""
+    import inspect
+    from review_lab.studio import app, engine
+    src = inspect.getsource(engine)
+    assert "e.g. study_v2" in src and "main_v2" not in src
+    examples = " ".join(p["example"] for p in app.PROVIDER_PRESETS.values())
+    for old in ("qwen2.5:7b", "qwen2.5-7b", "llama3.1:8b", "gemma3:12b"):
+        assert old not in examples
+    assert app.PROVIDER_PRESETS["ollama"]["example"] == "qwen2.5:3b"
+
+
 def test_realistic_range_effect_in_predicted_direction_reads_supported(planted):
     """QA fix: the RR rows had no 'direction', so a positive 3-5 star effect read 'opposite direction'."""
     from review_lab import verdicts
@@ -596,9 +609,11 @@ def test_realistic_range_effect_in_predicted_direction_reads_supported(planted):
     assert "opposite" not in p2a["conclusion"]
 
 
-def test_studio_run_counts_trials_done_earlier_as_skipped(monkeypatch):
-    """QA fix: a run that skips finished trials ended as '1965 of 2040'; now total drops and skipped is shown."""
+def test_studio_run_counts_trials_done_earlier_as_skipped(monkeypatch, tmp_path):
+    """QA fix: a run that skips finished trials ended as '1965 of 2040'; now total drops and skipped is shown.
+    Final verification 4: the test writes into tmp_path, not into the user's real runs/ folder (it left runs/x_pilot)."""
     from review_lab import sheetdb
+    monkeypatch.setattr(sheetdb, "RUNS_DIR", tmp_path)
     from review_lab.studio import app as studio_app
     eng = studio_app.engine
     monkeypatch.setattr(eng, "load_cfg", lambda: {"experiment_name": "x", "blocks": []})
@@ -620,6 +635,7 @@ def test_studio_run_counts_trials_done_earlier_as_skipped(monkeypatch):
     assert job.status == "finished", job.log
     assert (job.done, job.total, job.skipped) == (30, 30, 10)
     assert any("5 already done earlier (skipped)" in line for line in job.log)
+    assert (tmp_path / "x_pilot" / "sheet_local_models.txt").exists()
 
 
 def test_studio_favicon_and_ui_texts_match_the_code():
