@@ -1,10 +1,10 @@
-# eWOM Lab Studio: step-by-step guide
+# Review Lab Studio: step-by-step guide
 
 The Studio is a local website that runs the whole study. The Google Sheet **"Hotel Review - Agentic
 Commerce"** is its database: you edit scenarios, reviews, hypotheses and settings there, and the Studio writes
 every result back to it.
 
-**Main run guide: [docs/eWOM_Lab_Run_Guide.pdf](docs/eWOM_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/eWOM_Lab_Where_To_Start.pdf](docs/eWOM_Lab_Where_To_Start.pdf).
+**Main run guide: [docs/Review_Lab_Run_Guide.pdf](docs/Review_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/Review_Lab_Where_To_Start.pdf](docs/Review_Lab_Where_To_Start.pdf).
 
 **Layout.** Hover over (or tab to) any **?** or button to see what it means.
 
@@ -20,7 +20,7 @@ every result back to it.
   2. **What the agent sees:** the hotel page exactly as the agent sees it. *Show another trial* gives a random
      scenario, focal slot and hotel names. *Behind the scenes* shows which room is focal and its signals
      (rating, review count, histogram, the stars of the 8 shown reviews). *Exact prompt* shows the text sent to the model.
-  3. **Models:** the three real models (qwen2.5 7B, llama3.1 8B, gemma3 12B, free through Ollama) and the no-AI
+  3. **Models:** the three real models (qwen2.5 3B, llama3.2 3B, gemma3 4B, free through Ollama) and the no-AI
      test agent. Click *Test*, then tick the ones you want.
   4. **Run:** choose what to run (this hypothesis, all primary blocks, or everything), Pilot or Full, then *Run*.
      Progress, the time left and the log appear here and in the top bar.
@@ -33,7 +33,7 @@ every result back to it.
 
 ### A1. Get the code
 Follow [SETUP_VSCODE.md](SETUP_VSCODE.md) steps 1–6: clone, create `.venv`,
-`pip install -r ewom_lab/requirements.txt`, pull the three models. If you already cloned it, run `git pull`
+`pip install -r review_lab/requirements.txt`, pull the three models. If you already cloned it, run `git pull`
 and the `pip install` line again.
 
 ### A2. Open the database Sheet
@@ -59,11 +59,11 @@ Drive. It starts **empty**. The owner does A3 once; a teammate follows **A3b** i
 
 ### A3. Connect the Sheet to the Studio (Apps Script)
 1. In the Sheet: **Extensions → Apps Script**.
-2. Delete what is in `Code.gs`. Paste the whole file `ewom_lab/apps_script/Code.gs` from the repo. Click **Save** 💾.
+2. Delete what is in `Code.gs`. Paste the whole file `review_lab/apps_script/Code.gs` from the repo. Click **Save** 💾.
 3. **Run setup() once.** In the toolbar, pick **setup** in the function menu (next to "Debug") and click **Run**.
    Google asks for permission: choose your account → *Advanced* → *Go to … (unsafe)* → *Allow*. This screen
    appears because it is your own unpublished script.
-   ✅ A message says "eWOM Lab setup done". The Sheet now has all 12 tabs, and **Settings** has a long
+   ✅ A message says "Review Lab setup done". The Sheet now has all 12 tabs, and **Settings** has a long
    `api_token`. (`setup()` never deletes anything; running it again is safe.)
 4. Click **Deploy** (the blue button, top right) **→ New deployment**. Next to "Select type" click the gear icon
    **→ Web app**. (If you only see "Test deployments", you clicked the wrong item: choose **New deployment**.)
@@ -92,7 +92,7 @@ GitHub. Share them only with your teammate, privately (A3b). If you can't pick *
 
 ### A4. Start the Studio, push the starter data, sync
 ```bash
-python -m ewom_lab studio
+python -m review_lab studio
 ```
 Open **http://127.0.0.1:8800** and click the **Data** pill (top left).
 1. Paste the URL and the token, then click **Save and test**. ✅ The tab names and row counts appear, with
@@ -108,7 +108,7 @@ snapshot, so an edit never changes a run in progress.
 
 ### A5. If you pasted Code.gs before: paste the new one
 **If you pasted Code.gs before, paste the new one and Deploy → Manage deployments → Edit → New version.** In detail:
-Extensions → Apps Script → replace everything in `Code.gs` with the repo's `ewom_lab/apps_script/Code.gs` → Save →
+Extensions → Apps Script → replace everything in `Code.gs` with the repo's `review_lab/apps_script/Code.gs` → Save →
 **Deploy → Manage deployments → ✏️ (Edit) → Version: New version → Deploy**. The link and token stay the same; you do
 not need to run setup() again (it is safe if you do: it only adds missing tabs, such as Summary).
 
@@ -136,9 +136,9 @@ type dates or ids. Dates are accepted as 2026-12-10 or 10/12/2026 (day first).
 
 | In the Studio | What it is | Size | First time (in a terminal) |
 |---|---|---|---|
-| `ollama-qwen2.5-7b` | Alibaba's Qwen 2.5 | 7B, about 4.7 GB | `ollama pull qwen2.5:7b` |
-| `ollama-llama3.1-8b` | Meta's Llama 3.1 | 8B, about 4.9 GB | `ollama pull llama3.1:8b` |
-| `ollama-gemma3-12b` | Google's Gemma 3 (also reads images) | 12B, about 8 GB, needs 16 GB RAM | `ollama pull gemma3:12b` |
+| `ollama-qwen2.5-3b` | Alibaba's Qwen 2.5 | 7B, about 4.7 GB | `ollama pull qwen2.5:3b` |
+| `ollama-llama3.2-3b` | Meta's Llama 3.1 | 8B, about 4.9 GB | `ollama pull llama3.2:3b` |
+| `ollama-gemma3-4b` | Google's Gemma 3 (also reads images) | 12B, about 8 GB, needs 16 GB RAM | `ollama pull gemma3:4b` |
 | `no-ai-test` | Test agent, **no AI**, with planted preferences (see Part B) | – | nothing |
 
 1. Keep the Ollama app open while you run.
@@ -164,7 +164,7 @@ The test agent has planted preferences: it likes a higher rating, more reviews, 
 dislikes spread when a histogram is shown, likes "700 guests rated it 5★" and dislikes "58% rated it 5★", and has a
 small position-1 bias. So you should see **Effect** in the predicted direction for P1a, P2a, P2b, P3b, P3c, P5a,
 P5b, mostly also P4a and P4b, and P3a as Effect or Real but negligible. Its A-A gate should PASS. That shows the
-analysis finds real effects. Then set `experiment_name` back to the default **`ewom_v3`** (the same name the command line uses) and Sync. The test agent is never
+analysis finds real effects. Then set `experiment_name` back to the default **`study_v1`** (the same name the command line uses) and Sync. The test agent is never
 pooled with real models, but a separate experiment keeps the tables clean.
 
 ### B2. Pilot (not used for confirmation)
@@ -176,7 +176,7 @@ pooled with real models, but a separate experiment keeps the tables clean.
 | 3 | Look at the shares | – | the cluster correlation: if effects vary a lot between scenarios, raise repeats (pre-registered rule: ICC > 0.02 → 300 trials per cell) |
 
 **Pilots are kept apart from the main run.** A Studio pilot is saved in its own experiment folder,
-`runs/<experiment_name>_pilot/` (e.g. `runs/ewom_v3_pilot/`), so pilot trials are never counted as done in the
+`runs/<experiment_name>_pilot/` (e.g. `runs/study_v1_pilot/`), so pilot trials are never counted as done in the
 main run and never enter the confirmatory results. On the Results tab, choose **Pilot data** to analyse them.
 Every pilot verdict says **Pilot (descriptive only)** with no H0 decision; so does any result with fewer than 12
 clusters or 40 trials in a condition. Pilot verdicts stay on your computer (the Sheet's Verdicts tab holds the
@@ -187,7 +187,7 @@ main run only); pilot trials do go to the Results tab, with the `_pilot` experim
 | Step | What | Notes |
 |---|---|---|
 | 4 | **Pre-register** (OSF / AsPredicted) | Lock the Hypotheses, Blocks and Settings tabs; note the snapshot code, the ID column of `ollama list` and the git commit |
-| 5 | Keep `experiment_name` = `ewom_v3` (pilots already live apart in `ewom_v3_pilot`); use a new name such as `ewom_v4` only if you change the reviews or settings after results exist | |
+| 5 | Keep `experiment_name` = `study_v1` (pilots already live apart in `study_v1_pilot`); use a new name such as `study_v2` only if you change the reviews or settings after results exist | |
 | 6 | **All primary blocks**, Full plan, 3 models | with the default `lean_repeats = 2` (Settings tab, the recommended plan): **3,360 trials per model** (10,080 calls), A-A gate kept at 384. Empty `lean_repeats` = full size, 6,336 per model. Run model by model, or one model per laptop; stop and continue any time |
 | 7 | **AA** verdicts | must PASS for each model before its other verdicts count |
 | 8 | **Everything enabled**, Full plan (only if time allows) | adds S1–S9 and the robustness arms (4,800 more trials per model in the lean design, 9,600 at full size) |
@@ -196,7 +196,7 @@ main run only); pilot trials do go to the Results tab, with the `_pilot` experim
 #### Recommended plan (lean): primary blocks only, half the repeats, A-A at full size
 
 ```bash
-python -m ewom_lab plan --primary-only --repeats 2
+python -m review_lab plan --primary-only --repeats 2
 ```
 This gives **3,360 trials per model**: 96 per condition (48 in the four R-arm A-A cells), and the A-A gate kept at
 **384** (`--repeats 2` does not shrink `aa_control`; with fewer A-A trials the ±5 pp gate fails too often by chance).
@@ -211,12 +211,12 @@ lean plan: per-model nulls will mostly read "Inconclusive". Decide the plan befo
 | Primary only, full size (192 per cell) | 6,336 | 19,008 |
 | Full plan (primary + S1–S9 + robustness) | 15,936 | 47,808 |
 
-#### Runtime by laptop type (estimates from docs/VERIFY_A_stats.md, section 6)
+#### Runtime by laptop type (estimates from docs/archive/VERIFY_A_stats.md, section 6)
 
 Each prompt is about 4,200 tokens by a character count (likely 4,500–5,300 real tokens); reading the prompt is
 about 85% of each call. Seconds per call (Ollama, Q4 models), **not measured on your laptop**:
 
-| Laptop | qwen2.5 7B | llama3.1 8B | gemma3 12B |
+| Laptop | qwen2.5 3B | llama3.2 3B | gemma3 4B |
 |---|---|---|---|
 | Apple M1/M2/M3 base, 16 GB | ~27 s | ~30 s | ~46 s |
 | Apple M2–M4 Pro | ~12 s | ~13.5 s | ~20 s |
@@ -238,11 +238,11 @@ Hours per model, models one after another on one laptop (+3% parse retries):
 | | CPU only | 220 | 250 | 440 | **about 38 days: not practical** |
 
 **Be honest about the laptop.** A Windows laptop **without an NVIDIA GPU** (CPU only) is **not practical** for
-these models: even the recommended plan would take weeks there, and gemma3 12B can fill 16 GB of RAM. Use a Mac
+these models: even the recommended plan would take weeks there, and gemma3 4B can fill 16 GB of RAM. Use a Mac
 or a laptop with an NVIDIA GPU, keep to the recommended lean plan, or **split the models across laptops**.
 
 **Split the models across laptops.** The plan is the same on every computer, so give each laptop its own model
-(e.g. qwen2.5 7B on one, llama3.1 8B on another, gemma3 12B on the fastest). Three Apple-Pro laptops in parallel
+(e.g. qwen2.5 3B on one, llama3.2 3B on another, gemma3 4B on the fastest). Three Apple-Pro laptops in parallel
 finish the recommended plan in about 1.5 days. Two models on one laptop do not run faster, so never split one model
 over two laptops. Before analysing, copy every laptop's `runs/<experiment>/raw/*.jsonl` into one
 `runs/<experiment>/raw/` folder (the file names differ per model), then press *Analyse all results*.
@@ -253,7 +253,7 @@ files do not match. Step by step for laptop B: [docs/SEQUENCE_AND_SECOND_LAPTOP.
 **A short timing pilot on your own laptop decides the real numbers.** Run the pilot (20 per condition, 680 trials
 per model), read the seconds per call and the time left in the Studio's Run tab, and rescale the tables above.
 Also check the pilot's `input_tokens` (it adds up all attempts, so look at trials with `attempts` = 1): if the largest is under about 7,500, you can lower `num_ctx` from 16384 to
-8192 in the model YAMLs, which saves memory (helpful for gemma3 12B on 16 GB). The no-AI test agent needs no model:
+8192 in the model YAMLs, which saves memory (helpful for gemma3 4B on 16 GB). The no-AI test agent needs no model:
 the whole 15,936-trial plan took about 40 s on our 2-core test machine.
 
 Plan the full run over
@@ -347,7 +347,7 @@ multiplying the review count by about 10^2.1 ≈ 130 times. *R1–R3* are the ro
 | `7_realistic_range.csv`, `8_exchange_rate.csv`, `9_robustness_arms.csv`, `10_logit_models.csv` | the rest |
 | `fig_01 … fig_08` | A-A positions, P1–P5 curves and bars, forest plots of all tests |
 | `00_summary.csv`, `verdicts.csv` | the Summary and Verdicts tabs as CSV |
-| **`results_workbook.xlsx`** | **one Excel file**: Summary, Verdicts, Results (one row per trial, in plain words) and Runs, formatted like the Sheet. Make it with **Results → Download results (.xlsx)** in the Studio, or `python -m ewom_lab report` (fallback: `python -m ewom_lab.studio.report`) |
+| **`results_workbook.xlsx`** | **one Excel file**: Summary, Verdicts, Results (one row per trial, in plain words) and Runs, formatted like the Sheet. Make it with **Results → Download results (.xlsx)** in the Studio, or `python -m review_lab report` (fallback: `python -m review_lab.studio.report`) |
 
 ## Troubleshooting
 

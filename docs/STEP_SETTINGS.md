@@ -12,11 +12,11 @@ the A-A gate (384) first, then *All primary blocks*.
 - **Pilot size** is typed in the Run tab box **Trials per condition** (next to *Pilot*), never in the Settings tab.
   The box remembers the last value, so after the smoke test (5) type **20** again.
 - **Settings tab (Google Sheet):** the only value you ever change is `experiment_name`, and only in step 0
-  (`trial_run`, then back to `ewom_v3`). After each change press **Sync from Sheet** in the Studio (Data pill).
+  (`trial_run`, then back to `study_v1`). After each change press **Sync from Sheet** in the Studio (Data pill).
   **Never touch** `global_seed` (20261121), `prompt_ids` (`main`), `interface` (`text`), `reasoning_depth` (`low`),
   `parse_retries` (1), `lean_repeats` (2), `pilot_per_cell` (20), `push_results` (TRUE), `sesoi_pp`, `sesoi_logit`,
   `sesoi_P1a`, `sesoi_P1b`, `sesoi_P3a`, `api_token`. Any Settings, Blocks, Scenarios, Hotels, ReviewBank or Reviewers edit
-  after `ewom_v3` has results makes the Studio refuse the main run, and after a pilot it moves the pilot to
+  after `study_v1` has results makes the Studio refuse the main run, and after a pilot it moves the pilot to
   `runs/_old_pilots/` and starts the pilot again. The `sesoi_*` margins only affect the analysis, but the guard still
   counts them, so settle them with Prof. Jha **before step 1**.
 - **Blocks tab:** leave every block `enabled = TRUE`; choose the scope in the Run tab instead.
@@ -33,13 +33,13 @@ the A-A gate (384) first, then *All primary blocks*.
   Labels: `AA (A-A gate)`, `P1a (+ A-A control)`, `all primary blocks`, `all enabled blocks`.
 - After every step: Results tab → choose **Pilot data** (pilot steps) or **Main run** → **Analyse all results**.
 
-Model names: `ollama-qwen2.5-7b`, `ollama-llama3.1-8b`, `ollama-gemma3-12b`, `no-ai-test`.
+Model names: `ollama-qwen2.5-3b`, `ollama-llama3.2-3b`, `ollama-gemma3-4b`, `no-ai-test`.
 
 ## Step 0a. Setup (once per laptop)
 
 | Setting | Value |
 |---|---|
-| Code | `git rev-parse --short HEAD` the same on every laptop; `python -m pytest ewom_lab` all pass |
+| Code | `git rev-parse --short HEAD` the same on every laptop; `python -m pytest review_lab` all pass |
 | Data pill | Web app link + `api_token` → **Save and test** → green "Apps Script version 5 (current)" → owner only: **Push starter data to Sheet** → **Sync from Sheet** |
 | Top bar | `Google Sheet · snapshot <code>` (green); the same code on every laptop |
 | Models tab | press **Test** on each model this laptop will run → "Works (…s)". With the real model, a "Not working: no option_number found" now and then: press Test again |
@@ -58,22 +58,22 @@ Model names: `ollama-qwen2.5-7b`, `ollama-llama3.1-8b`, `ollama-gemma3-12b`, `no
 | Expected job line | `finished · all enabled blocks · model no-ai-test · 8160 of 8160 trials · <f> not usable · 8160 rows sent to the Sheet · about 25 s` (a slow laptop: a few minutes) |
 | Then | Results → **Main run** → **Analyse all results** |
 | Pass | Summary's top line "Overall: gate PASSED for 1 of 1 model(s); primary: 9 supported, …" (P1b and P4b may read Inconclusive); AA = PASS; Effect in the planted direction for P1a, P2a, P2b, P3b, P3c, P5a, P5b |
-| Afterwards | Settings tab: `experiment_name` = **`ewom_v3`** → **Sync from Sheet** → header "experiment: ewom_v3" and the new snapshot code in the top bar. Do not skip this, or pilots go to `trial_run_pilot` |
+| Afterwards | Settings tab: `experiment_name` = **`study_v1`** → **Sync from Sheet** → header "experiment: study_v1" and the new snapshot code in the top bar. Do not skip this, or pilots go to `trial_run_pilot` |
 
-## Step 1. Smoke test (qwen2.5 7B, all primary hypotheses in one run)
+## Step 1. Smoke test (qwen2.5 3B, all primary hypotheses in one run)
 
 | Setting | Value |
 |---|---|
-| Settings tab | nothing to change (`experiment_name` = `ewom_v3`) |
-| Models | tick **`ollama-qwen2.5-7b` only**; untick llama, gemma, `no-ai-test` |
+| Settings tab | nothing to change (`experiment_name` = `study_v1`) |
+| Models | tick **`ollama-qwen2.5-3b` only**; untick llama, gemma, `no-ai-test` |
 | Sidebar | any item, e.g. P1a |
 | What to run | **All primary blocks** |
 | How much | **Pilot**, Trials per condition = **5** |
 | Interface / Reasoning | Text / JSON (main), Low (defaults, unchanged) |
-| Expected before Run | "This run: 170 trials × 1 model(s) = 170 AI calls in 7 block(s), saved in experiment ewom_v3_pilot (pilots are kept apart from the main run). Rough time: 35 min" |
-| Expected job line | `finished · all primary blocks · model ollama-qwen2.5-7b · 170 of 170 trials · <f> not usable · 170 rows sent to the Sheet · … · <s> s per call` |
+| Expected before Run | "This run: 170 trials × 1 model(s) = 170 AI calls in 7 block(s), saved in experiment study_v1_pilot (pilots are kept apart from the main run). Rough time: 35 min" |
+| Expected job line | `finished · all primary blocks · model ollama-qwen2.5-3b · 170 of 170 trials · <f> not usable · 170 rows sent to the Sheet · … · <s> s per call` |
 | Then | Results → **Pilot data** → **Analyse all results** |
-| Pass | `<f>` close to 0; the Pilot Summary has a "Pilot (descriptive only)" row for AA and all 11 primary tests (none "Not run yet"); `runs/ewom_v3/` does not exist yet; note the s per call |
+| Pass | `<f>` close to 0; the Pilot Summary has a "Pilot (descriptive only)" row for AA and all 11 primary tests (none "Not run yet"); `runs/study_v1/` does not exist yet; note the s per call |
 
 Same result, six clicks (if you prefer to look at one hypothesis at a time): **This hypothesis + Pilot 5** for
 P1a, P2a, P3c, P3a, P4a, P5a in this order. Each covers its partner (P1b, P2b, P3b, P4b, P5b).
@@ -99,7 +99,7 @@ P1a, P2a, P3c, P3a, P4a, P5a in this order. Each covers its partner (P1b, P2b, P
 | How much | **Pilot**, Trials per condition = **20** (type it again after the smoke test) |
 | Interface / Reasoning | Text / JSON (main), Low (defaults, unchanged) |
 | Expected before Run | "This run: 20 trials × 1 model(s)"; for qwen also "5 of 20 trials already done: press Run to continue where it stopped" |
-| Expected job line | qwen: `finished · AA (A-A gate) · model ollama-qwen2.5-7b · 15 of 15 trials (+5 already done earlier, skipped) · …`; llama and gemma: `20 of 20 trials` |
+| Expected job line | qwen: `finished · AA (A-A gate) · model ollama-qwen2.5-3b · 15 of 15 trials (+5 already done earlier, skipped) · …`; llama and gemma: `20 of 20 trials` |
 | Then | Results → **Pilot data** → **Analyse all results** |
 | Pass | no parse-failure warning; AA verdict "Pilot (descriptive only)", with a note that it would currently read PASS or FAIL; no position above 60%; the model does not always pick the same option |
 
@@ -107,7 +107,7 @@ P1a, P2a, P3c, P3a, P4a, P5a in this order. Each covers its partner (P1b, P2b, P
 
 The A-A pilot of step 2 is the timing pilot: read **s per call** at the end of each model's job line (one model per
 run, so it is that model's figure). It includes the model's loading time, so press **Test** first (step 0a). For the
-exact figure, use the median `latency_s` per model in `runs/ewom_v3_pilot/export/trials.csv` after step 4.
+exact figure, use the median `latency_s` per model in `runs/study_v1_pilot/export/trials.csv` after step 4.
 Hours per model for the main run ≈ 3,360 × 1.03 × s ÷ 3,600 ≈ **0.96 × s per call** (docs/RUN_TIMES.md, section 4).
 No settings change.
 
@@ -124,7 +124,7 @@ No settings change.
 | Expected before Run | "This run: 680 trials × 1 model(s) … Rough time: 2.3 h (qwen at 12 s)"; qwen: "185 of 680 trials already done"; llama/gemma: "20 of 680" |
 | Expected job line | qwen: `495 of 495 trials (+185 already done earlier, skipped)`; llama and gemma: `660 of 660 trials (+20 already done earlier, skipped)` |
 | Then | Results → **Pilot data** → **Analyse all results** |
-| Pass | not usable under 5% in every cell (`runs/ewom_v3_pilot/analysis/1_failure_rates.csv`); every verdict "Pilot (descriptive only)"; Figures shows 8 charts; largest first-attempt `input_tokens` well under `num_ctx` |
+| Pass | not usable under 5% in every cell (`runs/study_v1_pilot/analysis/1_failure_rates.csv`); every verdict "Pilot (descriptive only)"; Figures shows 8 charts; largest first-attempt `input_tokens` well under `num_ctx` |
 | Decide now (before the lock) | `num_ctx` (16384 → 8192 only if the largest first-attempt `input_tokens` is under about 7,500) and `json_mode` in the model YAMLs; which laptop runs which model |
 
 ## Step 5. Main run (per model; tick one model only)
@@ -139,8 +139,8 @@ No settings change.
 | What to run | **This hypothesis** |
 | How much | **Full plan** (confirm the pop-up) |
 | Interface / Reasoning | Text / JSON (main), Low (defaults, unchanged) |
-| Expected before Run | "This run: 384 trials × 1 model(s) … saved in experiment ewom_v3. Rough time: 79 min" (qwen at 12 s) |
-| Expected job line | `finished · AA (A-A gate) · model ollama-qwen2.5-7b · 384 of 384 trials · <f> not usable · 384 rows sent to the Sheet · …` |
+| Expected before Run | "This run: 384 trials × 1 model(s) … saved in experiment study_v1. Rough time: 79 min" (qwen at 12 s) |
+| Expected job line | `finished · AA (A-A gate) · model ollama-qwen2.5-3b · 384 of 384 trials · <f> not usable · 384 rows sent to the Sheet · …` |
 | Then | Results → **Main run** → **Analyse all results** |
 | Pass | AA row reads **PASS** for this model (not "Pilot"). FAIL: stop and look at the position shares before spending the other 2,976 trials |
 

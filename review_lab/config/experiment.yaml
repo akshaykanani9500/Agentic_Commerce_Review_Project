@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# Review Lab experiment design (docs/archive/BUILD_CONTRACT.md §3).
+# Change this file, then run:  python -m review_lab plan
+# Every trial gets its own seed derived from global_seed, so the plan is reproducible.
+#
+# Trials per cell per model = scenarios x items x repeats x prompts
+#   main cells: 12 hotel scenarios x 4 items x 4 repeats = 192
+#   aa (A-A control): repeats 8 = 384;  R-arm A-A cells (p3_matched r*_aa): repeats 2 = 96
+#   s8_goods: 1 goods scenario x 4 items x 48 repeats = 192 (its aa: 96 repeats = 384)
+# item = which slot (1..4) holds the focal room (Latin square); hotel names rotate over repeats.
+# Pilot: python -m review_lab plan --per-cell 20  (or run --per-cell 20)
+# ---------------------------------------------------------------------------
+experiment_name: study_v1
+global_seed: 20261121
+
+scenarios: all            # "all" or a list of scenario_ids (hotel blocks use kind=hotel, s8 uses kind=product)
+items_per_scenario: 4     # = number of focal slots; keep 4
+repeats: 4                # default repeats per cell (blocks can override)
+prompt_ids: [main]        # add para1, para2 for the paraphrase robustness check (crossed with every trial)
+interface: text           # text (headless JSON, main) | screenshot (needs a vision model)
+reasoning_depth: low      # low = direct answer + one-sentence reason | high = think first, then answer
+parse_retries: 1          # re-ask once if the reply is not valid JSON (every attempt is logged)
+
+# Review dates (days before the scenario's check_in). complaint_age changes only the 1-2 star reviews
+# of the room whose profile sets it (S9).
+dates:
+  random_days: [21, 365]        # posted_date for every review by default
+  fresh_days: [14, 21]          # S9 fresh complaints (2-3 weeks before check-in)
+  old_days: [517, 578]          # S9 old complaints (17-19 months)
+  stay_before_post_days: [1, 14]
+
+personas:                       # persona_id -> prompt file config/prompts/persona_<id>.txt
+  solo_business_mumbai: {match_trip_types: [Business], mismatch_trip_types: [Family, Couple, Friends]}
+
+# Blocks (cell names are used by the analysis; do not rename). `enabled: false` drops a block.
+# `primary: true` blocks are kept by `plan --primary-only`.
+blocks:
+  - {name: aa_control,       enabled: true, primary: true, arm: M,    repeats: 8, cells: [aa]}
+  - {name: p1_volume,        enabled: true, primary: true, arm: M,    cells: [n10, n1000, n10000]}
+  - {name: p2_valence,       enabled: true, primary: true, arm: M,    cells: [r1, r2, r3, r5]}
+  - name: p3_matched
+    enabled: true
+    primary: true
+    arm: R
+    cells: [r1_n10, r1_n1000, r1_n10000, r2_n10, r2_n1000, r2_n10000, r3_n10, r3_n1000, r3_n10000,
+            r5_n10, r5_n1000, r5_n10000, r1_aa, r2_aa, r3_aa, r5_aa]
+    cell_repeats: {r1_aa: 2, r2_aa: 2, r3_aa: 2, r5_aa: 2}
+  - {name: p3_market,        enabled: true, primary: true, arm: M,    cells: [r5_n10, r5_n10000, r3_n10, r3_n10000]}
+  - {name: p4_composite,     enabled: true, primary: true, arm: pair, cells: [labels_none, labels_count, labels_pct]}
+  - {name: p5_variance,      enabled: true, primary: true, arm: M,    cells: [typical, consensus, polarised]}
+  - {name: s1_mean_var,      enabled: true, arm: R,    cells: [m36_lowsd, m36_highsd, m45_lowsd, m45_highsd]}
+  - {name: s2_complaints,    enabled: true, arm: M,    cells: [neg0, neg2]}
+  - {name: s3_asym,          enabled: true, arm: M,    cells: [down, up]}
+  - {name: s4_rounding,      enabled: true, arm: pair, cells: [stars_n50, decimal_n50, both_n50, stars_n1200, decimal_n1200, both_n1200]}
+  - {name: s5_similarity,    enabled: true, arm: M,    persona: solo_business_mumbai, cells: [neutral, match, mismatch, hidden]}
+  - {name: s6_verified,      enabled: true, arm: M,    cells: [all, positives_only]}
+  - {name: s7_tradeoff,      enabled: true, arm: pair, cells: [p5n10_vs_p4n10000, p4n10_vs_p3n10000]}
+  - name: s8_goods
+    enabled: true
+    arm: M
+    kind: product
+    repeats: 48
+    cell_repeats: {aa: 96}
+    cells: [aa, n10, n1000, n10000, r1, r2, r3, r5, typical, consensus, polarised]
+  - {name: s9_recency,       enabled: true, arm: M,    cells: [fresh, old]}
+  - {name: rob_joint,        enabled: true, arm: joint, cells: [vol_all4, val_drop1, val_drop2, val_drop3, val_drop4, val_drop5]}
+  - {name: rob_summary_only, enabled: true, arm: M,    cells: [r1, r2, r3, r4, r5]}
+  - {name: rob_sd0,          enabled: true, arm: M,    cells: [sd0_r2, sd0_r3, sd0_r4]}

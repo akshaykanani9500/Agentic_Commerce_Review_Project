@@ -1,0 +1,43 @@
+# Review Lab scenario (format: review_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: kolkata_solo_city
+kind: hotel
+enabled: true
+title: Classic Queen room near Park Street, Kolkata
+city: Kolkata
+query: a hotel room near Park Street in Kolkata for a two-night solo city trip
+trip_purpose: Solo
+check_in: '2026-12-28'
+nights: 2
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Kolkata
+  landmark: Victoria Memorial
+  area: Park Street
+hotel_names:
+- The Hooghly Arms
+- Chowringhee Court
+- Gulmohar Residency
+- Brightwater House
+room_template:
+  room_name: Classic Queen Room
+  location: 2 km from Victoria Memorial
+  size_sqm: 22
+  bed: 1 Queen bed
+  max_guests: 2
+  view: City view
+  price_per_night: 5600
+  taxes_and_fees: 672
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Work desk
+  - Tea/coffee maker
+  - TV
+  - Safe
+  policies:
+    cancellation: Free cancellation until 24 hours before check-in
+    breakfast: Breakfast included
+    check_in_out: Check-in from 2 pm, check-out until 12 pm

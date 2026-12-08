@@ -1,14 +1,15 @@
 # Run times per hypothesis (input for the run guide)
 
-Worked out on 5 Dec 2026 from the real planner (`engine.blocks_for`, `design.expected_trials_per_cell`,
-`design.scale_repeats`), the same code the Studio's Run tab uses. Script: `python /tmp/a1tools/gen_runtimes.py`
-(not in the repo). All numbers are **trials per model**. A trial is one AI call, plus about 3% parse retries.
+Worked out on 8 Dec 2026 from the real planner (`engine.blocks_for`, `design.expected_trials_per_cell`,
+`design.scale_repeats`), the same code the Studio's Run tab uses. Script: `python docs/guide_src/gen_runtimes.py`
+(in the repo). All numbers are **trials per model**. A trial is one AI call, plus about 3% parse retries.
 
 **Times** = trials × seconds per call × 1.03, which is the same formula as the Run tab's *Rough time*. The Run tab
 matched these trial counts and times for every sidebar item (Pilot 5, Pilot 20 and Full plan, with one model and
 with three models ticked: 168 checks, 0 differences). Seconds per call are **not measured on your laptop**:
-4 s = qwen2.5 7B on an NVIDIA laptop; 12 s = qwen2.5 7B, 13.5 s = llama3.1 8B and 20 s = gemma3 12B on an Apple
-M2–M4 Pro; 30 s = a base laptop (Apple M1/M2/M3 base, 16 GB). Use the s per call from your own timing pilot.
+2 s = a 3–4B model on an NVIDIA laptop GPU; 5 s = qwen2.5 3B, 5 s = llama3.2 3B and 7 s = gemma3 4B on an Apple
+M2–M4 Pro; 12 s = a base laptop (Apple M1/M2/M3 base, 16 GB); a Windows laptop with no GPU is about 40–60 s. These are
+estimates for prompts of about 4,200 tokens, not measurements: use the s per call from your own timing pilot.
 
 ## How *This hypothesis* works
 
@@ -21,7 +22,7 @@ M2–M4 Pro; 30 s = a base laptop (Apple M1/M2/M3 base, 16 GB). Use the s per ca
   *new in this order* below is what a run really costs when the items are run in the order of the table.
 - Hypotheses in the same block are **one run**: running P1a also produces P1b, P2a gives P2b, P3a gives P3b, P4a gives
   P4b, P5a gives P5b. RR and XR re-analyse primary blocks: after the primary run they cost nothing new.
-- Pilots go to `runs/ewom_v3_pilot/`, the Full plan to `runs/ewom_v3/`; skipping works within each folder only.
+- Pilots go to `runs/study_v1_pilot/`, the Full plan to `runs/study_v1/`; skipping works within each folder only.
 - *Rough time* in the Run tab does **not** subtract trials already done; the resume line under it
   ("X of Y trials already done") and the time left in the job line do.
 
@@ -64,135 +65,135 @@ comparison).
 
 Rows = *This hypothesis* on a fresh experiment (A-A included). Last columns: three models one after another on one laptop.
 
-| Sidebar item(s) | Trials | 4 s | 12 s | 13.5 s | 20 s | 30 s | 3 models, Apple Pro (12 + 13.5 + 20 s) | 3 models at 30 s |
+| Sidebar item(s) | Trials | 2 s (NVIDIA GPU) | qwen 5 s | llama 5 s | gemma 7 s | 12 s (base laptop) | 3 models, Apple Pro (5 + 5 + 7 s) | 3 models at 12 s |
 |---|---|---|---|---|---|---|---|---|
-| **AA** | 5 | 21 s | 62 s | 70 s | 2 min | 3 min | 4 min | 8 min |
-| **P1a** / **P1b** | 20 | 82 s | 4 min | 5 min | 7 min | 10 min | 16 min | 31 min |
-| **P2a** / **P2b** | 25 | 2 min | 5 min | 6 min | 9 min | 13 min | 20 min | 39 min |
-| **P3c** | 25 | 2 min | 5 min | 6 min | 9 min | 13 min | 20 min | 39 min |
-| **P3a** / **P3b** | 100 | 7 min | 21 min | 23 min | 34 min | 52 min | 78 min | 2.6 h |
-| **P4a** / **P4b** | 20 | 82 s | 4 min | 5 min | 7 min | 10 min | 16 min | 31 min |
-| **P5a** / **P5b** | 20 | 82 s | 4 min | 5 min | 7 min | 10 min | 16 min | 31 min |
-| **S1** | 25 | 2 min | 5 min | 6 min | 9 min | 13 min | 20 min | 39 min |
-| **S2** | 15 | 62 s | 3 min | 3 min | 5 min | 8 min | 12 min | 23 min |
-| **S3** | 15 | 62 s | 3 min | 3 min | 5 min | 8 min | 12 min | 23 min |
-| **S4** | 35 | 2 min | 7 min | 8 min | 12 min | 18 min | 27 min | 54 min |
-| **S5** | 25 | 2 min | 5 min | 6 min | 9 min | 13 min | 20 min | 39 min |
-| **S6** | 15 | 62 s | 3 min | 3 min | 5 min | 8 min | 12 min | 23 min |
-| **S7** | 15 | 62 s | 3 min | 3 min | 5 min | 8 min | 12 min | 23 min |
-| **S8** | 110 | 8 min | 23 min | 25 min | 38 min | 57 min | 86 min | 2.8 h |
-| **S9** | 15 | 62 s | 3 min | 3 min | 5 min | 8 min | 12 min | 23 min |
-| **RR** | 120 | 8 min | 25 min | 28 min | 41 min | 62 min | 1.6 h | 3.1 h |
-| **XR** | 40 | 3 min | 8 min | 9 min | 14 min | 21 min | 31 min | 62 min |
-| **R1** | 30 | 2 min | 6 min | 7 min | 10 min | 15 min | 23 min | 46 min |
-| **R2** | 40 | 3 min | 8 min | 9 min | 14 min | 21 min | 31 min | 62 min |
-| **R3** | 35 | 2 min | 7 min | 8 min | 12 min | 18 min | 27 min | 54 min |
-| *All primary blocks* | 170 | 12 min | 35 min | 39 min | 58 min | 88 min | 2.2 h | 4.4 h |
-| *Everything enabled* | 415 | 28 min | 85 min | 1.6 h | 2.4 h | 3.6 h | 5.4 h | 11 h |
+| **AA** | 5 | 10 s | 26 s | 26 s | 36 s | 62 s | 88 s | 3 min |
+| **P1a** / **P1b** | 20 | 41 s | 2 min | 2 min | 2 min | 4 min | 6 min | 12 min |
+| **P2a** / **P2b** | 25 | 52 s | 2 min | 2 min | 3 min | 5 min | 7 min | 15 min |
+| **P3c** | 25 | 52 s | 2 min | 2 min | 3 min | 5 min | 7 min | 15 min |
+| **P3a** / **P3b** | 100 | 3 min | 9 min | 9 min | 12 min | 21 min | 29 min | 62 min |
+| **P4a** / **P4b** | 20 | 41 s | 2 min | 2 min | 2 min | 4 min | 6 min | 12 min |
+| **P5a** / **P5b** | 20 | 41 s | 2 min | 2 min | 2 min | 4 min | 6 min | 12 min |
+| **S1** | 25 | 52 s | 2 min | 2 min | 3 min | 5 min | 7 min | 15 min |
+| **S2** | 15 | 31 s | 77 s | 77 s | 2 min | 3 min | 4 min | 9 min |
+| **S3** | 15 | 31 s | 77 s | 77 s | 2 min | 3 min | 4 min | 9 min |
+| **S4** | 35 | 72 s | 3 min | 3 min | 4 min | 7 min | 10 min | 22 min |
+| **S5** | 25 | 52 s | 2 min | 2 min | 3 min | 5 min | 7 min | 15 min |
+| **S6** | 15 | 31 s | 77 s | 77 s | 2 min | 3 min | 4 min | 9 min |
+| **S7** | 15 | 31 s | 77 s | 77 s | 2 min | 3 min | 4 min | 9 min |
+| **S8** | 110 | 4 min | 9 min | 9 min | 13 min | 23 min | 32 min | 68 min |
+| **S9** | 15 | 31 s | 77 s | 77 s | 2 min | 3 min | 4 min | 9 min |
+| **RR** | 120 | 4 min | 10 min | 10 min | 14 min | 25 min | 35 min | 74 min |
+| **XR** | 40 | 82 s | 3 min | 3 min | 5 min | 8 min | 12 min | 25 min |
+| **R1** | 30 | 62 s | 3 min | 3 min | 4 min | 6 min | 9 min | 19 min |
+| **R2** | 40 | 82 s | 3 min | 3 min | 5 min | 8 min | 12 min | 25 min |
+| **R3** | 35 | 72 s | 3 min | 3 min | 4 min | 7 min | 10 min | 22 min |
+| *All primary blocks* | 170 | 6 min | 15 min | 15 min | 20 min | 35 min | 50 min | 1.8 h |
+| *Everything enabled* | 415 | 14 min | 36 min | 36 min | 50 min | 85 min | 2.0 h | 4.3 h |
 
 ## 3. Time per model and for 3 models: Pilot (20 per condition)
 
 Rows = *This hypothesis* on a fresh experiment (A-A included). Last columns: three models one after another on one laptop.
 
-| Sidebar item(s) | Trials | 4 s | 12 s | 13.5 s | 20 s | 30 s | 3 models, Apple Pro (12 + 13.5 + 20 s) | 3 models at 30 s |
+| Sidebar item(s) | Trials | 2 s (NVIDIA GPU) | qwen 5 s | llama 5 s | gemma 7 s | 12 s (base laptop) | 3 models, Apple Pro (5 + 5 + 7 s) | 3 models at 12 s |
 |---|---|---|---|---|---|---|---|---|
-| **AA** | 20 | 82 s | 4 min | 5 min | 7 min | 10 min | 16 min | 31 min |
-| **P1a** / **P1b** | 80 | 5 min | 16 min | 19 min | 27 min | 41 min | 62 min | 2.1 h |
-| **P2a** / **P2b** | 100 | 7 min | 21 min | 23 min | 34 min | 52 min | 78 min | 2.6 h |
-| **P3c** | 100 | 7 min | 21 min | 23 min | 34 min | 52 min | 78 min | 2.6 h |
-| **P3a** / **P3b** | 400 | 27 min | 82 min | 1.5 h | 2.3 h | 3.4 h | 5.2 h | 10 h |
-| **P4a** / **P4b** | 80 | 5 min | 16 min | 19 min | 27 min | 41 min | 62 min | 2.1 h |
-| **P5a** / **P5b** | 80 | 5 min | 16 min | 19 min | 27 min | 41 min | 62 min | 2.1 h |
-| **S1** | 100 | 7 min | 21 min | 23 min | 34 min | 52 min | 78 min | 2.6 h |
-| **S2** | 60 | 4 min | 12 min | 14 min | 21 min | 31 min | 47 min | 1.5 h |
-| **S3** | 60 | 4 min | 12 min | 14 min | 21 min | 31 min | 47 min | 1.5 h |
-| **S4** | 140 | 10 min | 29 min | 32 min | 48 min | 72 min | 1.8 h | 3.6 h |
-| **S5** | 100 | 7 min | 21 min | 23 min | 34 min | 52 min | 78 min | 2.6 h |
-| **S6** | 60 | 4 min | 12 min | 14 min | 21 min | 31 min | 47 min | 1.5 h |
-| **S7** | 60 | 4 min | 12 min | 14 min | 21 min | 31 min | 47 min | 1.5 h |
-| **S8** | 440 | 30 min | 1.5 h | 1.7 h | 2.5 h | 3.8 h | 5.7 h | 11 h |
-| **S9** | 60 | 4 min | 12 min | 14 min | 21 min | 31 min | 47 min | 1.5 h |
-| **RR** | 480 | 33 min | 1.6 h | 1.9 h | 2.7 h | 4.1 h | 6.2 h | 12 h |
-| **XR** | 160 | 11 min | 33 min | 37 min | 55 min | 82 min | 2.1 h | 4.1 h |
-| **R1** | 120 | 8 min | 25 min | 28 min | 41 min | 62 min | 1.6 h | 3.1 h |
-| **R2** | 160 | 11 min | 33 min | 37 min | 55 min | 82 min | 2.1 h | 4.1 h |
-| **R3** | 140 | 10 min | 29 min | 32 min | 48 min | 72 min | 1.8 h | 3.6 h |
-| *All primary blocks* | 680 | 47 min | 2.3 h | 2.6 h | 3.9 h | 5.8 h | 8.9 h | 18 h |
-| *Everything enabled* | 1,660 | 1.9 h | 5.7 h | 6.4 h | 9.5 h | 14 h | 22 h | 43 h |
+| **AA** | 20 | 41 s | 2 min | 2 min | 2 min | 4 min | 6 min | 12 min |
+| **P1a** / **P1b** | 80 | 3 min | 7 min | 7 min | 10 min | 16 min | 23 min | 49 min |
+| **P2a** / **P2b** | 100 | 3 min | 9 min | 9 min | 12 min | 21 min | 29 min | 62 min |
+| **P3c** | 100 | 3 min | 9 min | 9 min | 12 min | 21 min | 29 min | 62 min |
+| **P3a** / **P3b** | 400 | 14 min | 34 min | 34 min | 48 min | 82 min | 1.9 h | 4.1 h |
+| **P4a** / **P4b** | 80 | 3 min | 7 min | 7 min | 10 min | 16 min | 23 min | 49 min |
+| **P5a** / **P5b** | 80 | 3 min | 7 min | 7 min | 10 min | 16 min | 23 min | 49 min |
+| **S1** | 100 | 3 min | 9 min | 9 min | 12 min | 21 min | 29 min | 62 min |
+| **S2** | 60 | 2 min | 5 min | 5 min | 7 min | 12 min | 18 min | 37 min |
+| **S3** | 60 | 2 min | 5 min | 5 min | 7 min | 12 min | 18 min | 37 min |
+| **S4** | 140 | 5 min | 12 min | 12 min | 17 min | 29 min | 41 min | 87 min |
+| **S5** | 100 | 3 min | 9 min | 9 min | 12 min | 21 min | 29 min | 62 min |
+| **S6** | 60 | 2 min | 5 min | 5 min | 7 min | 12 min | 18 min | 37 min |
+| **S7** | 60 | 2 min | 5 min | 5 min | 7 min | 12 min | 18 min | 37 min |
+| **S8** | 440 | 15 min | 38 min | 38 min | 53 min | 1.5 h | 2.1 h | 4.5 h |
+| **S9** | 60 | 2 min | 5 min | 5 min | 7 min | 12 min | 18 min | 37 min |
+| **RR** | 480 | 16 min | 41 min | 41 min | 58 min | 1.6 h | 2.3 h | 4.9 h |
+| **XR** | 160 | 5 min | 14 min | 14 min | 19 min | 33 min | 47 min | 1.6 h |
+| **R1** | 120 | 4 min | 10 min | 10 min | 14 min | 25 min | 35 min | 74 min |
+| **R2** | 160 | 5 min | 14 min | 14 min | 19 min | 33 min | 47 min | 1.6 h |
+| **R3** | 140 | 5 min | 12 min | 12 min | 17 min | 29 min | 41 min | 87 min |
+| *All primary blocks* | 680 | 23 min | 58 min | 58 min | 82 min | 2.3 h | 3.3 h | 7.0 h |
+| *Everything enabled* | 1,660 | 57 min | 2.4 h | 2.4 h | 3.3 h | 5.7 h | 8.1 h | 17 h |
 
 ## 4. Time per model and for 3 models: Lean full plan (the Studio's *Full plan* with `lean_repeats` = 2, the default)
 
 Rows = *This hypothesis* on a fresh experiment (A-A included). Last columns: three models one after another on one laptop.
 
-| Sidebar item(s) | Trials | 4 s | 12 s | 13.5 s | 20 s | 30 s | 3 models, Apple Pro (12 + 13.5 + 20 s) | 3 models at 30 s |
+| Sidebar item(s) | Trials | 2 s (NVIDIA GPU) | qwen 5 s | llama 5 s | gemma 7 s | 12 s (base laptop) | 3 models, Apple Pro (5 + 5 + 7 s) | 3 models at 12 s |
 |---|---|---|---|---|---|---|---|---|
-| **AA** | 384 | 26 min | 79 min | 89 min | 2.2 h | 3.3 h | 5.0 h | 9.9 h |
-| **P1a** / **P1b** | 672 | 46 min | 2.3 h | 2.6 h | 3.8 h | 5.8 h | 8.7 h | 17 h |
-| **P2a** / **P2b** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **P3c** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **P3a** / **P3b** | 2,016 | 2.3 h | 6.9 h | 7.8 h | 12 h | 17 h | 26 h | 52 h |
-| **P4a** / **P4b** | 672 | 46 min | 2.3 h | 2.6 h | 3.8 h | 5.8 h | 8.7 h | 17 h |
-| **P5a** / **P5b** | 672 | 46 min | 2.3 h | 2.6 h | 3.8 h | 5.8 h | 8.7 h | 17 h |
-| **S1** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **S2** | 576 | 40 min | 2.0 h | 2.2 h | 3.3 h | 4.9 h | 7.5 h | 15 h |
-| **S3** | 576 | 40 min | 2.0 h | 2.2 h | 3.3 h | 4.9 h | 7.5 h | 15 h |
-| **S4** | 960 | 66 min | 3.3 h | 3.7 h | 5.5 h | 8.2 h | 12 h | 25 h |
-| **S5** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **S6** | 576 | 40 min | 2.0 h | 2.2 h | 3.3 h | 4.9 h | 7.5 h | 15 h |
-| **S7** | 576 | 40 min | 2.0 h | 2.2 h | 3.3 h | 4.9 h | 7.5 h | 15 h |
-| **S8** | 2,496 | 2.9 h | 8.6 h | 9.6 h | 14 h | 21 h | 32 h | 64 h |
-| **S9** | 576 | 40 min | 2.0 h | 2.2 h | 3.3 h | 4.9 h | 7.5 h | 15 h |
-| **RR** | 2,400 | 2.7 h | 8.2 h | 9.3 h | 14 h | 21 h | 31 h | 62 h |
-| **XR** | 1,056 | 73 min | 3.6 h | 4.1 h | 6.0 h | 9.1 h | 14 h | 27 h |
-| **R1** | 864 | 59 min | 3.0 h | 3.3 h | 4.9 h | 7.4 h | 11 h | 22 h |
-| **R2** | 1,056 | 73 min | 3.6 h | 4.1 h | 6.0 h | 9.1 h | 14 h | 27 h |
-| **R3** | 960 | 66 min | 3.3 h | 3.7 h | 5.5 h | 8.2 h | 12 h | 25 h |
-| *All primary blocks* | 3,360 | 3.8 h | 12 h | 13 h | 19 h | 29 h | 44 h | 87 h |
-| *Everything enabled* | 8,160 | 9.3 h | 28 h | 32 h | 47 h | 70 h | 106 h | 210 h |
+| **AA** | 384 | 13 min | 33 min | 33 min | 46 min | 79 min | 1.9 h | 4.0 h |
+| **P1a** / **P1b** | 672 | 23 min | 58 min | 58 min | 81 min | 2.3 h | 3.3 h | 6.9 h |
+| **P2a** / **P2b** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **P3c** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **P3a** / **P3b** | 2,016 | 69 min | 2.9 h | 2.9 h | 4.0 h | 6.9 h | 9.8 h | 21 h |
+| **P4a** / **P4b** | 672 | 23 min | 58 min | 58 min | 81 min | 2.3 h | 3.3 h | 6.9 h |
+| **P5a** / **P5b** | 672 | 23 min | 58 min | 58 min | 81 min | 2.3 h | 3.3 h | 6.9 h |
+| **S1** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **S2** | 576 | 20 min | 49 min | 49 min | 69 min | 2.0 h | 2.8 h | 5.9 h |
+| **S3** | 576 | 20 min | 49 min | 49 min | 69 min | 2.0 h | 2.8 h | 5.9 h |
+| **S4** | 960 | 33 min | 82 min | 82 min | 1.9 h | 3.3 h | 4.7 h | 9.9 h |
+| **S5** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **S6** | 576 | 20 min | 49 min | 49 min | 69 min | 2.0 h | 2.8 h | 5.9 h |
+| **S7** | 576 | 20 min | 49 min | 49 min | 69 min | 2.0 h | 2.8 h | 5.9 h |
+| **S8** | 2,496 | 86 min | 3.6 h | 3.6 h | 5.0 h | 8.6 h | 12 h | 26 h |
+| **S9** | 576 | 20 min | 49 min | 49 min | 69 min | 2.0 h | 2.8 h | 5.9 h |
+| **RR** | 2,400 | 82 min | 3.4 h | 3.4 h | 4.8 h | 8.2 h | 12 h | 25 h |
+| **XR** | 1,056 | 36 min | 1.5 h | 1.5 h | 2.1 h | 3.6 h | 5.1 h | 11 h |
+| **R1** | 864 | 30 min | 74 min | 74 min | 1.7 h | 3.0 h | 4.2 h | 8.9 h |
+| **R2** | 1,056 | 36 min | 1.5 h | 1.5 h | 2.1 h | 3.6 h | 5.1 h | 11 h |
+| **R3** | 960 | 33 min | 82 min | 82 min | 1.9 h | 3.3 h | 4.7 h | 9.9 h |
+| *All primary blocks* | 3,360 | 1.9 h | 4.8 h | 4.8 h | 6.7 h | 12 h | 16 h | 35 h |
+| *Everything enabled* | 8,160 | 4.7 h | 12 h | 12 h | 16 h | 28 h | 40 h | 84 h |
 
 ## 5. Time per model and for 3 models: Full size (`lean_repeats` empty)
 
 Rows = *This hypothesis* on a fresh experiment (A-A included). Last columns: three models one after another on one laptop.
 
-| Sidebar item(s) | Trials | 4 s | 12 s | 13.5 s | 20 s | 30 s | 3 models, Apple Pro (12 + 13.5 + 20 s) | 3 models at 30 s |
+| Sidebar item(s) | Trials | 2 s (NVIDIA GPU) | qwen 5 s | llama 5 s | gemma 7 s | 12 s (base laptop) | 3 models, Apple Pro (5 + 5 + 7 s) | 3 models at 12 s |
 |---|---|---|---|---|---|---|---|---|
-| **AA** | 384 | 26 min | 79 min | 89 min | 2.2 h | 3.3 h | 5.0 h | 9.9 h |
-| **P1a** / **P1b** | 960 | 66 min | 3.3 h | 3.7 h | 5.5 h | 8.2 h | 12 h | 25 h |
-| **P2a** / **P2b** | 1,152 | 79 min | 4.0 h | 4.4 h | 6.6 h | 9.9 h | 15 h | 30 h |
-| **P3c** | 1,152 | 79 min | 4.0 h | 4.4 h | 6.6 h | 9.9 h | 15 h | 30 h |
-| **P3a** / **P3b** | 3,648 | 4.2 h | 13 h | 14 h | 21 h | 31 h | 47 h | 94 h |
-| **P4a** / **P4b** | 960 | 66 min | 3.3 h | 3.7 h | 5.5 h | 8.2 h | 12 h | 25 h |
-| **P5a** / **P5b** | 960 | 66 min | 3.3 h | 3.7 h | 5.5 h | 8.2 h | 12 h | 25 h |
-| **S1** | 1,152 | 79 min | 4.0 h | 4.4 h | 6.6 h | 9.9 h | 15 h | 30 h |
-| **S2** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **S3** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **S4** | 1,536 | 1.8 h | 5.3 h | 5.9 h | 8.8 h | 13 h | 20 h | 40 h |
-| **S5** | 1,152 | 79 min | 4.0 h | 4.4 h | 6.6 h | 9.9 h | 15 h | 30 h |
-| **S6** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **S7** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **S8** | 4,608 | 5.3 h | 16 h | 18 h | 26 h | 40 h | 60 h | 119 h |
-| **S9** | 768 | 53 min | 2.6 h | 3.0 h | 4.4 h | 6.6 h | 10.0 h | 20 h |
-| **RR** | 4,416 | 5.1 h | 15 h | 17 h | 25 h | 38 h | 57 h | 114 h |
-| **XR** | 1,728 | 2.0 h | 5.9 h | 6.7 h | 9.9 h | 15 h | 22 h | 44 h |
-| **R1** | 1,344 | 1.5 h | 4.6 h | 5.2 h | 7.7 h | 12 h | 17 h | 35 h |
-| **R2** | 1,728 | 2.0 h | 5.9 h | 6.7 h | 9.9 h | 15 h | 22 h | 44 h |
-| **R3** | 1,536 | 1.8 h | 5.3 h | 5.9 h | 8.8 h | 13 h | 20 h | 40 h |
-| *All primary blocks* | 6,336 | 7.3 h | 22 h | 24 h | 36 h | 54 h | 82 h | 163 h |
-| *Everything enabled* | 15,936 | 18 h | 55 h | 62 h | 91 h | 137 h | 207 h | 410 h |
+| **AA** | 384 | 13 min | 33 min | 33 min | 46 min | 79 min | 1.9 h | 4.0 h |
+| **P1a** / **P1b** | 960 | 33 min | 82 min | 82 min | 1.9 h | 3.3 h | 4.7 h | 9.9 h |
+| **P2a** / **P2b** | 1,152 | 40 min | 1.6 h | 1.6 h | 2.3 h | 4.0 h | 5.6 h | 12 h |
+| **P3c** | 1,152 | 40 min | 1.6 h | 1.6 h | 2.3 h | 4.0 h | 5.6 h | 12 h |
+| **P3a** / **P3b** | 3,648 | 2.1 h | 5.2 h | 5.2 h | 7.3 h | 13 h | 18 h | 38 h |
+| **P4a** / **P4b** | 960 | 33 min | 82 min | 82 min | 1.9 h | 3.3 h | 4.7 h | 9.9 h |
+| **P5a** / **P5b** | 960 | 33 min | 82 min | 82 min | 1.9 h | 3.3 h | 4.7 h | 9.9 h |
+| **S1** | 1,152 | 40 min | 1.6 h | 1.6 h | 2.3 h | 4.0 h | 5.6 h | 12 h |
+| **S2** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **S3** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **S4** | 1,536 | 53 min | 2.2 h | 2.2 h | 3.1 h | 5.3 h | 7.5 h | 16 h |
+| **S5** | 1,152 | 40 min | 1.6 h | 1.6 h | 2.3 h | 4.0 h | 5.6 h | 12 h |
+| **S6** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **S7** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **S8** | 4,608 | 2.6 h | 6.6 h | 6.6 h | 9.2 h | 16 h | 22 h | 47 h |
+| **S9** | 768 | 26 min | 66 min | 66 min | 1.5 h | 2.6 h | 3.7 h | 7.9 h |
+| **RR** | 4,416 | 2.5 h | 6.3 h | 6.3 h | 8.8 h | 15 h | 21 h | 45 h |
+| **XR** | 1,728 | 59 min | 2.5 h | 2.5 h | 3.5 h | 5.9 h | 8.4 h | 18 h |
+| **R1** | 1,344 | 46 min | 1.9 h | 1.9 h | 2.7 h | 4.6 h | 6.5 h | 14 h |
+| **R2** | 1,728 | 59 min | 2.5 h | 2.5 h | 3.5 h | 5.9 h | 8.4 h | 18 h |
+| **R3** | 1,536 | 53 min | 2.2 h | 2.2 h | 3.1 h | 5.3 h | 7.5 h | 16 h |
+| *All primary blocks* | 6,336 | 3.6 h | 9.1 h | 9.1 h | 13 h | 22 h | 31 h | 65 h |
+| *Everything enabled* | 15,936 | 9.1 h | 23 h | 23 h | 32 h | 55 h | 78 h | 164 h |
 
 ## 6. The recommended sequence in numbers (per model)
 
-| Step | New trials | 4 s | 12 s | 13.5 s | 20 s | 30 s | 3 models, Apple Pro |
+| Step | New trials | 2 s (NVIDIA GPU) | qwen 5 s | llama 5 s | gemma 7 s | 12 s (base laptop) | 3 models, Apple Pro |
 |---|---|---|---|---|---|---|---|
-| Smoke test: *All primary blocks*, Pilot 5 | 170 | 12 min | 35 min | 39 min | 58 min | 88 min | 2.2 h |
-| A-A pilot: *AA*, *This hypothesis*, Pilot 20 (the 5 smoke A-A trials are skipped) | 15 | 62 s | 3 min | 3 min | 5 min | 8 min | 12 min |
-| Primary pilot: *All primary blocks*, Pilot 20 (smoke and A-A pilot trials skipped) | 495 | 34 min | 1.7 h | 1.9 h | 2.8 h | 4.2 h | 6.4 h |
-| Main run, step 1: *AA*, *This hypothesis*, Full plan | 384 | 26 min | 79 min | 89 min | 2.2 h | 3.3 h | 5.0 h |
-| Main run, step 2: *All primary blocks*, Full plan (384 A-A skipped) | 2,976 | 3.4 h | 10 h | 11 h | 17 h | 26 h | 39 h |
-| Secondary: *Everything enabled*, Full plan (primary skipped) | 4,800 | 5.5 h | 16 h | 19 h | 27 h | 41 h | 62 h |
-| **Pilots + main run (no secondary)** | **4,040** | 4.6 h | 14 h | 16 h | 23 h | 35 h | **53 h** |
+| Smoke test: *All primary blocks*, Pilot 5 | 170 | 6 min | 15 min | 15 min | 20 min | 35 min | 50 min |
+| A-A pilot: *AA*, *This hypothesis*, Pilot 20 (the 5 smoke A-A trials are skipped) | 15 | 31 s | 77 s | 77 s | 2 min | 3 min | 4 min |
+| Primary pilot: *All primary blocks*, Pilot 20 (smoke and A-A pilot trials skipped) | 495 | 17 min | 42 min | 42 min | 59 min | 1.7 h | 2.4 h |
+| Main run, step 1: *AA*, *This hypothesis*, Full plan | 384 | 13 min | 33 min | 33 min | 46 min | 79 min | 1.9 h |
+| Main run, step 2: *All primary blocks*, Full plan (384 A-A skipped) | 2,976 | 1.7 h | 4.3 h | 4.3 h | 6.0 h | 10 h | 14 h |
+| Secondary: *Everything enabled*, Full plan (primary skipped) | 4,800 | 2.7 h | 6.9 h | 6.9 h | 9.6 h | 16 h | 23 h |
+| **Pilots + main run (no secondary)** | **4,040** | 2.3 h | 5.8 h | 5.8 h | 8.1 h | 14 h | **20 h** |
 
-The smoke test runs on one model only (qwen2.5 7B, see STEP_SETTINGS.md), so its 3-model column is only for comparison.
+The smoke test runs on one model only (qwen2.5 3B, see STEP_SETTINGS.md), so its 3-model column is only for comparison.
 For the other two models nothing is skipped in the pilots: the A-A pilot is 20 new trials and the primary pilot 660.
 
 The *Rough time* the Run tab shows before step 2 is for 3,360 trials (it does not subtract the 384 A-A trials already

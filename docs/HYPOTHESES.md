@@ -1,11 +1,11 @@
 # Hypotheses v3: eWOM metrics and AI booking agents (hotel rooms)
 
 Source: `docs/hypotheses_v3.pdf` (draft for Prof. Abhishek Jha, 19 Nov 2026) and the design review
-`docs/VERIFY2_methods.md`. This file and the Sheet's **Hypotheses** tab are generated from the same list
-(`ewom_lab/sheetdb.py`, `HYPOTHESES`), so they always agree. The analysis is in `ewom_lab/analysis.py`.
+`docs/archive/VERIFY2_methods.md`. This file and the Sheet's **Hypotheses** tab are generated from the same list
+(`review_lab/sheetdb.py`, `HYPOTHESES`), so they always agree. The analysis is in `review_lab/analysis.py`.
 
 > **Changes from the v3 PDF** (please confirm before pre-registration)
-> - **3 models, not 6:** qwen2.5 7B, llama3.1 8B, gemma3 12B through Ollama (PDF: 3 families x 2 sizes, about 7-9B and 30B+).
+> - **3 models, not 6:** qwen2.5 3B, llama3.2 3B, gemma3 4B through Ollama (PDF: 3 families x 2 sizes, about 7-9B and 30B+).
 >   The pooled precision is therefore about +/-4 pp, not the PDF's +/-3-4 pp for 6 models.
 > - **192 trials per cell at full size, not 200** (12 scenarios x 4 focal slots x 4 repeats), and **384 for the A-A cell, not 400**
 >   (repeats 8). The R-arm A-A cells get 96.
@@ -39,7 +39,7 @@ Source: `docs/hypotheses_v3.pdf` (draft for Prof. Abhishek Jha, 19 Nov 2026) and
 - **Equivalence margins (smallest effect that matters)** - *to confirm with Prof. Jha before pre-registration*:
   - **Rule:** a single effect gets +/-5 pp pooled and +/-10 pp per model (about +/-0.26 / +/-0.52 logit at 25%).
     **A difference of two effects** (a curvature or an interaction) **gets about +/-10 pp = 0.52 logit**, converted
-    into the coefficient through the design's own contrast (docs/VERIFY_A_stats.md, section 5).
+    into the coefficient through the design's own contrast (docs/archive/VERIFY_A_stats.md, section 5).
   - **P1a:** +/-2.5 pp per tenfold more reviews pooled, +/-5 per model (under 7.5 pp over 10 -> 10,000; half of the
     ~5 pp per tenfold seen by Baig et al.). **P1b:** +/-0.13 logit pooled, +/-0.26 per model (the steps 10 -> 100 and
     1,000 -> 10,000 differ by < 0.52 logit). **P3a:** +/-0.06 logit per star x tenfold pooled, +/-0.12 per model (the

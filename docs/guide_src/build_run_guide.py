@@ -1,4 +1,4 @@
-"""eWOM Lab: Step-by-step run guide (max 5 pages). Rebuild: python3 build_run_guide.py"""
+"""Review Lab: Step-by-step run guide (max 5 pages). Rebuild: python3 build_run_guide.py"""
 import os
 from reportlab.lib.pagesizes import A4
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, PageBreak)
@@ -65,7 +65,7 @@ def numbered(items, style=small):
 
 S = []
 # ---------------------------------------------------------------- PAGE 1: overview
-S.append(P("eWOM Lab: step-by-step run guide", title))
+S.append(P("Review Lab: step-by-step run guide", title))
 S.append(P("How AI booking agents read review volume, rating and consistency (hotel rooms) · Akshay &amp; Siddhant · "
            "Prof. Abhishek Jha · SPJIMR · December 2026 · repo github.com/akshaykanani9500/Agentic_Commerce_Review_Project", sub))
 S.append(Spacer(1, 5))
@@ -78,7 +78,7 @@ S.append(table([
     ["<b>0 · Setup + no-AI check</b>", "Install, connect the Sheet, run the test agent that has planted preferences",
      "no-ai-test", "8,160 (not AI)", "≈1 h setup + 1 min", "Summary: \"gate PASSED for 1 of 1\", planted effects found"],
     ["<b>1 · Smoke test</b> (V1)", "Every primary hypothesis once, 5 trials per condition: is everything connected?",
-     "qwen2.5 7B only", "170", "≈35 min", "0 (or almost 0) not usable; all 11 primary tests appear as Pilot"],
+     "qwen2.5 3B only", "170", "≈35 min", "0 (or almost 0) not usable; all 11 primary tests appear as Pilot"],
     ["<b>2 · Pilot</b> (V2)", "A-A pilot (also the timing pilot), then all primary hypotheses with 20 per condition",
      "each model, one run at a time", "20 + 660 = 680", "≈2.3–4 h per model", "Under 5% not usable; no option above 60%; speed known; laptops decided"],
     ["<b>Lock</b>", "Agree the plan with Prof. Jha and pre-register it (page 3)", "–", "–", "–", "Filed; nobody edits the Sheet after this"],
@@ -105,7 +105,7 @@ S.append(box(
 S.append(Spacer(1, 4))
 S.append(P("<b>Why this order:</b> no AI before AI (the test agent checks the code for free), small model before big "
            "(qwen 7B shows problems in minutes), pilot before main (pilots are saved in their own folder "
-           f"{M('runs/ewom_v3_pilot')} and never count as results), primary before secondary (P1–P5 are the paper's "
+           f"{M('runs/study_v1_pilot')} and never count as results), primary before secondary (P1–P5 are the paper's "
            "claims).", small))
 
 # ---------------------------------------------------------------- PAGE 2: Round 0
@@ -122,21 +122,21 @@ S.append(numbered([
     M("cd Agentic_Commerce_Review_Project") + "<br/>" +
     M("python -m venv .venv") + "<br/>" +
     M(".venv\\Scripts\\Activate.ps1") + " &nbsp;(Mac: " + M("source .venv/bin/activate") + ") → the prompt shows " + M("(.venv)") + "<br/>" +
-    M("pip install -r ewom_lab/requirements.txt") + "<br/>" +
-    M("python -m pytest ewom_lab -q") + " &nbsp;→ <b>all tests pass</b> (152 passed).",
-    "Download the models (≈18 GB, keep the Ollama app open): " + M("ollama pull qwen2.5:7b") + ", " +
-    M("ollama pull llama3.1:8b") + ", " + M("ollama pull gemma3:12b") + ". Run " + M("ollama list") +
+    M("pip install -r review_lab/requirements.txt") + "<br/>" +
+    M("python -m pytest review_lab -q") + " &nbsp;→ <b>all tests pass</b> (152 passed).",
+    "Download the models (≈18 GB, keep the Ollama app open): " + M("ollama pull qwen2.5:3b") + ", " +
+    M("ollama pull llama3.2:3b") + ", " + M("ollama pull gemma3:4b") + ". Run " + M("ollama list") +
     " and save the ID column for the pre-registration.",
 ]))
 S.append(P("Step 0.2 · Connect the Google Sheet (≈15 min, only the owner, only once)", h3))
 S.append(numbered([
     "Open the Sheet <b>Hotel Review - Agentic Commerce</b> → <b>Extensions → Apps Script</b>. Delete everything in Code.gs, "
-    "paste the repo file " + M("ewom_lab/apps_script/Code.gs") + ", press <b>Save</b>.",
+    "paste the repo file " + M("review_lab/apps_script/Code.gs") + ", press <b>Save</b>.",
     "In the function menu choose <b>setup</b> → <b>Run</b> → allow access (Advanced → Go to … → Allow). The Sheet gets "
     "13 tabs and an <b>api_token</b> in the Settings tab.",
     "<b>Deploy → New deployment → Web app</b>: Execute as <b>Me</b>, Who has access <b>Anyone</b> → Deploy → copy the link "
     "ending in " + M("/exec") + ". Keep the link and token private.",
-    "Start the Studio: " + M("python -m ewom_lab studio") + " → the browser opens http://127.0.0.1:8800. Click the left "
+    "Start the Studio: " + M("python -m review_lab studio") + " → the browser opens http://127.0.0.1:8800. Click the left "
     "pill (Data) → paste link and token → <b>Save and test</b> (green \"Apps Script version 5 (current)\") → <b>Push "
     "starter data to Sheet</b> → <b>Sync from Sheet</b>. The pill turns green: \"Google Sheet · snapshot ……\".",
     "<b>Models</b> tab → press <b>Test</b> on each model → green \"Works\". The first test loads the model (up to a "
@@ -152,7 +152,7 @@ S.append(table([
     ["Results", "<b>Main run</b> → <b>Analyse all results</b> → Summary"],
     ["Pass if", "Top line \"Overall: gate PASSED for 1 of 1 model(s); primary: 9 supported …\" (P1b, P4b may say Inconclusive). "
      "Every hypothesis line after AA ends \"Warning: test agent, not a real model\": that is correct."],
-    ["Then (do not skip)", f"Settings: {M('experiment_name')} back to <b>{M('ewom_v3')}</b> → <b>Sync from Sheet</b> → header shows \"experiment: ewom_v3\". "
+    ["Then (do not skip)", f"Settings: {M('experiment_name')} back to <b>{M('study_v1')}</b> → <b>Sync from Sheet</b> → header shows \"experiment: study_v1\". "
      "Otherwise every later run goes to the wrong folder."],
 ], [30, 144]))
 S.append(Spacer(1, 4))
@@ -167,8 +167,8 @@ S.append(P("All pilot results say <b>Pilot (descriptive only)</b>. They prove th
 S.append(table([
     ["Step", "Models ticked", "Sidebar", "What to run", "How much", "Expect · pass if"],
     ["Round 1 · Smoke test (V1)", "", "", "", "", ""],
-    ["1.1 All primary, tiny", "<b>qwen2.5 7B only</b>", "any", "All primary blocks", "Pilot · <b>5</b>",
-     "\"170 trials × 1 model(s) … ewom_v3_pilot\", ≈35 min. Pass: almost 0 not usable; Pilot Summary lists AA and all 11 "
+    ["1.1 All primary, tiny", "<b>qwen2.5 3B only</b>", "any", "All primary blocks", "Pilot · <b>5</b>",
+     "\"170 trials × 1 model(s) … study_v1_pilot\", ≈35 min. Pass: almost 0 not usable; Pilot Summary lists AA and all 11 "
      "primary tests (none \"Not run yet\")"],
     ["Round 2 · Pilot (V2) · one model per run, on the laptop that will run it", "", "", "", "", ""],
     ["2.1 A-A pilot = timing pilot", "qwen only, then llama only, then gemma only", "<b>AA</b>", "This hypothesis",
@@ -177,7 +177,7 @@ S.append(table([
      "pick the same one"],
     ["2.2 Primary pilot", "one model per run", "any", "All primary blocks", "Pilot · <b>20</b>",
      "qwen: \"495 of 495 trials (+185 already done earlier, skipped)\"; llama, gemma: \"660 of 660 trials (+20 …)\". "
-     f"Pass: under 5% not usable in every cell ({M('1_failure_rates.csv')} in {M('runs/ewom_v3_pilot/analysis')}); "
+     f"Pass: under 5% not usable in every cell ({M('1_failure_rates.csv')} in {M('runs/study_v1_pilot/analysis')}); "
      "Figures show 8 charts"],
 ], [27, 26, 16, 23, 22, 60], band=(1, 3)))
 S.append(Spacer(1, 3))
@@ -187,13 +187,13 @@ S.append(P("<b>Want to see each hypothesis on its own in Round 1?</b> Instead of
 S.append(P("Do you need a second laptop? (decide after step 2.1)", h3))
 S.append(P("For the main run, <b>hours per model ≈ the s per call</b> you wrote down (3,360 trials × 1.03 ÷ 3,600 ≈ 0.96). "
            "Add the three numbers. If the total is more than the time the laptop can run before your deadline "
-           "(about 40–48 h, i.e. two nights and a day), add a laptop and give <b>gemma3 12B</b> (the slowest) its own. "
+           "(about 40–48 h, i.e. two nights and a day), add a laptop and give <b>gemma3 4B</b> (the slowest) its own. "
            "Example: 12 + 13.5 + 20 s → about 44 h on one laptop, or 25 h + 19 h on two. Setup for laptop B: page 5.", small))
 S.append(P("Lock · decide with Prof. Jha, then pre-register (before Round 3)", h2))
 S.append(table([
     ["Decide", "Our default", "Note"],
     ["Plan size", "Lean: 3,360 trials per model (A-A kept at 384)", "Full size is 6,336 (≈2× the time)"],
-    ["Models", "qwen2.5 7B, llama3.1 8B, gemma3 12B", "The PDF said 6; reviewers may ask for one bigger model"],
+    ["Models", "qwen2.5 3B, llama3.2 3B, gemma3 4B", "The PDF said 6; reviewers may ask for one bigger model"],
     ["Smallest effect that matters", "±5 pp pooled / ±10 per model; P1a ±2.5 pp; P1b ±0.13; P3a ±0.06 logit",
      "Must be settled before Round 3: changing them later blocks the main run"],
     ["Rule \"ICC &gt; 0.02 → 300 per cell\"", "In the docs, but not computed by the code", "<b>Your decision:</b> drop it, or define it with Prof. Jha"],
@@ -210,7 +210,7 @@ S.append(P("Round 3 · Main run (V3) · and Round 4 · Secondary", h2))
 S.append(table([
     ["Step", "Models ticked", "Sidebar", "What to run", "How much", "Expect · pass if"],
     ["3.1 A-A gate", "<b>one model</b> (qwen first)", "<b>AA</b>", "This hypothesis", "<b>Full plan</b> (OK)",
-     "\"384 trials … ewom_v3\". Results → <b>Main run</b> → Analyse → AA must read <b>PASS</b> for this model. FAIL: stop and tell us"],
+     "\"384 trials … study_v1\". Results → <b>Main run</b> → Analyse → AA must read <b>PASS</b> for this model. FAIL: stop and tell us"],
     ["3.2 All primary", "the same model", "any", "All primary blocks", "<b>Full plan</b> (OK)",
      "\"384 of 3,360 trials already done\" → job line \"2976 of 2976 trials (+384 already done earlier, skipped)\". "
      "≈10 h for qwen at 12 s (the Rough time, 12 h, also counts the 384 done)"],
@@ -254,7 +254,7 @@ S.append(table([
 # ---------------------------------------------------------------- PAGE 5: second laptop + troubleshooting
 S.append(PageBreak())
 S.append(P("Setting up a second laptop (laptop B)", h2))
-S.append(P("Laptop B runs <b>one model</b> (best: gemma3 12B) in the same experiment. Laptop A keeps the Sheet and does the "
+S.append(P("Laptop B runs <b>one model</b> (best: gemma3 4B) in the same experiment. Laptop A keeps the Sheet and does the "
            "final analysis. Tested: two laptops merged give exactly the same tables and figures as one laptop.", small))
 S.append(numbered([
     "<b>Install</b> Python 3.12+, Git, VS Code and Ollama, as in step 0.1.",
@@ -262,24 +262,24 @@ S.append(numbered([
     ", " + M("cd Agentic_Commerce_Review_Project") + ". On A run " + M("git rev-parse --short HEAD") + "; on B run " +
     M("git checkout &lt;that code&gt;") + ". Both must show the same code.",
     "<b>venv and packages:</b> " + M("python -m venv .venv") + " → activate (" + M(".venv\\Scripts\\Activate.ps1") + " or " +
-    M("source .venv/bin/activate") + ") → " + M("pip install -r ewom_lab/requirements.txt") + " → " +
-    M("python -m pytest ewom_lab -q") + " (all pass).",
-    "<b>Pull only B's model:</b> " + M("ollama pull gemma3:12b") + " → " + M("ollama list") + " (save the ID).",
-    "<b>Connect to the same Sheet:</b> " + M("python -m ewom_lab studio") + " → Data pill → paste <b>the same link and api_token</b> "
+    M("source .venv/bin/activate") + ") → " + M("pip install -r review_lab/requirements.txt") + " → " +
+    M("python -m pytest review_lab -q") + " (all pass).",
+    "<b>Pull only B's model:</b> " + M("ollama pull gemma3:4b") + " → " + M("ollama list") + " (save the ID).",
+    "<b>Connect to the same Sheet:</b> " + M("python -m review_lab studio") + " → Data pill → paste <b>the same link and api_token</b> "
     "as laptop A → <b>Save and test</b> (green version 5) → <b>Sync from Sheet</b>. <b>The snapshot code in the top bar must "
     "be identical to laptop A's.</b> Never run setup(), never deploy again, never press Push starter data on B.",
     "<b>Sleep off, charger in</b> (see below). <b>Models</b> tab: Test gemma, tick <b>only gemma</b>.",
     "<b>Round 2 on B:</b> step 2.1 (A-A pilot, 20) and 2.2 (primary pilot, 20) for gemma (laptop A skips gemma in Round 2). <b>Round 3 on B:</b> steps 3.1 and 3.2.",
-    "<b>Copy back when B has finished:</b> the file " + M("runs/ewom_v3/raw/ollama-gemma3-12b__text__low.jsonl") +
+    "<b>Copy back when B has finished:</b> the file " + M("runs/study_v1/raw/ollama-gemma3-4b__text__low.jsonl") +
     " (zip it; about 5 MB) by USB or Google Drive.",
-    "<b>On laptop A:</b> unzip it into A's " + M("runs/ewom_v3/raw/") + " folder, next to A's own files → Results → "
+    "<b>On laptop A:</b> unzip it into A's " + M("runs/study_v1/raw/") + " folder, next to A's own files → Results → "
     "<b>Main run</b> → <b>Analyse all results</b>. No red warning should appear.",
 ]))
 S.append(Spacer(1, 3))
 S.append(box(
     "<b>Never</b> run the same model on two laptops (same file name, duplicate trials). <b>Never</b> mix routes: every laptop "
     "Syncs from the same Google Sheet (an Excel-file upload gives a different snapshot code). Pilots stay on each laptop; only "
-    f"{M('runs/ewom_v3/raw/')} goes back to A. Copy a raw file only after that laptop has stopped or finished.", warn=True))
+    f"{M('runs/study_v1/raw/')} goes back to A. Copy a raw file only after that laptop has stopped or finished.", warn=True))
 S.append(P("Keep the laptop awake during long runs", h3))
 S.append(P("<b>Windows:</b> Settings → System → Power &amp; battery → Screen and sleep → when plugged in: <i>Never</i>; Control "
            "Panel → Power Options → \"Choose what closing the lid does\" → <i>Do nothing</i> (plugged in); Settings → Windows "
@@ -293,7 +293,7 @@ S.append(table([
     ["\"Stopped after 5 failed calls in a row … Ollama stopped answering\"", "Open the Ollama app (or restart it), press Test on the model, then Run again. Nothing is lost"],
     ["Model Test says \"Not working\"", "Press Test again (first load can time out); check " + M("ollama list") + " shows the model"],
     ["Red \"Apps Script version 4, but this repo expects version 5\"", "Paste the new Code.gs → Deploy → Manage deployments → Edit → New version"],
-    ["Run refused: \"… settings changed since 'ewom_v3' started …\"", "Someone edited the Sheet (Settings, Blocks or data) after results exist. Undo the edit and Sync (the snapshot code returns), or ask before using a new experiment_name"],
+    ["Run refused: \"… settings changed since 'study_v1' started …\"", "Someone edited the Sheet (Settings, Blocks or data) after results exist. Undo the edit and Sync (the snapshot code returns), or ask before using a new experiment_name"],
     ["Rows missing in the Sheet", "Results tab → <b>Send pending rows to the Sheet</b> (results are always safe on the laptop)"],
     ["Red \"Check before trusting these results\"", "Laptops used different code, data or model versions: compare snapshot codes and commits"],
     ["Many \"not usable\" answers", "Note which model; if over 5% after the pilot, tell us before the main run"],
@@ -309,13 +309,13 @@ S.append(P("Checked on 5 Dec 2026 on fresh copies of the repo: 152 automated tes
 def footer(c, d):
     c.saveState(); c.setFont("DV", 7); c.setFillColor(colors.HexColor("#7b8794"))
     c.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {d.page} of 5")
-    c.drawString(18 * mm, 10 * mm, "eWOM Lab · step-by-step run guide")
+    c.drawString(18 * mm, 10 * mm, "Review Lab · step-by-step run guide")
     c.restoreState()
 
 
 here = os.path.dirname(os.path.abspath(__file__))
-out = os.environ.get("RUN_GUIDE_OUT", "/home/claude/agentic_commerce_review_project/docs/eWOM_Lab_Run_Guide.pdf")
+out = os.environ.get("RUN_GUIDE_OUT", "/home/claude/agentic_commerce_review_project/docs/Review_Lab_Run_Guide.pdf")
 doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=13 * mm, bottomMargin=15 * mm,
-                        title="eWOM Lab: step-by-step run guide", author="Akshay & Siddhant")
+                        title="Review Lab: step-by-step run guide", author="Akshay & Siddhant")
 doc.build(S, onFirstPage=footer, onLaterPages=footer)
 print("ok", out)

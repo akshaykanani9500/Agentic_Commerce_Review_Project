@@ -1,4 +1,4 @@
-# eWOM Lab: how AI booking agents read review volume, rating and consistency
+# Review Lab: how AI booking agents read review volume, rating and consistency
 
 This repo is a research test bench. It checks whether an AI booking agent picks a hotel room because of
 **how many reviews** it has (volume), **how good the rating is** (valence), **how many 5-star reviews** it
@@ -9,7 +9,7 @@ Babić Rosario, Sotgiu, De Valck & Bijmolt (2016, *JMR*), tested one at a time a
 > (service version: hotel rooms). The hypotheses are in [docs/HYPOTHESES.md](docs/HYPOTHESES.md) and
 > `docs/hypotheses_v3.pdf`.
 
-**Main run guide: [docs/eWOM_Lab_Run_Guide.pdf](docs/eWOM_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/eWOM_Lab_Where_To_Start.pdf](docs/eWOM_Lab_Where_To_Start.pdf).
+**Main run guide: [docs/Review_Lab_Run_Guide.pdf](docs/Review_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/Review_Lab_Where_To_Start.pdf](docs/Review_Lab_Where_To_Start.pdf).
 
 The earlier version of this project (order, style, summaries, hidden facts) is kept read-only in
 `legacy_reference/`. This study has **no hidden facts and no "best room"**: the 4 rooms are identical except
@@ -17,10 +17,10 @@ for their review signals, and all review texts come from one bank written per st
 
 ---
 
-## Start here: eWOM Lab Studio (website + Google Sheet database)
+## Start here: Review Lab Studio (website + Google Sheet database)
 
 ```bash
-python -m ewom_lab studio          # then open http://127.0.0.1:8800
+python -m review_lab studio          # then open http://127.0.0.1:8800
 ```
 A local control panel for the whole study:
 - **Database:** the Google Sheet **"Hotel Review - Agentic Commerce"** holds the scenarios, hotel names, review
@@ -28,7 +28,7 @@ A local control panel for the whole study:
   snapshot of it. An offline `.xlsx` route works too.
 - **Hypothesis sidebar:** the A-A gate, P1a–P5b (primary), S1–S9 (secondary) and the robustness arms.
 - **What the agent sees:** the hotel page exactly as the agent sees it, what is hidden behind it, and the exact prompt.
-- **Models:** qwen2.5 7B, llama3.1 8B and gemma3 12B through Ollama (free, on your laptop) plus a no-AI test
+- **Models:** qwen2.5 3B, llama3.2 3B and gemma3 4B through Ollama (free, on your laptop) plus a no-AI test
   agent with planted preferences. Each has a **Test** button.
 - **Run:** a pilot (20 trials per condition) or the full plan, for one hypothesis, all primary blocks or everything.
 - **Results:** a Summary (one row per hypothesis, an overall status line, a plain conclusion each), the verdict
@@ -69,12 +69,12 @@ cd Agentic_Commerce_Review_Project
 python -m venv .venv
 # Windows (PowerShell):  .venv\Scripts\Activate.ps1     Mac/Linux:  source .venv/bin/activate
 # (Windows: if scripts are disabled, run once:  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)
-pip install -r ewom_lab/requirements.txt
+pip install -r review_lab/requirements.txt
 
-python -m ewom_lab validate      # check the scenarios, review bank and reviewers
-python -m pytest ewom_lab        # all tests (engine, stimuli, analysis + Studio)
-python -m ewom_lab demo          # whole pipeline with two no-AI agents (about 20 s on our test machine)
-python -m ewom_lab studio        # the control panel at http://127.0.0.1:8800
+python -m review_lab validate      # check the scenarios, review bank and reviewers
+python -m pytest review_lab        # all tests (engine, stimuli, analysis + Studio)
+python -m review_lab demo          # whole pipeline with two no-AI agents (about 20 s on our test machine)
+python -m review_lab studio        # the control panel at http://127.0.0.1:8800
 ```
 
 ## Commands
@@ -83,14 +83,14 @@ python -m ewom_lab studio        # the control panel at http://127.0.0.1:8800
 |---|---|
 | `validate` | Checks the stimulus files (scenarios, review bank per star level, reviewers) |
 | `checks` | Manipulation checks: histogram sums, means, SDs, shown means, text lengths, pairing |
-| `plan [--primary-only] [--per-cell N]` | Builds `runs/<experiment>/plan.jsonl` from `ewom_lab/config/experiment.yaml` (or the synced Sheet) and prints the call budget |
+| `plan [--primary-only] [--per-cell N]` | Builds `runs/<experiment>/plan.jsonl` from `review_lab/config/experiment.yaml` (or the synced Sheet) and prints the call budget |
 | `serve` | Only the agent-facing booking site at http://127.0.0.1:8765 (use `studio` for everything else), including `/preview?scenario=…&block=…&cell=…` |
 | `models`, `hello --model X` | List the model configs; check that a model returns valid JSON |
 | `run --models A B [--per-cell 20] [--blocks p1_volume …]` | Runs trials. Safe to stop and restart: finished trials are skipped |
 | `export` | Raw logs → `runs/<exp>/export/trials.csv` and `long.csv` |
 | `analyze` | All tests, tables and figures → `runs/<exp>/analysis/` |
 | `verdicts` | Plain-English verdicts → `runs/<exp>/analysis/verdicts.csv` |
-| `report` | One Excel file with Summary, Verdicts, Results and Runs → `runs/<exp>/analysis/results_workbook.xlsx` (same as the Studio's *Download results (.xlsx)*; fallback: `python -m ewom_lab.studio.report`) |
+| `report` | One Excel file with Summary, Verdicts, Results and Runs → `runs/<exp>/analysis/results_workbook.xlsx` (same as the Studio's *Download results (.xlsx)*; fallback: `python -m review_lab.studio.report`) |
 | `studio` | The control panel (Sheet, preview, models, run, results) |
 | `make-db` | The starter workbook (.xlsx) with every Sheet tab filled from the repo |
 | `sync [--xlsx file]` | Pull the Sheet (or an .xlsx copy) into a local snapshot |
@@ -108,19 +108,19 @@ python -m ewom_lab studio        # the control panel at http://127.0.0.1:8800
 - **Equivalence:** TOST with the smallest effect that matters set to **±5 pp pooled and ±10 pp per model** for a
   single effect; a difference of two effects (a curvature or an interaction) gets about ±10 pp ≈ 0.52 logit. So
   **P1a ±2.5 pp per tenfold (±5 per model), P1b ±0.13 logit (±0.26), P3a ±0.06 logit (±0.12)**, editable in the
-  Settings tab and **to confirm with Prof. Jha before pre-registration** (docs/VERIFY_A_stats.md, section 5).
+  Settings tab and **to confirm with Prof. Jha before pre-registration** (docs/archive/VERIFY_A_stats.md, section 5).
   Every test ends as **Effect / No meaningful effect / Real but negligible / Inconclusive** (Lakens' 2 × 2).
 - **Also:** do the models differ (model × treatment Wald test), the 3–5 star "realistic range" re-analysis, and
   the **exchange rate** (how many reviews one extra star is worth, with a delta-method CI).
 - The analysis code is tested on simulated data from the no-AI agent's planted preferences: it recovers
-  every planted sign (`ewom_lab/tests/test_analysis_studio.py`).
+  every planted sign (`review_lab/tests/test_analysis_studio.py`).
 
 ## Call budget and runtime (read this before the main run)
 
 ### Recommended plan (lean): primary blocks only, half the repeats, A-A at full size
 
 ```bash
-python -m ewom_lab plan --primary-only --repeats 2
+python -m review_lab plan --primary-only --repeats 2
 ```
 This gives **3,360 trials per model**: 96 per condition (48 in the four R-arm A-A cells), and the A-A gate kept at
 **384** (`--repeats 2` does not shrink `aa_control`; with fewer A-A trials the ±5 pp gate fails too often by chance).
@@ -135,12 +135,12 @@ lean plan: per-model nulls will mostly read "Inconclusive". Decide the plan befo
 | Primary only, full size (192 per cell) | 6,336 | 19,008 |
 | Full plan (primary + S1–S9 + robustness) | 15,936 | 47,808 |
 
-### Runtime by laptop type (estimates from docs/VERIFY_A_stats.md, section 6)
+### Runtime by laptop type (estimates from docs/archive/VERIFY_A_stats.md, section 6)
 
 Each prompt is about 4,200 tokens by a character count (likely 4,500–5,300 real tokens); reading the prompt is
 about 85% of each call. Seconds per call (Ollama, Q4 models), **not measured on your laptop**:
 
-| Laptop | qwen2.5 7B | llama3.1 8B | gemma3 12B |
+| Laptop | qwen2.5 3B | llama3.2 3B | gemma3 4B |
 |---|---|---|---|
 | Apple M1/M2/M3 base, 16 GB | ~27 s | ~30 s | ~46 s |
 | Apple M2–M4 Pro | ~12 s | ~13.5 s | ~20 s |
@@ -162,11 +162,11 @@ Hours per model, models one after another on one laptop (+3% parse retries):
 | | CPU only | 220 | 250 | 440 | **about 38 days: not practical** |
 
 **Be honest about the laptop.** A Windows laptop **without an NVIDIA GPU** (CPU only) is **not practical** for
-these models: even the recommended plan would take weeks there, and gemma3 12B can fill 16 GB of RAM. Use a Mac
+these models: even the recommended plan would take weeks there, and gemma3 4B can fill 16 GB of RAM. Use a Mac
 or a laptop with an NVIDIA GPU, keep to the recommended lean plan, or **split the models across laptops**.
 
 **Split the models across laptops.** The plan is the same on every computer, so give each laptop its own model
-(e.g. qwen2.5 7B on one, llama3.1 8B on another, gemma3 12B on the fastest). Three Apple-Pro laptops in parallel
+(e.g. qwen2.5 3B on one, llama3.2 3B on another, gemma3 4B on the fastest). Three Apple-Pro laptops in parallel
 finish the recommended plan in about 1.5 days. Two models on one laptop do not run faster, so never split one model
 over two laptops. Before analysing, copy every laptop's `runs/<experiment>/raw/*.jsonl` into one
 `runs/<experiment>/raw/` folder (the file names differ per model), then press *Analyse all results*.
@@ -177,13 +177,13 @@ files do not match. Step by step for laptop B: [docs/SEQUENCE_AND_SECOND_LAPTOP.
 **A short timing pilot on your own laptop decides the real numbers.** Run the pilot (20 per condition, 680 trials
 per model), read the seconds per call and the time left in the Studio's Run tab, and rescale the tables above.
 Also check the pilot's `input_tokens` (it adds up all attempts, so look at trials with `attempts` = 1): if the largest is under about 7,500, you can lower `num_ctx` from 16384 to
-8192 in the model YAMLs, which saves memory (helpful for gemma3 12B on 16 GB). The no-AI test agent needs no model:
+8192 in the model YAMLs, which saves memory (helpful for gemma3 4B on 16 GB). The no-AI test agent needs no model:
 the whole 15,936-trial plan took about 40 s on our 2-core test machine.
 
 ## Folder layout
 
 ```
-ewom_lab/
+review_lab/
   stimuli/          scenarios/*.yaml (12 hotels + 1 kettle), review_bank*.yaml, reviewers.yaml, SCHEMA.md
   config/           experiment.yaml (blocks and cells), models/*.yaml, prompts/*.txt
   site/             the mock booking website the agents see
@@ -193,7 +193,7 @@ ewom_lab/
   sheetdb.py        Google Sheet <-> repo YAML, snapshots, Results/Verdicts/Runs rows
   apps_script/Code.gs   paste into the Sheet (Extensions -> Apps Script); run setup() once
   studio/           the Studio website
-  tests/            python -m pytest ewom_lab
+  tests/            python -m pytest review_lab
 docs/               hypotheses, build contract, design review
 legacy_reference/   the previous study (read-only)
 runs/               all outputs (git-ignored; back them up to Drive yourself)

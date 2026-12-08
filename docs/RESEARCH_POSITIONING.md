@@ -1,7 +1,7 @@
 # Research positioning: our hotel-review agent audit vs Kaiser & Schulze (2026)
 
 Agent R, 21 Nov 2026. For Akshay, Siddhant and Prof. Abhishek Jha. Inputs: `docs/hypotheses_v3.pdf`,
-`docs/HYPOTHESES.md`, `docs/SPEC_v3.md`, `docs/VERIFY_A_stats.md` (power sections), and the two uploaded PDFs.
+`docs/HYPOTHESES.md`, `docs/archive/SPEC_v3.md`, `docs/archive/VERIFY_A_stats.md` (power sections), and the two uploaded PDFs.
 Page numbers: "p. 7xx" is the Marketing Science article. "App. p. xx" is the online appendix.
 
 **Short verdict.** Our study is narrower and deeper than theirs, and it is causal where theirs is not. That claim
@@ -78,8 +78,8 @@ differ) and F (future research).
    they say began after their data window (p. 713). So we do not explain *their* conversion numbers directly.
    Both studies sit on one funnel: what the AI recommends or chooses (us), then what happens on the site after
    the click (them).
-2. **Different models.** ChatGPT sends more than 90% of their LLM traffic (p. 701). We test qwen2.5 7B,
-   llama3.1 8B and gemma3 12B (`HYPOTHESES.md`). So "how agents choose" really means "how small open-weight
+2. **Different models.** ChatGPT sends more than 90% of their LLM traffic (p. 701). We test qwen2.5 3B,
+   llama3.2 3B and gemma3 4B (`HYPOTHESES.md`). So "how agents choose" really means "how small open-weight
    agents choose". This is the biggest gap in our external validity (see section 5).
 3. **Their call for research is indirect.** They do ask for granular, in-depth work and for research on what
    drives LLM exposure and on brand prominence. They do not ask for review-signal experiments by name. The fair
@@ -265,8 +265,8 @@ when machines read the reviews.
   against traditional channels? *Marketing Science* 45(4): 699-715, and Online Appendices A-F (uploaded files).
 - Babić Rosario, A., Sotgiu, F., De Valck, K. & Bijmolt, T. (2016). The effect of electronic word of mouth on
   sales. *JMR* 53(3) (project file).
-- Project docs: `docs/hypotheses_v3.pdf`, `docs/HYPOTHESES.md`, `docs/SPEC_v3.md`, `docs/VERIFY_A_stats.md`;
-  scenario prices from `ewom_lab/stimuli/scenarios/*.yaml`.
+- Project docs: `docs/hypotheses_v3.pdf`, `docs/HYPOTHESES.md`, `docs/archive/SPEC_v3.md`, `docs/archive/VERIFY_A_stats.md`;
+  scenario prices from `review_lab/stimuli/scenarios/*.yaml`.
 - PIB, Ministry of Consumer Affairs (21 Nov 2022), launch of IS 19000:2022 framework on fake and deceptive
   online reviews: https://pib.gov.in/PressReleasePage.aspx?PRID=1877733
 - CCPA Guidelines for Prevention of Misleading Advertisements and Endorsements, 2022 (summary):
@@ -290,7 +290,7 @@ I checked every claim about our code and design against the repo at commit `69ee
 Kaiser & Schulze page numbers or the legal and web sources.
 
 **True as written.**
-- The models are qwen2.5 7B, llama3.1 8B and gemma3 12B (`ewom_lab/config/models/`). The PDF did promise
+- The models are qwen2.5 3B, llama3.2 3B and gemma3 4B (`review_lab/config/models/`). The PDF did promise
   "3 families × 2 sizes (about 7–9B and 30B+)" (`docs/hypotheses_v3.pdf`).
 - Every hotel cell has a 25% null and 48 clusters (12 scenarios × 4 focal slots). `MIN_CLUSTERS = 12`
   (`analysis.py`). The A-A gate stays at 384 trials in both plans. The primary BH family has 11 tests.
@@ -308,7 +308,7 @@ Kaiser & Schulze page numbers or the legal and web sources.
   per cell costs 6 cells × 96 = +576 trials per model.
 - S3 "down" shows [1,1,0,3,3], i.e. two low-star reviews, the same count as S2 `neg2` [0,2,0,2,4]. S6 is
   two-sided. S9's benchmark is "Baig: recency alone +1.6 pp".
-- The 27-32B estimate holds: lean is 3,360 trials, gemma3 12B takes about 19 h on an M-Pro, so twice that is
+- The 27-32B estimate holds: lean is 3,360 trials, gemma3 4B takes about 19 h on an M-Pro, so twice that is
   about 40 h.
 
 **Needs a small correction.**

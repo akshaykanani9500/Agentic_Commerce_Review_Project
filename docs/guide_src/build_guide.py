@@ -78,7 +78,7 @@ def shot(fname, caption, w=150):
 
 
 S = []
-S.append(P("eWOM Lab: where to start, and in what order", title))
+S.append(P("Review Lab: where to start, and in what order", title))
 S.append(P("Step-by-step run guide for the AI booking-agent study: review volume, rating and consistency (hotel rooms). "
            "Akshay &amp; Siddhant · Prof. Abhishek Jha · SPJIMR · November 2026 · repo: github.com/akshaykanani9500/"
            "Agentic_Commerce_Review_Project", sub))
@@ -86,7 +86,7 @@ S.append(Spacer(1, 6))
 S.append(boxed(
     "<b>Short answer.</b> Check the instrument before you measure anything. (1) Set up once: code, Sheet, Ollama. "
     "(2) Run the <b>no-AI test agent</b> (about 1 minute): it has planted preferences, so the analysis must find them. "
-    "(3) Pilot the <b>A-A gate</b> with the <b>smallest model first</b> (qwen2.5 7B, then llama3.1 8B, then gemma3 12B). "
+    "(3) Pilot the <b>A-A gate</b> with the <b>smallest model first</b> (qwen2.5 3B, then llama3.2 3B, then gemma3 4B). "
     "(4) Do a <b>timing pilot</b> and a <b>primary pilot</b> to learn how long the real run takes and that replies parse. "
     "(5) <b>Lock the plan</b> with Prof. Jha (pre-registration). (6) Run <b>All primary blocks</b> (lean plan, 3,360 trials "
     "per model), one model at a time or one model per laptop. (7) Read the <b>Summary</b> tab first: its last column, "
@@ -99,8 +99,8 @@ S.append(table([
     ["0", "Install and connect", "Code, venv, Google Sheet (Apps Script), Ollama + 3 models", "–", "≈1 h"],
     ["Phase A · Is the instrument working? (pilots, not conclusions)", "", "", "", ""],
     ["1", "No-AI test agent", "Does the pipeline find effects we planted on purpose?", "8,160 (no AI)", "≈1 min"],
-    ["2", "A-A pilot: qwen2.5 7B", "Smallest model first: do 4 identical rooms get about 25% each? Do replies parse?", "20", "minutes"],
-    ["3", "A-A pilot: llama3.1 8B, then gemma3 12B", "Same check for the bigger models", "20 each", "minutes"],
+    ["2", "A-A pilot: qwen2.5 3B", "Smallest model first: do 4 identical rooms get about 25% each? Do replies parse?", "20", "minutes"],
+    ["3", "A-A pilot: llama3.2 3B, then gemma3 4B", "Same check for the bigger models", "20 each", "minutes"],
     ["4", "Timing pilot", "How many seconds per answer on THIS laptop?", "20", "minutes"],
     ["5", "Primary pilot", "All primary blocks run, parse failures under 5% in every cell", "680", "hours"],
     ["Phase B · Lock the plan (pre-registration)", "", "", "", ""],
@@ -120,8 +120,8 @@ S.append(P(
     "The \"instrument\" is each AI model plus our website, prompt and analysis. If the analysis cannot find an effect we "
     "planted, or if a model cannot even split 4 identical rooms evenly, then a result like \"10,000 reviews beat 10\" means "
     "nothing. So the order follows four rules: <b>no AI before AI</b> (the test agent checks the code for free); "
-    "<b>small model before big</b> (qwen2.5 7B is fastest, so problems show up in minutes, not hours); <b>pilot before "
-    "full</b> (pilots are saved apart, in <font face='DVM'>ewom_v3_pilot</font>, and never count as results); "
+    "<b>small model before big</b> (qwen2.5 3B is fastest, so problems show up in minutes, not hours); <b>pilot before "
+    "full</b> (pilots are saved apart, in <font face='DVM'>study_v1_pilot</font>, and never count as results); "
     "<b>primary before secondary</b> (P1–P5 are the paper's claims; S1–S9 add detail)."))
 
 S.append(PageBreak())
@@ -133,16 +133,16 @@ S.append(step("Step 0a · Get the code", "10 minutes", [
     ("Commands", "<font face='DVM'>git clone https://github.com/akshaykanani9500/Agentic_Commerce_Review_Project.git<br/>"
      "cd Agentic_Commerce_Review_Project<br/>python -m venv .venv<br/>"
      ".venv\\Scripts\\Activate.ps1 &nbsp;&nbsp;(Mac: source .venv/bin/activate)<br/>"
-     "pip install -r ewom_lab/requirements.txt<br/>python -m pytest ewom_lab -q &nbsp;&nbsp;&nbsp;→ 142 passed</font>"),
-    ("Pass if", "All tests pass. Then <font face='DVM'>python -m ewom_lab demo</font> finishes in about a minute."),
+     "pip install -r review_lab/requirements.txt<br/>python -m pytest review_lab -q &nbsp;&nbsp;&nbsp;→ 142 passed</font>"),
+    ("Pass if", "All tests pass. Then <font face='DVM'>python -m review_lab demo</font> finishes in about a minute."),
 ]))
 S.append(step("Step 0b · Connect the Google Sheet (database)", "15 minutes, once", [
     ("Where", "Sheet <b>\"Hotel Review - Agentic Commerce\"</b> → <b>Extensions → Apps Script</b>."),
-    ("How", "1. Delete what is in Code.gs; paste the repo file <font face='DVM'>ewom_lab/apps_script/Code.gs</font>; Save. "
+    ("How", "1. Delete what is in Code.gs; paste the repo file <font face='DVM'>review_lab/apps_script/Code.gs</font>; Save. "
      "2. Choose <b>setup</b> in the function menu → <b>Run</b> → allow access (Advanced → Go to … → Allow). The Sheet gets "
      "13 tabs and an <b>api_token</b> in Settings. 3. <b>Deploy → New deployment → Web app</b>, Execute as <b>Me</b>, "
      "access <b>Anyone</b>; copy the link ending in <font face='DVM'>/exec</font>."),
-    ("In the Studio", "<font face='DVM'>python -m ewom_lab studio</font> → http://127.0.0.1:8800 → click the left pill → paste "
+    ("In the Studio", "<font face='DVM'>python -m review_lab studio</font> → http://127.0.0.1:8800 → click the left pill → paste "
      "link and token → <b>Save and test</b> (green: \"Apps Script version 5 (current)\") → <b>Push starter data to Sheet</b> "
      "→ <b>Sync from Sheet</b>. The pill turns green: \"Google Sheet · snapshot …\"."),
     ("Keep safe", "The link + token give access to the whole Sheet: never post them in a group chat or on GitHub."),
@@ -151,8 +151,8 @@ S.append(shot(_os.path.join(_HERE, "02_blur.png"), "The data-source dialog after
               "Next: Push starter data, then Sync.", 128))
 S.append(step("Step 0c · Install the models", "20–40 minutes (downloads)", [
     ("Ollama", "Install from ollama.com and keep the app open while running. Then in a terminal: "
-     "<font face='DVM'>ollama pull qwen2.5:7b</font> (4.7 GB), <font face='DVM'>ollama pull llama3.1:8b</font> (4.9 GB), "
-     "<font face='DVM'>ollama pull gemma3:12b</font> (8 GB, needs 16 GB RAM)."),
+     "<font face='DVM'>ollama pull qwen2.5:3b</font> (4.7 GB), <font face='DVM'>ollama pull llama3.2:3b</font> (4.9 GB), "
+     "<font face='DVM'>ollama pull gemma3:4b</font> (8 GB, needs 16 GB RAM)."),
     ("Check", "Studio → <b>Models</b> tab → <b>Test</b> on each. Green \"Works\" = it returned a valid answer. The first test "
      "loads the model and can take a minute; if it fails once, press Test again."),
 ]))
@@ -171,15 +171,15 @@ S.append(step("Step 1 · Pipeline check with the no-AI test agent", "about 1 min
     ("Pass if", "Summary top line: <i>\"Overall: gate PASSED for 1 of 1 model(s); primary: 9 supported, 0 not supported, "
      "2 inconclusive\"</i>. AA = PASS; P1a, P2a, P2b, P3a, P3b, P3c, P4a, P5a, P5b = <b>Effect</b> (P5a negative); P1b and "
      "P4b may be Inconclusive. Every hypothesis line after AA ends \"Warning: test agent, not a real model\" — that is correct."),
-    ("Then", "Set <font face='DVM'>experiment_name</font> back to <font face='DVM'>ewom_v3</font> and Sync."),
+    ("Then", "Set <font face='DVM'>experiment_name</font> back to <font face='DVM'>study_v1</font> and Sync."),
     ("If it fails", "Stop. Send Claude a screenshot of the Summary and the Run log."),
 ]))
 S.append(shot("09_results_summary_pipeline_check.png", "What a passed pipeline check looks like: Overall line on top, "
               "verdict chips, and the Conclusion column.", 138))
-S.append(step("Step 2 · A-A gate pilot with the smallest model (qwen2.5 7B)", "minutes", [
+S.append(step("Step 2 · A-A gate pilot with the smallest model (qwen2.5 3B)", "minutes", [
     ("Why", "4 identical rooms (4.0★, 100 reviews). A healthy model picks each about 25% of the time and returns valid "
      "JSON. A model that always picks option 1 has a position bias that would swamp everything."),
-    ("How", "Models: untick no-ai-test, tick <b>ollama-qwen2.5-7b</b>. Sidebar <b>AA</b>. Run: <b>This hypothesis</b>, "
+    ("How", "Models: untick no-ai-test, tick <b>ollama-qwen2.5-3b</b>. Sidebar <b>AA</b>. Run: <b>This hypothesis</b>, "
      "<b>Pilot</b>, Trials per condition <b>20</b> → Run. Results: <b>Pilot data</b> → Analyse."),
     ("Pass if", "Job line \"20 of 20 trials · 0 not usable\" (or very few); share roughly 10–40%; no position far above "
      "40%. The pilot line may say \"it would currently read FAIL\" with only 20 trials: that is expected. The gate is "
@@ -187,9 +187,9 @@ S.append(step("Step 2 · A-A gate pilot with the smallest model (qwen2.5 7B)", "
     ("If it fails", "Many \"not usable\": raise <font face='DVM'>parse_retries</font> (Settings) or check Ollama is open. "
      "One position over 60%: tell Claude before going on."),
 ]))
-S.append(step("Step 3 · Same A-A pilot for llama3.1 8B, then gemma3 12B", "minutes each", [
+S.append(step("Step 3 · Same A-A pilot for llama3.2 3B, then gemma3 4B", "minutes each", [
     ("How", "Tick the next model and repeat Step 2 (finished trials of earlier models are skipped automatically). "
-     "gemma3 12B is the slowest and the most memory-hungry: close other apps."),
+     "gemma3 4B is the slowest and the most memory-hungry: close other apps."),
     ("Keep", "Only models that pass go on. If gemma3 is far too slow on this laptop, run it on a faster laptop (Phase C)."),
 ]))
 S.append(shot("10_run_tab_aa_pilot.png", "Run tab set for the A-A pilot: This hypothesis · Pilot · 20 per condition. "
@@ -203,7 +203,7 @@ S.append(step("Step 4 · Timing pilot (decides your real schedule)", "minutes pe
 S.append(step("Step 5 · Primary pilot (all P1–P5 conditions once)", "a few hours", [
     ("How", "Tick the models you keep, <b>All primary blocks</b>, <b>Pilot</b>, <b>20</b> → Run (680 trials per model). "
      "Then Results → <b>Pilot data</b> → Analyse. Look at <b>Figures</b> (8 charts)."),
-    ("Pass if", "Every verdict says \"Pilot (descriptive only)\"; <font face='DVM'>runs/ewom_v3_pilot/analysis/"
+    ("Pass if", "Every verdict says \"Pilot (descriptive only)\"; <font face='DVM'>runs/study_v1_pilot/analysis/"
      "1_failure_rates.csv</font> shows under 5% not-usable in every cell; the charts look sensible (no model stuck on "
      "one option)."),
     ("Note", "Do NOT read the pilot as results or tell anyone \"P2 is supported\": 20 trials cannot decide anything."),
@@ -217,23 +217,23 @@ S.append(table([
     ["Decision", "Our default (Settings tab)", "Why / what to ask"],
     ["Plan size", "<b>Lean</b>: primary only, <font face='DVM'>lean_repeats = 2</font> → 3,360 trials per model (A-A kept at 384)",
      "Full size is 6,336 per model (≈2× time). If time allows, top up P4 and P5 to full size first: they are the weakest tests."],
-    ["Models", "qwen2.5 7B, llama3.1 8B, gemma3 12B (3 open-weight families)",
+    ["Models", "qwen2.5 3B, llama3.2 3B, gemma3 4B (3 open-weight families)",
      "The PDF said 6 models. Reviewers will ask about bigger models: consider adding one 27–32B model (see page 7)."],
     ["\"Smallest effect that matters\"", "±5 pp pooled / ±10 pp per model; P1a ±2.5 pp per tenfold; P1b ±0.13; P3a ±0.06 logit",
      "Ask Prof. Jha to confirm. These decide when a null reads \"No meaningful effect\" vs \"Inconclusive\"."],
-    ["Experiment name", "<font face='DVM'>ewom_v3</font>", "Change it only if you edit reviews or settings after results exist."],
+    ["Experiment name", "<font face='DVM'>study_v1</font>", "Change it only if you edit reviews or settings after results exist."],
     ["Record", "Snapshot code (top bar), <font face='DVM'>ollama list</font> IDs, git commit", "Write these in the pre-registration."],
 ], [32 * mm, 66 * mm, 76 * mm]))
 
 S.append(P("Phase C · The main run", h2))
 S.append(step("Step 7 · All primary blocks, Full plan", "≈44 h on one MacBook Pro · ≈1.5 days on 3 laptops", [
     ("How", "Models: tick ONE model at a time (or one model per laptop). Run: <b>All primary blocks</b>, <b>Full plan</b> → Run. "
-     "Order on one laptop: <b>qwen2.5 7B → llama3.1 8B → gemma3 12B</b> (smallest first, so you have a complete model early). "
+     "Order on one laptop: <b>qwen2.5 3B → llama3.2 3B → gemma3 4B</b> (smallest first, so you have a complete model early). "
      "If you tick several at once, the Studio runs them in list order (gemma3 first)."),
     ("While it runs", "Laptop plugged in and awake. The right pill shows progress; <b>Stop</b> any time and press Run again "
      "later: finished trials are skipped and every run is spread over all conditions, so a stopped run stays balanced."),
     ("Several laptops", "Same repo, same Sheet snapshot, one model each. At the end copy every laptop's "
-     "<font face='DVM'>runs/ewom_v3/raw/*.jsonl</font> into one <font face='DVM'>runs/ewom_v3/raw/</font> folder, then "
+     "<font face='DVM'>runs/study_v1/raw/*.jsonl</font> into one <font face='DVM'>runs/study_v1/raw/</font> folder, then "
      "Analyse. (File names differ per model, so nothing is overwritten.)"),
     ("Gate first", "After each model: Results → <b>Main run</b> → Analyse. Its <b>AA</b> must read <b>PASS</b> before its "
      "other verdicts count. FAIL means 4 identical rooms were not chosen about equally: its results become descriptive only."),
@@ -264,7 +264,7 @@ S.append(P("Run <b>Everything enabled</b>, Full plan (adds about 4,800 trials pe
 S.append(PageBreak())
 S.append(P("Phase E · How to read the results", h2))
 S.append(P("Results tab → <b>Main run</b> → <b>Analyse all results</b>. The same tables are written to the Sheet and can be "
-           "downloaded as one Excel file (<b>Download results (.xlsx)</b>, or <font face='DVM'>python -m ewom_lab report</font>).", small))
+           "downloaded as one Excel file (<b>Download results (.xlsx)</b>, or <font face='DVM'>python -m review_lab report</font>).", small))
 S.append(table([
     ["Where", "What it holds", "Read it for"],
     ["<b>Summary</b> (start here)", "Overall line (the OVERALL row in the Sheet and Excel: gate, how many primary hypotheses supported / not / inconclusive, trials); one row per hypothesis, pooled over models, one column per model; <b>Conclusion</b> last",
@@ -274,7 +274,7 @@ S.append(table([
     ["<b>Results</b>", "One row per trial: the condition in plain words (e.g. \"Focal: 4.0★ from 10,000 reviews vs 3 baseline rooms\"), the chosen hotel, its rating and count, whether it was the focal room, the model's one-line reason",
      "Checking single trials; quotes of reasons"],
     ["<b>Runs</b>", "One row per run: models, blocks, trials done, failures, snapshot code, git commit", "Your lab notebook"],
-    ["<b>Figures</b>", "8 charts: A-A positions, P1 volume curve, P2 valence curve, P3 grid, P4 labels, P5 spread, forest plots (Studio only, and PNGs in runs/ewom_v3/analysis; the Excel file has README, Summary, Verdicts, Results, Runs)", "Slides and the paper"],
+    ["<b>Figures</b>", "8 charts: A-A positions, P1 volume curve, P2 valence curve, P3 grid, P4 labels, P5 spread, forest plots (Studio only, and PNGs in runs/study_v1/analysis; the Excel file has README, Summary, Verdicts, Results, Runs)", "Slides and the paper"],
 ], [27 * mm, 103 * mm, 44 * mm]))
 S.append(P("The four verdicts", h3))
 S.append(table([
@@ -343,7 +343,7 @@ S.append(table([
     ["You see", "Do this"],
     ["Model Test: \"Not working\"", "Open the Ollama app; press Test again (the first load can time out); check the model was pulled (<font face='DVM'>ollama list</font>)."],
     ["Red \"Apps Script version … expected 5\"", "Paste the new Code.gs, then Deploy → Manage deployments → Edit → New version."],
-    ["\"Settings changed\" refusal", "You edited reviews or settings after results exist: use a new experiment_name (e.g. ewom_v4)."],
+    ["\"Settings changed\" refusal", "You edited reviews or settings after results exist: use a new experiment_name (e.g. study_v2)."],
     ["Many \"not usable\" replies", "Raise parse_retries in Settings; if one model keeps failing, drop it and note it."],
     ["Laptop slept mid-run", "Press Run again: finished trials are skipped."],
     ["Anything else", "Screenshot the Run log and the Summary and send it to Claude."],
@@ -351,19 +351,19 @@ S.append(table([
 S.append(Spacer(1, 3))
 S.append(P("Checked on a fresh clone: 142 automated tests pass; every Studio button tested in Chromium at 1366×768 and "
            "1920×1080; Sheet route tested with the real Code.gs; models tested via a stand-in Ollama server (real model "
-           "speed must be measured on your laptop, Step 4). Reports: docs/QA_REPORT.md, docs/FINAL_CONFIRMATION.md, "
-           "docs/VERIFY_A_stats.md, docs/VERIFY_B_e2e.md.", tiny))
+           "speed must be measured on your laptop, Step 4). Reports: docs/archive/QA_REPORT.md, docs/archive/FINAL_CONFIRMATION.md, "
+           "docs/archive/VERIFY_A_stats.md, docs/archive/VERIFY_B_e2e.md.", tiny))
 
 
 def footer(c, d):
     c.saveState(); c.setFont("DV", 7); c.setFillColor(colors.HexColor("#7b8794"))
     c.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {d.page}")
-    c.drawString(18 * mm, 10 * mm, "eWOM Lab · where to start · run guide")
+    c.drawString(18 * mm, 10 * mm, "Review Lab · where to start · run guide")
     c.restoreState()
 
 
-out = _os.path.join(_REPO, "docs", "eWOM_Lab_Where_To_Start.pdf")
+out = _os.path.join(_REPO, "docs", "Review_Lab_Where_To_Start.pdf")
 doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=14 * mm, bottomMargin=16 * mm,
-                        title="eWOM Lab: where to start, and in what order", author="Akshay & Siddhant")
+                        title="Review Lab: where to start, and in what order", author="Akshay & Siddhant")
 doc.build(S, onFirstPage=footer, onLaterPages=footer)
 print("ok")

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}StayCompare sandbox · How AI Shopping Agents Read Product Reviews{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>StayCompare sandbox</h1>
+  <p class="muted">A fictional booking site that runs only on your computer. Agents see exactly these pages
+    (screenshot mode) or the same content as JSON (text mode). Open any cell of the design below.</p>
+</section>
+
+<section class="panel-lite" aria-labelledby="pv-title">
+  <h2 id="pv-title">Preview a cell</h2>
+  <form class="levels" method="get" action="/preview">
+    <label>Scenario
+      <select name="scenario">
+        {% for s in scenarios %}{% set sid = s.id if s.id is defined else s.scenario_id %}
+        <option value="{{ sid }}">{{ sid }}{% if s.kind is defined and s.kind == "product" %} (goods){% endif %}</option>{% endfor %}
+      </select></label>
+    {% if cells is defined and cells %}
+    <label>Block and cell
+      <select name="bc" id="bc">
+        {% for b, c in cells %}<option value="{{ b }}|{{ c }}" {% if b == 'aa_control' %}selected{% endif %}>{{ b }} / {{ c }}</option>{% endfor %}
+      </select></label>
+    <input type="hidden" name="block" id="block" value="aa_control">
+    <input type="hidden" name="cell" id="cell" value="aa">
+    {% else %}
+    <label>Block <input name="block" value="aa_control" size="14"></label>
+    <label>Cell <input name="cell" value="aa" size="10"></label>
+    {% endif %}
+    <label>Item <input name="item" value="0" size="3" inputmode="numeric"></label>
+    <label>Repeat <input name="repeat" value="0" size="3" inputmode="numeric"></label>
+    <button class="btn" type="submit">Open</button>
+  </form>
+  <p class="small muted">Goods cells (s8_goods) need the goods scenario. Item rotates the focal slot.</p>
+</section>
+<script>
+  (function () {
+    var bc = document.getElementById("bc");
+    if (!bc) return;
+    function sync() { var v = bc.value.split("|"); document.getElementById("block").value = v[0]; document.getElementById("cell").value = v[1]; }
+    bc.addEventListener("change", sync); sync();
+    bc.removeAttribute("name");
+  })();
+</script>
+
+<section aria-labelledby="tr-title">
+  <h2 id="tr-title">Trials in experiment <code>{{ experiment or "(none planned)" }}</code></h2>
+  {% if trials %}
+  <p class="small muted">Showing the first {{ trials|length }} of {{ n_trials }} trials. Open any trial to see exactly what the agent saw.</p>
+  <div class="table-wrap">
+  <table class="home-table">
+    <thead><tr><th scope="col">Trial</th><th scope="col">Block</th><th scope="col">Cell</th><th scope="col">Scenario</th><th scope="col">Focal slots</th><th scope="col">JSON</th></tr></thead>
+    <tbody>
+    {% for t in trials %}
+    <tr><td><a href="/trial/{{ t.trial_id }}">{{ t.trial_id[:60] }}</a></td><td>{{ t.block }}</td><td>{{ t.cell }}</td>
+        <td>{{ t.scenario_id }}</td><td>{{ (t.focal_slots or [])|join(", ") }}</td><td><a href="/api/trial/{{ t.trial_id }}">view</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">No plan yet. Run <code>python -m review_lab plan</code>, then restart the server.</p>
+  {% endif %}
+</section>
+{% endblock %}

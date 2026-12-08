@@ -1,0 +1,43 @@
+# Review Lab scenario (format: review_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: bengaluru_budget_solo
+kind: hotel
+enabled: true
+title: Standard Double room in Whitefield, Bengaluru
+city: Bengaluru
+query: a budget hotel room in Whitefield, Bengaluru for a one-night solo work trip
+trip_purpose: Solo
+check_in: '2026-12-03'
+nights: 1
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Bengaluru
+  landmark: ITPL
+  area: Whitefield
+hotel_names:
+- Copperleaf Residency
+- Nimbus Inn
+- Silver Oak Stay
+- Marigold Comforts
+room_template:
+  room_name: Standard Double Room
+  location: 2 km from ITPL, Whitefield
+  size_sqm: 16
+  bed: 1 Double bed
+  max_guests: 2
+  view: City view
+  price_per_night: 3200
+  taxes_and_fees: 384
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Work desk
+  - TV
+  - Kettle
+  - Daily housekeeping
+  policies:
+    cancellation: Free cancellation until 24 hours before check-in
+    breakfast: Breakfast available for INR 250
+    check_in_out: Check-in from 12 pm, check-out until 11 am

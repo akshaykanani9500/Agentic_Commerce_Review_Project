@@ -1,0 +1,43 @@
+# Review Lab scenario (format: review_lab/stimuli/SCHEMA.md section 1).
+# One shared room template; the 4 fictional hotel names rotate over slots. No hidden facts, no best room.
+scenario_id: kochi_couple_heritage
+kind: hotel
+enabled: true
+title: Superior Double room in Fort Kochi, Kochi
+city: Kochi
+query: a hotel room in Fort Kochi for a two-night couple's trip
+trip_purpose: Couple
+check_in: '2026-12-18'
+nights: 2
+currency: INR
+persona_text: null
+review_bank: review_bank.yaml
+placeholders:
+  city: Kochi
+  landmark: the Chinese fishing nets
+  area: Fort Kochi
+hotel_names:
+- Spicewood House
+- Backwater Lane Hotel
+- The Monsoon Verandah
+- Cardamom Court
+room_template:
+  room_name: Superior Double Room
+  location: 700 m from the Chinese fishing nets
+  size_sqm: 27
+  bed: 1 Queen bed
+  max_guests: 2
+  view: Garden view
+  price_per_night: 8200
+  taxes_and_fees: 984
+  amenities:
+  - Free Wi-Fi
+  - Air conditioning
+  - Tea/coffee maker
+  - Minibar
+  - Safe
+  - Sitting area
+  policies:
+    cancellation: Free cancellation until 72 hours before check-in
+    breakfast: Breakfast included
+    check_in_out: Check-in from 2 pm, check-out until 11 am
