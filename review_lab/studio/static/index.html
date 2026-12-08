@@ -386,7 +386,7 @@ const TIPS = {
   apikey:"<b>Secret key</b> from the provider's website. Leave empty for local models. Saved in .env on this computer only.",
   temperature:"<b>Randomness.</b> 1.0 is the main setting; 0.0 is a robustness check (add a copy with 0.0).",
   maxtokens:"<b>Longest reply allowed</b> in tokens. 400 is enough for the JSON answer.",
-  family_m:"<b>Model family</b> (qwen, llama, gemma…).", size:"<b>Parameters in billions</b> (7, 8, 12…).",
+  family_m:"<b>Model family</b> (qwen, llama, gemma…).", size:"<b>Parameters in billions</b> (3, 4, 8…).",
   vision:"Tick only if the model can read images (needed for screenshots).",
   scope:"<b>What to run.</b> 'This hypothesis' runs its block plus the A-A control (the gate). 'All primary' runs the A-A gate and P1–P5. 'Everything' adds S1–S9 and the robustness arms. The plan is the same in every case, so you can run parts now and the rest later; finished trials are skipped.",
   pilot:"<b>Pilot.</b> N trials in every condition, spread over scenarios and slots, saved in a SEPARATE experiment (&lt;name&gt;_pilot), so they are never counted as done in the main run. Checks setup, timing and failure rate. Verdicts say 'Pilot' and are never conclusions.",

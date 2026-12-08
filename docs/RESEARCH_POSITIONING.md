@@ -164,8 +164,8 @@ agent, because then the agent's choice *is* the booking.
      travel (App. p. 38), so "hotel = complex, kettle = simple" would be challenged at once.
    - If we want a complexity test, run it inside hotels. **Optional S10, task complexity:** add a prompt with
      three concrete traveller needs that every room meets equally. Run 5 cells (A-A, n10, n10000, r3, r5) at
-     96 trials. That is about 480 trials per model, roughly 2.5-3 h per model on an M-Pro, scaled from
-     VERIFY_A section 6.
+     96 trials. That is about 480 trials per model, roughly 40-60 min per model on an M-Pro (5-7 s per call,
+     docs/RUN_TIMES.md).
 2. **Price tier as a free moderator; a rupee value of a star only if budget allows.**
    - Price is identical inside each trial, so we cannot see a price trade-off. But the 12 scenarios already
      fall into three tiers of 4 scenarios (16 clusters) each:
@@ -182,9 +182,10 @@ agent, because then the agent's choice *is* the booking.
    - Their proficiency is about *humans* using LLMs. A prompt line saying "the user is tech-savvy" is not a
      valid analogue, so **do not add a proficiency persona**.
    - The real gap is model capability. The PDF promised 3 families × 2 sizes, including 30B+ models, and the
-     repo runs only 7-12B models.
-   - Restore **one 27-32B model** (e.g. gemma3 27B or qwen2.5 32B) on the primary cells, about 3,360 trials
-     at the lean plan. Rough guess: about twice the 12B time, around 40 h on an M-Pro. Time it in the pilot.
+     repo now runs only three small models under 5B (qwen2.5 3B, llama3.2 3B, gemma3 4B).
+   - Restore **one larger model** on the primary cells (a 7-9B model, or a 27-32B model such as gemma3 27B or
+     qwen2.5 32B), about 3,360 trials at the lean plan. Rough guess for 27-32B: 30-40 s per call on an M-Pro, so
+     about 30-40 h. Time it in the pilot.
    - Use the existing `reasoning_depth: high` setting as a robustness arm on the P1, P2 and P5 cells.
    - If at all possible, run one frontier API model on the 11 primary cells. Kaiser & Schulze's traffic is more
      than 90% ChatGPT, and reviewers will ask.
@@ -246,8 +247,8 @@ when machines read the reviews.
 
 **The three biggest reviewer risks and how to get ahead of them.**
 
-1. **"Small open models are not the agents people use."** Restore a 27-32B model, add one frontier API model on
-   the primary cells, and report heterogeneity across models. Frame the study as an audit of the open-weight
+1. **"Small open models are not the agents people use."** Add a larger open model (7-9B or 27-32B), add one
+   frontier API model on the primary cells (see `docs/FUTURE_BIGGER_MODELS.md`), and report heterogeneity across models. Frame the study as an audit of the open-weight
    stack that OTAs and on-device assistants can deploy. Never claim to describe ChatGPT.
 2. **"Identical cards make the manipulated cue the only thing to look at" (demand effects).** We already have
    paraphrases, joint evaluation (R3), summary-only (R1) and reasons coding. Add a small realism arm where the
@@ -308,8 +309,8 @@ Kaiser & Schulze page numbers or the legal and web sources.
   per cell costs 6 cells × 96 = +576 trials per model.
 - S3 "down" shows [1,1,0,3,3], i.e. two low-star reviews, the same count as S2 `neg2` [0,2,0,2,4]. S6 is
   two-sided. S9's benchmark is "Baig: recency alone +1.6 pp".
-- The 27-32B estimate holds: lean is 3,360 trials, gemma3 4B takes about 19 h on an M-Pro, so twice that is
-  about 40 h.
+- The 27-32B estimate (updated 8 Dec 2026, after the switch to 3-4B models): lean is 3,360 trials; at a guessed
+  30-40 s per call on an M-Pro that is about 30-40 h. gemma3 4B itself takes about 6.7 h there.
 
 **Needs a small correction.**
 1. Section 4, Recency: "log the model digest and run date (already in the manifest)". **They are not in
@@ -317,8 +318,8 @@ Kaiser & Schulze page numbers or the legal and web sources.
    record in `runs/<exp>/raw/*.jsonl` carries `model_version` (the Ollama digest) and `timestamp`. Suggested
    wording: "(already logged with every trial)".
 2. Section 4, Optional S10: "about 480 trials per model, roughly 2.5-3 h per model on an M-Pro". With the M-Pro
-   figures (12 / 13.5 / 20 s per call) that is **about 1.6-2.8 h** (qwen and llama about 1.7-1.9 h; only gemma
-   is near 2.8 h).
+   placeholders (5 / 5 / 7 s per call) that is **about 40-60 min** (qwen and llama about 41 min, gemma about
+   58 min).
 3. Section 2: "Our design is causal ... and we pre-register it." Nothing has been pre-registered yet. Write "and
    we will pre-register it" (STUDIO_GUIDE B3 step 4).
 4. Section 4, S8 "(11 cells, 48 repeats, A-A at 96)": say "A-A cell at 96 repeats = 384 trials", or a reader will

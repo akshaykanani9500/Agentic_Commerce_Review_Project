@@ -1,4 +1,4 @@
-# Run sequence, rounds and a second laptop (checked 5 Dec 2026)
+# Run sequence, rounds and a second laptop (checked 5 Dec 2026; times updated 8 Dec 2026 for the small models)
 
 Checked by running the real code: three fresh clones with their own venvs (`/tmp/lapA`, `/tmp/lapB`,
 `/tmp/lapRef`), one Sheet (the real `Code.gs` run in a stand-in Apps Script server) and a stand-in Ollama
@@ -45,20 +45,26 @@ models alone (with a stop and restart in the middle). These are pipeline checks,
 | Round | What | Trials per model | Exit criterion (all must be true to move on) |
 |---|---|---|---|
 | **0. Set up + pipeline check** | Install; Sheet connected; `experiment_name = trial_run`, Sync; `no-ai-test`, *Everything enabled*, *Full plan*; Analyse (Main run) | 8,160 (no AI, about 1 min) | `python -m pytest review_lab` all pass; Summary top line "gate PASSED for 1 of 1"; the planted effects read Effect; **then `experiment_name` is back to `study_v1`, Synced, and the top bar shows the new snapshot code** (otherwise pilots go to `trial_run_pilot` and the main run mixes with the test agent) |
-| **1. Smoke test** | qwen2.5 3B: Test, then each primary hypothesis (P1a, P2a, P3a, P3c, P4a, P5a) with *This hypothesis + Pilot 5*, or once with *All primary blocks + Pilot 5*. Results → **Pilot data** → Analyse | 170 (about 35 min at 12 s per call) | Every run "finished" with almost 0 not usable; the Pilot Summary has a "Pilot (descriptive only)" row for AA and **all 11 primary tests** (none says "Not run yet"); `runs/study_v1/` still does not exist; s per call noted |
+| **1. Smoke test** | qwen2.5 3B: Test, then each primary hypothesis (P1a, P2a, P3a, P3c, P4a, P5a) with *This hypothesis + Pilot 5*, or once with *All primary blocks + Pilot 5*. Results → **Pilot data** → Analyse | 170 (about 15 min at 5 s per call) | Every run "finished" with almost 0 not usable; the Pilot Summary has a "Pilot (descriptive only)" row for AA and **all 11 primary tests** (none says "Not run yet"); `runs/study_v1/` still does not exist; s per call noted |
 | **2. Pilot** | On the laptop that will run each model: (a) A-A pilot, *AA + Pilot 20*, one model per run (this is also the timing pilot); (b) *All primary blocks + Pilot 20* | 20, then 680 | Not usable under 5% in every cell (`runs/study_v1_pilot/analysis/1_failure_rates.csv`); no A-A position above 60% and no model stuck on one option; largest first-attempt `input_tokens` well under `num_ctx`; **hours per model known** (rule below) and laptops assigned; the open points in section 4 decided |
 | **Lock** | Pre-registration with Prof. Jha | – | Everything in section 4 written down and filed; no Sheet edits after this |
 | **3. Main run** | Per model, on its laptop: *AA + This hypothesis + Full plan* → Analyse (Main run) → PASS → *All primary blocks + Full plan*. When all models are done, merge the raw files on the main laptop and Analyse | 384, then 2,976 more (3,360 in all) | Every model has 3,360 trials; AA PASS per model; not usable under 5%; **no "Check before trusting these results" warning after Analyse** (new provenance check, see `export/provenance.csv`) |
 | **3b. Secondary** (only if time allows) | *Everything enabled + Full plan*, same experiment, same laptops per model | +4,800 | Same as round 3; primary trials are skipped, not rerun |
 
 **When is a second laptop needed?** In the lean plan (3,360 trials per model, +3% retries),
-**hours per model ≈ seconds per call** from the pilot (3,360 × 1.03 ÷ 3,600 = 0.96). Add the three numbers
+**hours per model ≈ 0.96 × seconds per call** from the pilot (3,360 × 1.03 ÷ 3,600 = 0.96). Add the three numbers
 together. If the total is more than the hours the laptop can run before the deadline (on a college schedule,
-about 2 nights and a day ≈ 40–48 h), add a laptop. Give the slowest model (gemma3 4B) its own laptop,
-on the faster machine, and keep qwen + llama on the other. Example: 12 / 13.5 / 20 s gives 12 + 13 + 19 ≈ 44 h on
-one laptop, or about 25 h (qwen + llama) and 19 h (gemma) on two. Full size (6,336 per model): hours ≈ 1.8 × s per call.
-Secondary adds ≈ 1.4 × s per call. A CPU-only Windows laptop (about 2 min per call) means about 120 h per model:
-do not use it.
+about 2 nights and a day ≈ 40–48 h), add a laptop and give each laptop its own model.
+
+- **On a Mac one laptop is usually enough.** Apple M2–M4 Pro placeholders 5 / 5 / 7 s give 4.8 + 4.8 + 6.7 ≈ 16 h for
+  the main run, or about 20 h with the pilots: about one day. A base Apple laptop at 12 s gives about 35 h (about
+  42 h with the pilots), still inside the window. An NVIDIA laptop GPU (about 2 s) needs about 6 h.
+- **A Windows laptop with no GPU** (CPU only, about 40–60 s per call) is slow but possible: about 38–58 h, so about
+  2 days, **per model**. Use it by splitting the models: for example qwen2.5 3B on the Windows laptop and llama3.2 3B +
+  gemma3 4B (about 11.5 h at 5 / 7 s) on a Mac. Never run all three models on a CPU-only laptop.
+- Full size (6,336 per model): hours ≈ 1.8 × s per call. Secondary (+4,800 per model) adds ≈ 1.4 × s per call.
+
+All numbers come from [RUN_TIMES.md](RUN_TIMES.md); your own A-A pilot gives the real seconds per call.
 
 ## 4. Decide before the main run, never change afterwards
 
@@ -75,14 +81,14 @@ Not checked by the guard, so they are written down and never touched:
 - **Model YAMLs** (`review_lab/config/models/*.yaml`): temperature 1.0, `num_ctx`, `max_tokens`, `json_mode`. Decide the `num_ctx` change (16384 → 8192) and `json_mode` from the pilot, before round 3.
 - **Ollama model IDs** (`ollama list`, ID column) on the laptop that runs each model. Never `ollama pull` again mid-run, because that can update the model. The new provenance check warns if one model's trials used two digests.
 - **Interface = Text, Reasoning = Low** in the Run tab. A different choice goes to a separate file (arm), so nothing mixes, but it is not the main run.
-- **Code.gs version 5** (Data → Save and test is green). It only affects writing to the Sheet, not results.
+- **Code.gs version 6** (Data → Save and test is green). It only affects writing to the Sheet, not results.
 - **Open point to decide with Prof. Jha:** STUDIO_GUIDE B2 and the README mention a pre-registered rule
   "ICC > 0.02 → 300 trials per cell", but the analysis does not compute an ICC and no setting gives 300 per cell.
   Either drop the rule from the plan or say how it is measured, before filing.
 
 ## 5. Second laptop (laptop B): step by step
 
-Laptop B runs **one model** (e.g. gemma3 4B) in the **same** experiment. Laptop A (the main laptop) keeps the
+Laptop B runs **one model** (e.g. qwen2.5 3B on a slower Windows laptop) in the **same** experiment. Laptop A (the main laptop) keeps the
 Sheet, does the merge and the final analysis.
 
 1. **Install** (once): Python 3.13 (Windows: tick "Add python.exe to PATH"), Git, VS Code, Ollama
@@ -94,9 +100,9 @@ Sheet, does the merge and the final analysis.
 4. **venv:** Windows `python -m venv .venv` then `.venv\Scripts\Activate.ps1`; Mac `python3 -m venv .venv`
    then `source .venv/bin/activate`. The prompt shows `(.venv)`.
 5. **Packages:** `pip install -r review_lab/requirements.txt`, then `python -m pytest review_lab` (all pass).
-6. **Pull only B's model:** e.g. `ollama pull gemma3:4b`. Run `ollama list` and copy the ID for the pre-registration.
+6. **Pull only B's model:** e.g. `ollama pull qwen2.5:3b`. Run `ollama list` and copy the ID for the pre-registration.
 7. **Studio:** `python -m review_lab studio` → http://127.0.0.1:8800 → click the Data pill → paste **the same
-   Web app link and api_token** that laptop A uses (sent privately) → **Save and test** (green "Apps Script version 5
+   Web app link and api_token** that laptop A uses (sent privately) → **Save and test** (green "Apps Script version 6
    (current)"). **Never run setup(), never deploy again, never run newToken(), never press Push starter data.**
 8. **Sync from Sheet** and **compare the snapshot code** in the top bar with laptop A's. If it differs, someone edited
    the Sheet: stop and sort it out before running. (No link possible? Copy laptop A's whole `runs/_db/` folder to B's
@@ -107,7 +113,7 @@ Sheet, does the merge and the final analysis.
 12. **Main run on B:** *AA + This hypothesis + Full plan* → Results → Main run → Analyse → AA PASS → *All primary
     blocks + Full plan*. Stop and continue any time. (Analysing on B is fine for checking, but it writes B's
     one-model Verdicts/Summary to the Sheet. The final analysis on A overwrites them.)
-13. **Copy back when B has finished:** the file `runs/study_v1/raw/ollama-gemma3-4b__text__low.jsonl` (about 70 MB,
+13. **Copy back when B has finished:** the file `runs/study_v1/raw/ollama-qwen2.5-3b__text__low.jsonl` (about 70 MB,
     about 5 MB zipped; Windows: right-click → Send to → Compressed (zipped) folder; Mac: right-click → Compress)
     via USB or Google Drive.
 14. **On laptop A:** unzip it into A's `runs/study_v1/raw/` (next to A's own files) → Studio → Results → Main run →

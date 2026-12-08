@@ -5,7 +5,10 @@ Source: `docs/hypotheses_v3.pdf` (draft for Prof. Abhishek Jha, 19 Nov 2026) and
 (`review_lab/sheetdb.py`, `HYPOTHESES`), so they always agree. The analysis is in `review_lab/analysis.py`.
 
 > **Changes from the v3 PDF** (please confirm before pre-registration)
-> - **3 models, not 6:** qwen2.5 3B, llama3.2 3B, gemma3 4B through Ollama (PDF: 3 families x 2 sizes, about 7-9B and 30B+).
+> - **3 small open-weight models under 5B, not 6:** qwen2.5:3b (Alibaba), llama3.2:3b (Meta) and gemma3:4b (Google)
+>   through Ollama; the PDF planned 6 models of 7-9B and 30B+ (3 families x 2 sizes). qwen2.5:3b and llama3.2:3b are
+>   the same models Baig et al. (2026) used, which helps comparison with their results. A reviewer may ask for larger
+>   models (a 7-9B or 30B+ open model, or a frontier API model: see `docs/FUTURE_BIGGER_MODELS.md`).
 >   The pooled precision is therefore about +/-4 pp, not the PDF's +/-3-4 pp for 6 models.
 > - **192 trials per cell at full size, not 200** (12 scenarios x 4 focal slots x 4 repeats), and **384 for the A-A cell, not 400**
 >   (repeats 8). The R-arm A-A cells get 96.

@@ -4,7 +4,7 @@ The Studio is a local website that runs the whole study. The Google Sheet **"Hot
 Commerce"** is its database: you edit scenarios, reviews, hypotheses and settings there, and the Studio writes
 every result back to it.
 
-**Main run guide: [docs/Review_Lab_Run_Guide.pdf](docs/Review_Lab_Run_Guide.pdf)** (5 pages: the four rounds, the settings for every step, run times, a second laptop). Background and positioning: [docs/Review_Lab_Where_To_Start.pdf](docs/Review_Lab_Where_To_Start.pdf).
+**Main run guide: [docs/Review_Lab_Run_Guide.pdf](docs/Review_Lab_Run_Guide.pdf)** (6 pages: setting up a laptop from zero, the four rounds with the settings for every step, run times, where results are stored, what to do when a run stops, a second laptop, and later bigger models). Background and positioning: [docs/RESEARCH_POSITIONING.md](docs/RESEARCH_POSITIONING.md) and [docs/hypotheses_v3.pdf](docs/hypotheses_v3.pdf).
 
 **Layout.** Hover over (or tab to) any **?** or button to see what it means.
 
@@ -112,9 +112,9 @@ Extensions → Apps Script → replace everything in `Code.gs` with the repo's `
 **Deploy → Manage deployments → ✏️ (Edit) → Version: New version → Deploy**. The link and token stay the same; you do
 not need to run setup() again (it is safe if you do: it only adds missing tabs, such as Summary).
 
-The Studio checks this for you: **Data → Save and test** shows "Apps Script version 5 (current)" in green, or a red
-message with the version your Sheet has and these steps. The current version is **5** (it adds the Summary tab,
-the plain-language Results columns and the `conclusion` columns).
+The Studio checks this for you: **Data → Save and test** shows "Apps Script version 6 (current)" in green, or a red
+message with the version your Sheet has and these steps. The current version is **6** (version 5 added the Summary tab, the plain-language Results columns and the
+`conclusion` columns; version 6 is the rename to Review Lab). If your Sheet shows version 5, paste the new Code.gs as above.
 
 ### A6. Offline alternative (no Apps Script)
 - To start a fresh Sheet without Apps Script: **Data → No web-app link? → Download starter workbook (.xlsx)**
@@ -136,9 +136,9 @@ type dates or ids. Dates are accepted as 2026-12-10 or 10/12/2026 (day first).
 
 | In the Studio | What it is | Size | First time (in a terminal) |
 |---|---|---|---|
-| `ollama-qwen2.5-3b` | Alibaba's Qwen 2.5 | 7B, about 4.7 GB | `ollama pull qwen2.5:3b` |
-| `ollama-llama3.2-3b` | Meta's Llama 3.1 | 8B, about 4.9 GB | `ollama pull llama3.2:3b` |
-| `ollama-gemma3-4b` | Google's Gemma 3 (also reads images) | 12B, about 8 GB, needs 16 GB RAM | `ollama pull gemma3:4b` |
+| `ollama-qwen2.5-3b` | Alibaba's Qwen 2.5 | 3B, about 1.9 GB | `ollama pull qwen2.5:3b` |
+| `ollama-llama3.2-3b` | Meta's Llama 3.2 | 3B, about 2.0 GB | `ollama pull llama3.2:3b` |
+| `ollama-gemma3-4b` | Google's Gemma 3 (also reads images) | 4B, about 3.3 GB | `ollama pull gemma3:4b` |
 | `no-ai-test` | Test agent, **no AI**, with planted preferences (see Part B) | – | nothing |
 
 1. Keep the Ollama app open while you run.
@@ -146,7 +146,10 @@ type dates or ids. Dates are accepted as 2026-12-10 or 10/12/2026 (day first).
    loads the model into memory and can take up to a minute.
 3. Tick the models you want to use in the next run.
 
-*Add another model* is optional (for example a bigger Ollama model later). A hosted model's API key is saved in
+All three together need about 7 GB of disk; 8 GB of RAM is enough, 16 GB is comfortable.
+
+*Add another model* is optional (for example a bigger Ollama model later; for ChatGPT, Gemini or Claude see
+[docs/FUTURE_BIGGER_MODELS.md](docs/FUTURE_BIGGER_MODELS.md)). A hosted model's API key is saved in
 your local `.env`, never in the Sheet or on GitHub.
 
 ---
@@ -211,41 +214,43 @@ lean plan: per-model nulls will mostly read "Inconclusive". Decide the plan befo
 | Primary only, full size (192 per cell) | 6,336 | 19,008 |
 | Full plan (primary + S1–S9 + robustness) | 15,936 | 47,808 |
 
-#### Runtime by laptop type (estimates from docs/archive/VERIFY_A_stats.md, section 6)
+#### Runtime by laptop type (placeholders; all numbers from [docs/RUN_TIMES.md](docs/RUN_TIMES.md))
 
-Each prompt is about 4,200 tokens by a character count (likely 4,500–5,300 real tokens); reading the prompt is
-about 85% of each call. Seconds per call (Ollama, Q4 models), **not measured on your laptop**:
+The three models are small (under 5B parameters): **qwen2.5 3B** (Alibaba, about 1.9 GB download), **llama3.2 3B**
+(Meta, about 2.0 GB) and **gemma3 4B** (Google, about 3.3 GB). Together about 7 GB of disk; they run one at a
+time and each needs about 3–5 GB of RAM, so 8 GB of RAM works and 16 GB is comfortable. Each prompt is about 4,200 tokens by a character count; reading the prompt is most of
+each call. Seconds per call (Ollama, Q4 models), **not measured on your laptop**:
 
 | Laptop | qwen2.5 3B | llama3.2 3B | gemma3 4B |
 |---|---|---|---|
-| Apple M1/M2/M3 base, 16 GB | ~27 s | ~30 s | ~46 s |
-| Apple M2–M4 Pro | ~12 s | ~13.5 s | ~20 s |
-| Apple M-Max | ~6.5 s | ~7 s | ~11 s |
-| NVIDIA laptop (RTX 4060/4070, 8 GB) | ~4 s | ~4.5 s | ~20 s (gemma does not fit in 8 GB) |
-| Windows/Intel, CPU only, 16 GB | ~2 min | ~2.3 min | ~4 min |
+| NVIDIA laptop GPU (RTX 4060/4070) | ~2 s | ~2 s | ~2 s |
+| Apple M2–M4 Pro | ~5 s | ~5 s | ~7 s |
+| Apple M1/M2/M3 base | ~12 s | ~12 s | ~12 s |
+| Windows laptop, no GPU (CPU only) | ~40–60 s | ~40–60 s | ~40–60 s |
 
-Hours per model, models one after another on one laptop (+3% parse retries):
+Time = trials × seconds per call × 1.03 (parse retries), models one after another on one laptop:
 
 | Plan | Laptop | qwen | llama | gemma | 3 models |
 |---|---|---|---|---|---|
-| **Recommended (3,360)** | Apple Pro | 11.5 | 13 | 19 | **about 44 h** |
-| Recommended (3,360) | Apple base | 26.5 | 28.5 | 44.5 | about 99 h (~4 days) |
-| | NVIDIA laptop | 3.8 | 4.2 | 19 | about 27 h |
-| Primary, full size (6,336) | Apple base | 49 | 54 | 83 | about 186 h (~8 days) |
-| | Apple Pro | 22 | 24 | 36 | about 82 h (~3.5 days) |
-| | Apple Max | 12 | 13 | 20 | about 45 h |
-| | NVIDIA laptop | 7 | 8 | 36 | about 51 h |
-| | CPU only | 220 | 250 | 440 | **about 38 days: not practical** |
+| **Recommended (3,360)** | Apple Pro | 4.8 h | 4.8 h | 6.7 h | **about 16 h** |
+| Recommended (3,360) | Apple base (12 s) | 12 h | 12 h | 12 h | about 35 h |
+| | NVIDIA laptop (2 s) | 1.9 h | 1.9 h | 1.9 h | about 6 h |
+| | CPU only (40–60 s) | 38–58 h | 38–58 h | 38–58 h | about 5–7 days |
+| Pilots + main run (4,040 new trials) | Apple Pro | 5.8 h | 5.8 h | 8.1 h | **about 20 h** |
+| Secondary S1–S9 + robustness (+4,800) | Apple Pro | 6.9 h | 6.9 h | 9.6 h | about 23 h |
+| Primary, full size (6,336) | Apple Pro | 9.1 h | 9.1 h | 13 h | about 31 h |
+| | Apple base (12 s) | 22 h | 22 h | 22 h | about 65 h |
 
-**Be honest about the laptop.** A Windows laptop **without an NVIDIA GPU** (CPU only) is **not practical** for
-these models: even the recommended plan would take weeks there, and gemma3 4B can fill 16 GB of RAM. Use a Mac
-or a laptop with an NVIDIA GPU, keep to the recommended lean plan, or **split the models across laptops**.
+**One Mac is usually enough.** On an Apple Pro the recommended plan with pilots is about 20 h for all three models,
+so about one day; a base Apple laptop (12 s) needs about 42 h, so close to two days. A Windows laptop **without an NVIDIA GPU** (CPU
+only) is slow but possible: about 2 days per model for the recommended plan. Use it by **splitting the models
+across laptops**.
 
 **Split the models across laptops.** The plan is the same on every computer, so give each laptop its own model
-(e.g. qwen2.5 3B on one, llama3.2 3B on another, gemma3 4B on the fastest). Three Apple-Pro laptops in parallel
-finish the recommended plan in about 1.5 days. Two models on one laptop do not run faster, so never split one model
-over two laptops. Before analysing, copy every laptop's `runs/<experiment>/raw/*.jsonl` into one
-`runs/<experiment>/raw/` folder (the file names differ per model), then press *Analyse all results*.
+(e.g. qwen2.5 3B on one laptop, llama3.2 3B on another, gemma3 4B on the fastest). Two models on one laptop do not
+run faster, so never split one model over two laptops. Before analysing, copy every laptop's
+`runs/<experiment>/raw/*.jsonl` into one `runs/<experiment>/raw/` folder (the file names differ per model), then
+press *Analyse all results*.
 Every laptop must use the **same git commit** and show the **same snapshot code** (Sync from the same Sheet link
 and token; never run setup() again), and nobody edits the Sheet until the merge. Analyse warns if the merged
 files do not match. Step by step for laptop B: [docs/SEQUENCE_AND_SECOND_LAPTOP.md](docs/SEQUENCE_AND_SECOND_LAPTOP.md).
@@ -253,11 +258,11 @@ files do not match. Step by step for laptop B: [docs/SEQUENCE_AND_SECOND_LAPTOP.
 **A short timing pilot on your own laptop decides the real numbers.** Run the pilot (20 per condition, 680 trials
 per model), read the seconds per call and the time left in the Studio's Run tab, and rescale the tables above.
 Also check the pilot's `input_tokens` (it adds up all attempts, so look at trials with `attempts` = 1): if the largest is under about 7,500, you can lower `num_ctx` from 16384 to
-8192 in the model YAMLs, which saves memory (helpful for gemma3 4B on 16 GB). The no-AI test agent needs no model:
+8192 in the model YAMLs, which saves memory (helpful on an 8 GB laptop). The no-AI test agent needs no model:
 the whole 15,936-trial plan took about 40 s on our 2-core test machine.
 
-Plan the full run over
-several nights; the laptop must stay plugged in and awake. 
+Plan the full run for about one day and one night on a Mac (about 20 h for pilots + main run, 3 models, Apple
+Pro); the laptop must stay plugged in and awake.
 
 **Robustness checks** (after the main run), from the Settings tab:
 - **Prompt paraphrases:** set `prompt_ids` to `main, para1, para2` and change `experiment_name`.

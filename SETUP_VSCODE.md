@@ -86,9 +86,9 @@ real effects is the test `test_planted_signs_recovered`, which pytest already ra
 Ollama runs as a background app after you install it (Mac: the llama icon in the menu bar; Windows: the tray).
 In a terminal:
 ```bash
-ollama pull qwen2.5:3b      # about 4.7 GB
-ollama pull llama3.2:3b     # about 4.9 GB
-ollama pull gemma3:4b      # about 8 GB, needs a 16 GB laptop
+ollama pull qwen2.5:3b      # about 1.9 GB (Alibaba)
+ollama pull llama3.2:3b     # about 2.0 GB (Meta)
+ollama pull gemma3:4b       # about 3.3 GB (Google)
 ollama list                 # ✅ shows all three
 ```
 Then check each one answers (with `(.venv)` active):
@@ -100,8 +100,11 @@ python -m review_lab hello --model ollama-gemma3-4b
 ```
 The first call loads the model into memory and can take a minute. You can also press **Test** in the Studio.
 
-**Hardware:** 7–8B models need about 8 GB of free RAM, gemma3 4B about 12 GB. A 16 GB laptop works; close
-Chrome tabs and other heavy apps during long runs. Plug in the charger and stop the laptop from sleeping
+**Hardware:** all three models are small (under 5B parameters): together about 7 GB of disk, and one at a time
+they need about 3–5 GB of free RAM, so an 8 GB laptop works and 16 GB is comfortable. Close heavy apps during long
+runs. Speed: about 5–7 s per call on an Apple M2–M4 Pro, about 12 s on a base Apple laptop, about 2 s with an
+NVIDIA GPU, and about 40–60 s on a Windows laptop with no GPU (slow but possible: about 2 days per model for the
+recommended plan, so split the models across laptops; see [docs/RUN_TIMES.md](docs/RUN_TIMES.md)). Plug in the charger and stop the laptop from sleeping
 (Windows: Settings → System → Power → Screen and sleep → Never while plugged in; Mac: System Settings →
 Battery → Options → "Prevent automatic sleeping when the display is off"). Each prompt is about 4,200 tokens.
 
@@ -154,7 +157,7 @@ If a run stops (laptop sleeps, Ctrl+C), run the same command again: it continues
 | `No module named fastapi` | The venv is not active. Activate it (step 3) |
 | `ConnectError` / "Connection refused" | Ollama is not running. Open the Ollama app or run `ollama serve` |
 | `model "qwen2.5:3b" not found` | `ollama pull qwen2.5:3b` |
-| gemma3 4B is very slow or the laptop freezes | Not enough RAM. Close other apps; run gemma last, alone |
+| gemma3 4B is slower than the other two or the laptop freezes | gemma3 4B is the largest of the three (about 3.3 GB). Close other apps; run the models one at a time |
 | Many parse failures | Set `json_mode: true` in the model YAML (`review_lab/config/models/`), keep `parse_retries: 1` |
 | `prompt_maybe_truncated` in the failure table | Keep `num_ctx: 16384` in the model YAML; Ollama's default window is too small |
 | Port 8800 or 8765 busy | Another Studio is running. Close it, or `python -m review_lab studio --port 8820 --site-port 8785` |
